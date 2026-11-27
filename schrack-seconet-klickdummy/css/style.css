@@ -1203,3 +1203,24 @@ html.menu-open [class^="chatbot"], html.menu-open [class*=" chatbot"] { opacity:
   .teaser-sm__body { margin-top: 24px; padding-right: 0; }
   .teaser-sm__body .circle { right: 20px; bottom: 20px; }
 }
+
+/* =====================================================================
+   PRODUKT-TEASER → SOLUTIONS (Bereichsseiten „Unsere Systeme“,
+   Anwendungs-Tabs „Passende Systeme für Sie“ / Bereiche-Wegweiser)
+   ===================================================================== */
+.sysblock > .h3 { margin: 0; }
+.sysblock__intro { margin-top: 18px; max-width: 760px; font-size: var(--fs-18); line-height: 26px; }
+.cardgrid--sys { margin-top: clamp(28px, 2.5vw, 40px); grid-template-columns: repeat(3, 1fr); }
+.syscard .post__img { aspect-ratio: 386 / 170; }
+.syscard > .pill { margin: 16px 0 0 5px; }
+.syscard > .pill + .post__title { margin-top: 10px; }
+.syscard .post__text { -webkit-line-clamp: 3; }
+.syscard .textlink .ext { margin-left: 4px; }
+.sysblock__all { display: inline-flex; align-items: center; gap: 6px; margin-top: 32px; }
+.ptabs__more { grid-column: 1 / -1; margin-top: clamp(40px, 3.5vw, 56px); padding-top: clamp(32px, 2.5vw, 40px); border-top: 1px solid var(--line); }
+.sysblock--tab > .h3 { font-size: clamp(24px, 1.875vw, 30px); line-height: 1.2; }
+.form__consent { grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; max-width: 900px; margin: 8px auto 0; font-size: var(--fs-14); line-height: 20px; color: #3d4766; }
+.form__consent input { flex: none; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--navy); }
+.form__consent a { text-decoration: underline; }
+@media (max-width: 1024px) { .cardgrid--sys { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cardgrid--sys { grid-template-columns: 1fr; } }

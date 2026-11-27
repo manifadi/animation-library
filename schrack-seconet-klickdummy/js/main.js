@@ -22,6 +22,15 @@
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
     }
+    /* Wegweiser-Karten im ersten Tab springen zum passenden Tab */
+    box.querySelectorAll('[data-goto-tab]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var t = document.getElementById(a.getAttribute('data-goto-tab'));
+        if (!t) return;
+        e.preventDefault(); select(t); t.focus({ preventScroll: true });
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { select(t); });
       t.addEventListener('keydown', function (e) {
