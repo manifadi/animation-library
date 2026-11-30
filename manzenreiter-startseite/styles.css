@@ -112,6 +112,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   overflow-x: clip;              /* … (clip, wo unterstützt; sonst hidden) */
   transition:
     transform .7s var(--header-ease),
+    padding .5s var(--header-ease),
     background-color .35s ease,
     color .35s ease;
 }
@@ -119,12 +120,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   transform: translateY(-100%);
   transition:
     transform .5s cubic-bezier(.7, 0, .84, 0),
+    padding .5s var(--header-ease),
     background-color .35s ease,
     color .35s ease;
 }
 .site-header.is-solid {
   background-color: var(--white);
   color: var(--black);
+}
+/* Gescrollt: Padding oben und unten raus → flachere Leiste (Logik in script.js) */
+.site-header.is-compact {
+  padding-top: 0;
+  padding-bottom: 0;
 }
 .site-header__logo { margin-top: calc(9 * var(--u)); }
 .site-header__logo img {

@@ -533,6 +533,7 @@
 /* ---------- Sticky-Header ----------
    - über dem Hero-Video: immer transparent mit weißer Schrift
    - runterscrollen: gleitet nach oben aus dem Bild (.is-hidden)
+   - sobald gescrollt: ohne Padding oben/unten, also flacher (.is-compact)
    - hochscrollen: kommt zurück – weiß mit schwarzer Schrift (.is-solid) aber erst,
      wenn der Header nicht mehr über dem Hero-Video liegt */
 (function () {
@@ -572,6 +573,7 @@
     }
     // Weiß nur außerhalb des Hero-Videos (beim Einblenden schon vorher gesetzt, solange noch versteckt)
     header.classList.toggle('is-solid', !overHero(y));
+    header.classList.toggle('is-compact', y > TOP);
     if (Math.abs(dy) > DELTA || y <= TOP) lastY = y;
   }
 
