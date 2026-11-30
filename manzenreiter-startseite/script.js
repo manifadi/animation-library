@@ -531,20 +531,14 @@
 })();
 
 /* ---------- Sticky-Header ----------
-   - über dem Hero-Video: immer transparent mit weißer Schrift
-   - runterscrollen: gleitet nach oben aus dem Bild (.is-hidden)
-   - sobald gescrollt: ohne Padding oben/unten, also flacher (.is-compact)
-   - hochscrollen: kommt zurück – weiß mit schwarzer Schrift (.is-solid) aber erst,
-     wenn der Header nicht mehr über dem Hero-Video liegt */
+   - ganz oben: transparent (über dem Hero-Video mit weißer Schrift)
+   - sobald runtergescrollt wird: gleitet nach oben aus dem Bild (.is-hidden)
+   - gescrollt: ohne Padding oben/unten, also flacher (.is-compact)
+   - ein wenig hochscrollen (egal wo, außer ganz oben): kommt zurück – weiß mit
+     schwarzer Schrift (.is-solid) */
 (function () {
   var header = document.querySelector('.site-header');
   if (!header) return;
-  var hero = document.querySelector('.hero');
-
-  // Liegt der Header (noch) über dem Hero-Video?
-  function overHero(y) {
-    return hero ? y < hero.offsetTop + hero.offsetHeight - header.offsetHeight : y <= 10;
-  }
 
   var root = document.documentElement;
   var TOP = 10;        // bis hierhin gilt "ganz oben"
@@ -552,28 +546,33 @@
   var lastY = window.scrollY;
   var ticking = false;
 
+  // Transparent nur ganz oben, sonst weißer Hintergrund
+  function setState(y) {
+    header.classList.toggle('is-solid', y > TOP);
+    header.classList.toggle('is-compact', y > TOP);
+  }
+
   function update() {
     ticking = false;
     var y = window.scrollY;
     var dy = y - lastY;
 
-    // Während Preloader, Menü oder Panel ist das Scrollen gesperrt → nur die Farbe anpassen
+    // Während Preloader, Menü oder Panel ist das Scrollen gesperrt → nur den Zustand anpassen
     if (root.classList.contains('is-loading') || root.classList.contains('menu-open')) {
-      header.classList.toggle('is-solid', !overHero(y));
+      setState(y);
       lastY = y;
       return;
     }
 
     if (y <= TOP) {
       header.classList.remove('is-hidden');
-    } else if (dy > DELTA && y > header.offsetHeight) {
+    } else if (dy > DELTA) {
       header.classList.add('is-hidden');
     } else if (dy < -DELTA) {
       header.classList.remove('is-hidden');
     }
-    // Weiß nur außerhalb des Hero-Videos (beim Einblenden schon vorher gesetzt, solange noch versteckt)
-    header.classList.toggle('is-solid', !overHero(y));
-    header.classList.toggle('is-compact', y > TOP);
+    // schon gesetzt, solange der Header versteckt ist → kommt direkt weiß zurück
+    setState(y);
     if (Math.abs(dy) > DELTA || y <= TOP) lastY = y;
   }
 
@@ -583,15 +582,13 @@
 
   // Tastatur: Fokus im Header holt ihn zurück
   header.addEventListener('focusin', function () {
-    header.classList.toggle('is-solid', !overHero(window.scrollY));
+    setState(window.scrollY);
     header.classList.remove('is-hidden');
   });
 
-  // Beim Laden: weiß nur, wenn die Seite schon unterhalb des Hero-Videos steht
-  header.classList.toggle('is-solid', !overHero(window.scrollY));
-  window.addEventListener('load', function () {
-    header.classList.toggle('is-solid', !overHero(window.scrollY));
-  });
+  // Beim Laden: weiß, falls die Seite nicht ganz oben steht
+  setState(window.scrollY);
+  window.addEventListener('load', function () { setState(window.scrollY); });
 })();
 
 /* ---------- Footer-"M" ----------
