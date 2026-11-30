@@ -29,7 +29,6 @@
       titel: 'Pädagoge',
       text: 'Als Pädagoge ist es mir ein Anliegen, einerseits vorwiegend junge Menschen beim Komponieren zu begleiten und Rahmenbedingungen zu schaffen, in denen sie ihre eigene Sprache finden und entwickeln können, und andererseits Studierende im Rahmen des Studiums der Kompositionspädagogik an der KUG auf diese Aufgabe des Initiierens und Begleitens von Kompositionsprozessen vorzubereiten. In meiner Dissertation habe ich eine theoretische Grundlegung der Kompositionspädagogik als Fachrichtung der Musikpädagogik vorgelegt.',
       links: [
-        { label: 'Komponierwerkstatt', url: 'https://schoenberg.at/de/vermittlung/komponierwerkstatt', extern: true },
         { label: 'KUG – Personenprofil', url: 'https://www.kug.ac.at/personen/magart-drphil-helmut-schmidinger', extern: true },
         { label: 'Kompositionspädagogik', url: 'https://institut1.kug.ac.at/studienrichtungen/kompositionspaedagogik', extern: true }
       ]
@@ -38,7 +37,7 @@
       titel: 'Forscher',
       text: 'Was immer ich mache, ist von der Neugierde des Forschens in Form mehr oder weniger strukturierten Suchens erfüllt, indem ich Fragen stelle und in jeder gefundenen Antwort neue Fragen entdecke.',
       links: [
-        { label: 'Young Science – Profil', url: 'https://youngscience.oead.at/de/wissenschaftsvermittlung/wissenschaftsbotschafter-innen/botschafter-profile/855', extern: true },
+        { label: 'Wissenschaftsbotschafter', url: 'https://youngscience.oead.at/de/wissenschaftsvermittlung/wissenschaftsbotschafter-innen/botschafter-profile/855', extern: true },
         { label: 'Forschung an der KUG', url: 'https://institut1.kug.ac.at/studienrichtungen/kompositionspaedagogik/forschung', extern: true },
         { label: 'Publikationen', url: '#', pdf: true }
       ]
