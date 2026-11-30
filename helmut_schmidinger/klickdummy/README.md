@@ -60,3 +60,7 @@ Inhalte und Struktur sind identisch, B vereinheitlicht nur Typografie, Labels, K
 
 **Version C** (`?v=c`) = B + einfachere Wege: `assets/css/version-c.css`, `assets/js/version-c.js` (dort erklärt, inkl. WP-Umsetzung).
 Markup nur für C trägt `data-only-c`, in C ausgeblendetes `data-not-c`. Neue Seite `facetten.html` (Inhaltstyp „Facette“, nur in C verlinkt).
+
+## Vorher / Nachher (Feedback Helmut 12/2026)
+- `../klickdummy-vorher/` = eingefrorener Stand vor dem Feedback (Commit 0156e66) – nur zum Vergleichen, nicht weiterpflegen.
+- Umschalter „Stand: Vorher | Nachher“ unten links (assets/js/version.js) öffnet dieselbe Seite im anderen Stand.

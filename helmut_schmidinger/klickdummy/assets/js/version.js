@@ -36,8 +36,21 @@
       // B und C: Datum einheitlich „10. Nov. 2026“ statt „2026-11-10“
       if (v !== 'a') t.nodeValue = (+d[3]) + '. ' + MONTHS[+d[2] - 1] + ' ' + d[1];
     });
-    // Umschalter (nicht im Online-Stand)
-    if (FIXED) return;
+    // Vorher/Nachher-Vergleich (Feedback Helmut 12/2026): gleiche Seite im anderen Stand
+    if (FIXED) {
+      var CMP = { self: 'Nachher', path: '../klickdummy-vorher/' };
+      var page = location.pathname.split('/').pop() || 'index.html';
+      var other = CMP.path + page + location.hash;
+      var bar = document.createElement('nav');
+      bar.className = 'v-ab';
+      bar.setAttribute('aria-label', 'Vergleich vorher / nachher');
+      bar.innerHTML = '<span>Stand</span>' + ['Vorher', 'Nachher'].map(function (x) {
+        return x === CMP.self ? '<a aria-current="true">' + x + '</a>' : '<a href="' + other + '">' + x + '</a>';
+      }).join('');
+      document.body.appendChild(bar);
+      return;
+    }
+    // Umschalter A/B/C (nur ohne FIXED)
     var url = function (x) {
       var p = new URLSearchParams(location.search); p.set('v', x);
       return location.pathname + '?' + p.toString() + location.hash;

@@ -131,13 +131,22 @@
         chip.classList.add('is-active'); chip.setAttribute('aria-pressed', 'true');
         var key = chip.dataset.context;
         $$('.c-work-row', clist).forEach(function (r) { r.classList.toggle('is-hidden', key !== 'alle' && r.dataset.context.split(' ').indexOf(key) === -1); });
-        if (ctitle) ctitle.textContent = chip.dataset.label;
+        if (ctitle) { ctitle.textContent = chip.dataset.label; ctitle.hidden = false; }
+        clist.hidden = false;   // „Werke nach Instrument“: Liste erst nach der Auswahl zeigen
       });
     });
     // kontexte.html#genuss → Kontext vorwählen (Link von der Werkseite)
     var pre = location.hash && chips.querySelector('[data-context="' + location.hash.slice(1) + '"]');
     if (pre) pre.click();
   }
+
+  /* 5c. Kontakt: E-Mail-Adresse kopieren */
+  $$('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var done = function () { b.textContent = 'Kopiert ✓'; b.classList.add('is-done'); setTimeout(function () { b.textContent = 'Adresse kopieren'; b.classList.remove('is-done'); }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, done); else done();
+    });
+  });
 
   /* 5b. Werkseite: „Auf Anfrage“ bei Audio/Video hakt die Option im Formular an */
   $$('[data-anfrage]').forEach(function (a) {

@@ -940,3 +940,75 @@ html[data-version="c"] [data-not-c] { display: none !important; }
 /* Aufführungen auf der Werkseite: Werktitel nicht in jeder Zeile wiederholen */
 #auffuehrungen .c-event.is-static .c-event__title { display: none; }
 .c-facts dd a { color: var(--c-olive); text-decoration: underline; }
+
+/* ==========================================================================
+   Feedback Helmut 12/2026 (Kompromiss-Lösungen) – Prefix „body“ = gewinnt auch gegen version-b.css
+   ========================================================================== */
+/* Strich an Überzeilen überall weg (Reduktion) */
+body .c-eyebrow::after { display: none; }
+body .c-eyebrow:empty { display: none; }
+
+/* Pfeile bleiben (zeigen: hier geht es weiter / ↗ = fremde Seite), aber feiner */
+body .c-link-arrow svg { width: 16px; height: 9px; }
+body .c-link-arrow { gap: .55rem; }
+body .c-event__arrow svg, body .c-work-row__arrow svg { width: 18px; height: 9px; }
+body .c-event__arrow, body .c-work-row__arrow { color: var(--c-muted); }
+body .c-btn svg[viewBox="0 0 28 14"] { width: 18px; height: 9px; }
+body .kv-panel__links svg { width: .85rem; }
+
+/* Termine: Vortrag/Workshop farblich abgesetzt (+ Wort „Vortrag“/„Workshop“ – nicht nur Farbe) */
+body .c-event[data-art="vortrag"], body .c-event[data-art="workshop"] { background: var(--c-olive-tint); box-shadow: inset 3px 0 0 var(--c-olive); }
+body .c-event[data-art="vortrag"]:hover, body .c-event[data-art="workshop"]:hover { background: #e4e6cc; }
+body .c-event[data-art] .c-event__type { color: var(--c-olive-dark); font-weight: 600; }
+body .c-events--compact .c-event[data-art] { padding-inline: var(--s-2); }
+
+/* Zum Werk: Gattungskacheln – nur Name (grün = klickbar) + Anzahl + kleiner Pfeil */
+body .p-cat-grid .c-cat-card { min-height: 0; gap: var(--s-2); padding: var(--s-3); background: var(--c-white); border: 1px solid var(--c-hairline, var(--c-line)); }
+body .p-cat-grid .c-cat-card__title { color: var(--c-olive); font-size: 1.35rem; }
+body .p-cat-grid .c-cat-card__foot { color: var(--c-muted); }
+body .p-cat-grid .c-cat-card__count { font-size: var(--fs-small); letter-spacing: 0; text-transform: none; color: var(--c-muted); }
+body .p-cat-grid .c-cat-card__foot svg { width: 18px; }
+body .p-cat-grid .c-cat-card:hover { background: var(--c-white); border-color: var(--c-olive); }
+body .p-cat-grid .c-cat-card:hover .c-cat-card__title { color: var(--c-olive-dark); }
+body .p-cat-grid .c-cat-card:hover .c-cat-card__count { color: var(--c-muted); }
+body .p-cat-grid .c-cat-card:hover .c-cat-card__foot { color: var(--c-olive); }
+body .c-teaser--dark .c-teaser__foot { padding-top: var(--s-2); }
+
+/* Zum Werk: Werke nach Instrument */
+.p-instruments__lead { max-width: 620px; margin: 0 0 var(--s-3); color: var(--c-ink-80); }
+.p-instruments .c-chips { margin-bottom: var(--s-3); }
+.p-instruments__title { margin: var(--s-3) 0 var(--s-2); font-family: var(--f-sans); font-size: var(--fs-small); font-weight: 500; color: var(--c-muted); }
+body .c-works--instr .c-work-row { grid-template-columns: 1fr 100px 24px; }
+@media (max-width: 640px) { body .c-works--instr .c-work-row { grid-template-columns: 1fr 24px; } body .c-works--instr .c-work-row__meta { display: none; } }
+
+/* Diskographie: Titel zuerst, ohne Jahr */
+body .c-work-row--disc { grid-template-columns: 1fr 24px; }
+.c-work-row__text { margin: .25rem 0 0; font-size: var(--fs-small); color: var(--c-muted); }
+
+/* Werkseite: Bild links, Daten rechts · mobil Bild unter den Daten */
+body .p-work-intro { grid-template-columns: 200px minmax(0, 1fr); }
+@media (max-width: 860px) {
+  body .p-work-intro { grid-template-columns: 1fr; }
+  body .p-work-intro__score { order: 2; max-width: 280px; }
+}
+body .p-work-intro__score figcaption { margin-top: .4rem; }
+.p-work-back { margin: var(--s-6) 0 0; padding-top: var(--s-3); border-top: 1px solid var(--c-line); }
+
+/* Kontakt: ohne Formular – Angaben größer, E-Mail zum Kopieren */
+body .c-contact--large .c-contact__value { font-size: 1.25rem; }
+.c-copy { display: inline-flex; align-items: center; margin-top: .6rem; padding: .35rem .75rem; border: 1px solid var(--c-line); background: transparent; font: inherit; font-size: var(--fs-small, .9375rem); color: var(--c-ink); cursor: pointer; }
+.c-copy:hover { border-color: var(--c-ink); }
+.c-copy.is-done { border-color: var(--c-olive); color: var(--c-olive-dark); }
+body .c-contact--large .c-contact__item { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* Footer: schmal */
+body .site-footer__slim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); padding-block: var(--s-4) var(--s-3); }
+body .site-footer__slim .site-footer__brand { margin: 0; font-size: 1.35rem; }
+body .site-footer__slim .site-footer__brand span { display: inline; }
+.site-footer__contact { font-style: normal; }
+.site-footer__downloads { display: flex; flex-wrap: wrap; gap: .25rem var(--s-3); margin: 0; padding: 0; list-style: none; }
+body .site-footer__bottom { padding-block: var(--s-2); }
+@media (max-width: 860px) { body .site-footer__slim { flex-direction: column; align-items: flex-start; } }
+body .c-contact--large { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
+body .c-contact--large .c-contact__item { flex: 0 1 auto; }
+body .c-contact--large a.c-contact__value { white-space: nowrap; }
