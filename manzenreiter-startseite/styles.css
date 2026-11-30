@@ -137,6 +137,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 /* Logo ist weiß → im weißen Zustand schwarz */
 .site-header.is-solid .site-header__logo img { filter: brightness(0); }
+/* Gescrollt: Logo auf 85 % – über die Breite statt transform, damit die Leiste
+   mitschrumpft. Ohne Übergang, wechselt zusammen mit dem Weiß auf einen Schlag. */
+.site-header.is-compact .site-header__logo img {
+  width: max(127.5px, calc(261.098 * .85 * var(--u)));
+}
 
 .site-nav {
   margin-left: auto;
