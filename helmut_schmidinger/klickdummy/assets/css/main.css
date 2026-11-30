@@ -956,11 +956,18 @@ body .c-event__arrow, body .c-work-row__arrow { color: var(--c-muted); }
 body .c-btn svg[viewBox="0 0 28 14"] { width: 18px; height: 9px; }
 body .kv-panel__links svg { width: .85rem; }
 
-/* Termine: Vortrag/Workshop farblich abgesetzt (+ Wort „Vortrag“/„Workshop“ – nicht nur Farbe) */
-body .c-event[data-art="vortrag"], body .c-event[data-art="workshop"] { background: var(--c-olive-tint); box-shadow: inset 3px 0 0 var(--c-olive); }
-body .c-event[data-art="vortrag"]:hover, body .c-event[data-art="workshop"]:hover { background: #e4e6cc; }
-body .c-event[data-art] .c-event__type { color: var(--c-olive-dark); font-weight: 600; }
-body .c-events--compact .c-event[data-art] { padding-inline: var(--s-2); }
+/* Termine: Art per Icon + Wort, alle Zeilen gleich (keine Fläche).
+   Leise Abstufung: Aufführung olivgrün, Vortrag/Workshop grau. */
+body .c-event__type { display: inline-flex; align-items: center; gap: .4rem; color: var(--c-olive); }
+body .c-event__type::before { content: ""; flex: none; width: 15px; height: 15px; background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+  /* Aufführung: Noten */
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l11-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='17' cy='16' r='3'/%3E%3C/svg%3E"); }
+body .c-event[data-art] .c-event__type { color: var(--c-muted); }
+/* Vortrag: Sprechblase */
+body .c-event[data-art="vortrag"] .c-event__type::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H10l-5 4v-4H4z'/%3E%3C/svg%3E"); }
+/* Workshop: Stift */
+body .c-event[data-art="workshop"] .c-event__type::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-5L16 4l4 4L9 19z'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E"); }
 
 /* Zum Werk: Gattungskacheln – nur Name (grün = klickbar) + Anzahl + kleiner Pfeil */
 body .p-cat-grid .c-cat-card { min-height: 0; gap: var(--s-2); padding: var(--s-3); background: var(--c-white); border: 1px solid var(--c-hairline, var(--c-line)); }
