@@ -110,19 +110,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   background-color: transparent;
   overflow-x: hidden;            /* fliegende Hover-Linie rechts außen abschneiden … */
   overflow-x: clip;              /* … (clip, wo unterstützt; sonst hidden) */
+  /* Hintergrund und Schriftfarbe wechseln bewusst ohne Übergang (auf einen Schlag) */
   transition:
     transform .7s var(--header-ease),
-    padding .5s var(--header-ease),
-    background-color .35s ease,
-    color .35s ease;
+    padding .5s var(--header-ease);
 }
 .site-header.is-hidden {
   transform: translateY(-100%);
   transition:
     transform .5s cubic-bezier(.7, 0, .84, 0),
-    padding .5s var(--header-ease),
-    background-color .35s ease,
-    color .35s ease;
+    padding .5s var(--header-ease);
 }
 .site-header.is-solid {
   background-color: var(--white);
@@ -137,7 +134,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .site-header__logo img {
   width: max(150px, calc(261.098 * var(--u)));
   height: auto;
-  transition: filter .35s ease;
 }
 /* Logo ist weiß → im weißen Zustand schwarz */
 .site-header.is-solid .site-header__logo img { filter: brightness(0); }

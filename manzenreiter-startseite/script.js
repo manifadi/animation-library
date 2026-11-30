@@ -546,10 +546,27 @@
   var lastY = window.scrollY;
   var ticking = false;
 
-  // Transparent nur ganz oben, sonst weißer Hintergrund
+  var HIDE_DURATION = 520;   // Wegschieben nach oben (.5s in styles.css) + etwas Luft
+  var hideTimer = null;
+
+  /* Weiß + flach erst, wenn der Header ganz aus dem Bild ist – beim Wegschieben von
+     ganz oben bleibt er also transparent. Ganz oben ist Weiß sofort weg. */
   function setState(y) {
-    header.classList.toggle('is-solid', y > TOP);
-    header.classList.toggle('is-compact', y > TOP);
+    if (y <= TOP) {
+      clearTimeout(hideTimer);
+      header.classList.remove('is-solid', 'is-compact');
+    }
+  }
+  function goSolid() {
+    header.classList.add('is-solid', 'is-compact');
+  }
+  function hide() {
+    if (header.classList.contains('is-hidden')) return;
+    header.classList.add('is-hidden');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () {
+      if (header.classList.contains('is-hidden') && window.scrollY > TOP) goSolid();
+    }, HIDE_DURATION);
   }
 
   function update() {
@@ -567,11 +584,12 @@
     if (y <= TOP) {
       header.classList.remove('is-hidden');
     } else if (dy > DELTA) {
-      header.classList.add('is-hidden');
+      hide();
     } else if (dy < -DELTA) {
+      clearTimeout(hideTimer);
+      goSolid();                     // kommt beim Hochscrollen immer weiß zurück
       header.classList.remove('is-hidden');
     }
-    // schon gesetzt, solange der Header versteckt ist → kommt direkt weiß zurück
     setState(y);
     if (Math.abs(dy) > DELTA || y <= TOP) lastY = y;
   }
@@ -582,13 +600,12 @@
 
   // Tastatur: Fokus im Header holt ihn zurück
   header.addEventListener('focusin', function () {
-    setState(window.scrollY);
+    if (window.scrollY > TOP) goSolid();
     header.classList.remove('is-hidden');
   });
 
   // Beim Laden: weiß, falls die Seite nicht ganz oben steht
-  setState(window.scrollY);
-  window.addEventListener('load', function () { setState(window.scrollY); });
+  if (window.scrollY > TOP) goSolid();
 })();
 
 /* ---------- Footer-"M" ----------
