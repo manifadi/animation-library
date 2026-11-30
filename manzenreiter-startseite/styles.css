@@ -125,11 +125,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   background-color: var(--white);
   color: var(--black);
 }
-/* Gescrollt: Padding oben und unten raus → flachere Leiste (Logik in script.js) */
+/* Gescrollt: flachere Leiste mit schmalem Rand oben/unten, Logo, Navigation und
+   Burger auf einer Mittellinie (Logik in script.js) */
 .site-header.is-compact {
-  padding-top: 0;
-  padding-bottom: 0;
+  padding-top: max(10px, calc(14 * var(--u)));
+  padding-bottom: max(10px, calc(14 * var(--u)));
+  align-items: center;
 }
+.site-header.is-compact .site-header__logo,
+.site-header.is-compact .site-nav,
+.site-header.is-compact .site-nav a,
+.site-header.is-compact .site-nav__toggle,
+.site-header.is-compact .burger { margin-top: 0; }
+.site-header.is-compact .site-nav { align-items: center; }
 .site-header__logo { margin-top: calc(9 * var(--u)); }
 .site-header__logo img {
   width: max(150px, calc(261.098 * var(--u)));
@@ -137,10 +145,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 /* Logo ist weiß → im weißen Zustand schwarz */
 .site-header.is-solid .site-header__logo img { filter: brightness(0); }
-/* Gescrollt: Logo auf 85 % – über die Breite statt transform, damit die Leiste
+/* Gescrollt: Logo auf 75 % – über die Breite statt transform, damit die Leiste
    mitschrumpft. Ohne Übergang, wechselt zusammen mit dem Weiß auf einen Schlag. */
 .site-header.is-compact .site-header__logo img {
-  width: max(127.5px, calc(261.098 * .85 * var(--u)));
+  width: max(112.5px, calc(261.098 * .75 * var(--u)));
 }
 
 .site-nav {
