@@ -330,7 +330,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .vfm-js .card__media[data-motion~="curtain"].vfm-in > img,
 .vfm-js .card__media[data-motion~="curtain"].vfm-in > video {
-  transition-delay: calc(var(--vfm-curtain-duration) * .45 + var(--curtain-delay, 0s));
+  transition-delay: calc(var(--vfm-curtain-duration) * .5 + var(--curtain-delay, 0s));
 }
 
 .card__label {
@@ -1484,7 +1484,8 @@ html.menu-open body { overflow: hidden; }
    Ausgenommen: Mega-Menü und Sidepanel (Logik in script.js).
    ========================================================= */
 .page-curtain {
-  --page-curtain-ease: cubic-bezier(.77, 0, .18, 1);
+  /* gleiche Dauer (0,8 s) und Kurve wie das Öffnen des Mega-Menüs (.menu.is-open) */
+  --page-curtain-ease: cubic-bezier(.76, 0, .24, 1);
   position: fixed;
   inset: 0;
   z-index: 10000;
@@ -1503,7 +1504,7 @@ html.is-arriving .page-curtain {
   transform: scaleY(1);
   transform-origin: center top;
   pointer-events: auto;
-  transition: transform .7s var(--page-curtain-ease);
+  transition: transform .8s var(--page-curtain-ease);
 }
 /* Auflösen: Fläche zieht nach unten ab */
 .page-curtain.is-revealing {
@@ -1592,3 +1593,13 @@ html.is-arriving .page-curtain {
   width: calc(var(--vfg-size) * .38);
   height: calc(var(--vfg-size) * .3474);   /* .38 × 128/140 (viewBox) */
 }
+
+/* =========================================================
+   Lenis Smooth Scroll (https://lenis.dev, Init in script.js)
+   Offizielles lenis.css. Menü und Sidepanel scrollen nativ (data-lenis-prevent).
+   ========================================================= */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }

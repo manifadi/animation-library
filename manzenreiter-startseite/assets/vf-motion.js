@@ -106,14 +106,14 @@
   var curtainIO = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       var el = entry.target;
-      if (entry.intersectionRatio >= (parseFloat(el.getAttribute('data-motion-threshold')) || 0.35)) {
+      if (entry.intersectionRatio >= (parseFloat(el.getAttribute('data-motion-threshold')) || 0.1)) {
         el.classList.add('vfm-in');
         if (!repeats(el)) curtainIO.unobserve(el);
       } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0 && repeats(el)) {
         el.classList.remove('vfm-in');   // nur beim Hochscrollen zurücksetzen
       }
     });
-  }, { threshold: [0, 0.1, 0.2, 0.35, 0.5] });
+  }, { threshold: [0, 0.05, 0.1, 0.2, 0.35, 0.5] });
 
   function initCurtain(el) {
     if (el.__vfmCurtain) return;

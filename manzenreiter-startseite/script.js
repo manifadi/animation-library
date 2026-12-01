@@ -734,3 +734,33 @@
     busy = false;
   });
 })();
+
+/* ---------- Lenis Smooth Scroll (https://lenis.dev) ----------
+   Weiches Scrollen mit Mausrad/Trackpad. Treibt das native Scrollen an, daher laufen
+   Header-Logik, Lift- und Curtain-Observer unverändert weiter.
+   Gestoppt, solange Preloader oder Mega-Menü offen sind; Menü und Sidepanel scrollen
+   nativ (data-lenis-prevent im HTML). Bei "Bewegung reduzieren" aus. */
+(function () {
+  if (!window.Lenis) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var lenis = new window.Lenis({
+    lerp: 0.1,            // Nachlauf: kleiner = weicher/träger (0.05–0.15 sinnvoll)
+    wheelMultiplier: 1
+  });
+  window.lenis = lenis;
+
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+
+  var root = document.documentElement;
+  var locked = null;
+  function sync() {
+    var lock = root.classList.contains('is-loading') || root.classList.contains('menu-open');
+    if (lock === locked) return;
+    locked = lock;
+    if (lock) lenis.stop(); else lenis.start();
+  }
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
+  sync();
+})();

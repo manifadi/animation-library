@@ -135,7 +135,7 @@ html.page-sale body { background: var(--green); }
 .vfm-js .sale-card__media[data-motion~="curtain"] > .sale-card__sold { opacity: 0; }
 .vfm-js .sale-card__media[data-motion~="curtain"].vfm-in > .sale-card__sold {
   opacity: 1;
-  transition: opacity 0s calc(var(--vfm-curtain-duration) * .45);
+  transition: opacity 0s calc(var(--vfm-curtain-duration) * .5);
 }
 
 .sale-card__title {

@@ -30,7 +30,7 @@
 <div class="page-curtain" aria-hidden="true"></div>
 
 <!-- Vollbild-Menü (Figma: Website Design (2026) / 11 Navigation 1 + 2) -->
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Animationserklärungen" hidden>
+<div class="menu" id="menu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Animationserklärungen" hidden>
   <div class="menu__top">
     <a class="menu__logo" href="../index.html">
       <img src="../assets/logo.svg" alt="Manzenreiter" />
@@ -59,7 +59,7 @@
 </div>
 
 <!-- Sidepanel: Animationserklärungen (Figma: Website Content Aufbereitung / Sidepanel) -->
-<div class="sidepanel" id="sidepanel" hidden>
+<div class="sidepanel" id="sidepanel" data-lenis-prevent hidden>
   <div class="sidepanel__backdrop" data-panel-close></div>
   <aside class="sidepanel__panel" role="dialog" aria-modal="true" aria-labelledby="sidepanel-title">
     <button class="sidepanel__close" type="button" aria-label="Erklärung schließen" data-panel-close>
@@ -183,7 +183,7 @@ document.querySelectorAll('[data-lift-children]').forEach(box =&gt; {
           <pre><code>.vfm-w {
   display: inline-block;
   opacity: .5;
-  filter: blur(8px);
+  filter: blur(6.4px);
   transform: translateY(.45em);
   transition:
     opacity .9s cubic-bezier(.16, 1, .3, 1),
@@ -196,11 +196,11 @@ document.querySelectorAll('[data-lift-children]').forEach(box =&gt; {
       <article class="sidepanel__article" data-panel="curtain" hidden>
         <h2 class="sidepanel__title">Curtain-Image-Reveal</h2>
         <div class="sidepanel__text">
-          <p>Sobald ein Bild oder Video zu etwa einem Drittel sichtbar ist, fällt eine schwarze Fläche von oben darüber, gibt das Medium frei und zieht nach unten ab. Das Medium gleitet dabei aus einem leichten Zoom in Position. Die drei Kacheln starten mit je 150 ms Versatz.</p>
+          <p>Sobald ein Bild oder Video zu etwa 10 % sichtbar ist, fällt eine schwarze Fläche von oben darüber, gibt das Medium frei und zieht nach unten ab. Das Medium gleitet dabei aus einem leichten Zoom in Position. Die drei Kacheln starten mit je 150 ms Versatz.</p>
         </div>
         <h3 class="sidepanel__sub">So funktioniert es</h3>
         <div class="sidepanel__text">
-          <p>Die Fläche ist ein <code>::after</code> des Containers. Zwischen 45 % und 55 % der Animation wechselt der <code>transform-origin</code> von oben nach unten. Der Reveal läuft nur einmal pro Seitenaufruf.</p>
+          <p>Die Fläche ist ein <code>::after</code> des Containers. Bei 50 % der Animation deckt die Fläche voll ab, der <code>transform-origin</code> wechselt von oben nach unten und die Fläche zieht ohne Standzeit weiter ab. Das Medium wird im selben Moment sichtbar. Der Reveal läuft nur einmal pro Seitenaufruf.</p>
         </div>
         <h3 class="sidepanel__sub">Einbau in Pimcore</h3>
         <div class="sidepanel__text">
@@ -231,8 +231,14 @@ document.querySelectorAll('[data-lift-children]').forEach(box =&gt; {
   opacity: 0;
   transform: scale(1.08) translateY(-3%);
 }
+@keyframes curtain {
+  0%    { transform: scaleY(0); transform-origin: top;    animation-timing-function: cubic-bezier(.7, 0, .8, .68); }
+  50%   { transform: scaleY(1); transform-origin: top;    animation-timing-function: linear; }
+  50.1% { transform: scaleY(1); transform-origin: bottom; animation-timing-function: cubic-bezier(.2, .32, .3, 1); }
+  100%  { transform: scaleY(0); transform-origin: bottom; }
+}
 .vfm-in::after {
-  animation: curtain 1.6s cubic-bezier(.77, 0, .18, 1) both;
+  animation: curtain 1.6s both;
   animation-delay: var(--curtain-delay, 0s);
 }
 
@@ -244,12 +250,12 @@ document.querySelectorAll('[data-lift-children]').forEach(box =&gt; {
           <figcaption>JS</figcaption>
           <pre><code>const io = new IntersectionObserver(entries =&gt; {
   entries.forEach(e =&gt; {
-    if (e.intersectionRatio &gt;= .35) {
+    if (e.intersectionRatio &gt;= .1) {
       e.target.classList.add('vfm-in');
       io.unobserve(e.target);              // nur einmal
     }
   });
-}, { threshold: [0, .35] });
+}, { threshold: [0, .1] });
 
 document.querySelectorAll('[data-motion~="curtain"]').forEach(el =&gt; io.observe(el));</code></pre>
         </figure>
@@ -697,6 +703,7 @@ addEventListener('scroll', () =&gt; requestAnimationFrame(update), { passive: tr
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="sale.js"></script>   <!-- vor script.js: Karten müssen stehen, bevor die Reveals sie suchen -->
 <script src="../script.js"></script>
 </body>
