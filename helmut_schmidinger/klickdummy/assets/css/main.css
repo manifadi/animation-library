@@ -1019,3 +1019,7 @@ body .site-footer__bottom { padding-block: var(--s-2); }
 body .c-contact--large { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
 body .c-contact--large .c-contact__item { flex: 0 1 auto; }
 body .c-contact--large a.c-contact__value { white-space: nowrap; }
+
+/* Echte Werkdaten (Werkverzeichnis 2024): Werke ohne eigene Seite im Klickdummy – keine Link-Anmutung */
+body .c-work-row--plain:hover .c-work-row__title { color: inherit; }
+.c-work-row__text strong { font-weight: 500; color: var(--c-ink, inherit); }

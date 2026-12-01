@@ -40,3 +40,11 @@ Statischer HTML/CSS/JS-Klickdummy für den WordPress-Relaunch. Start: `index.htm
 ## Vorher / Nachher (Feedback Helmut 12/2026)
 - `../klickdummy-vorher/` = eingefrorener Stand vor dem Feedback (Commit 0156e66) – nur zum Vergleichen, nicht weiterpflegen.
 - Umschalter „Stand: Vorher | Nachher“ unten links (assets/js/version.js) öffnet dieselbe Seite im anderen Stand.
+
+## Echte Daten (Werkverzeichnis 2024)
+- Gattungslisten, Zähler, „Werke nach Instrument“, Diskographie und Kontexte stammen aus dem Werkverzeichnis (Stand 13.09.2024), automatisch ausgelesen: 150 Werke, 72 Aufnahmen, 31 Werke „für Schulen“ (Symbol im PDF).
+- Instrumente wurden aus der Besetzung abgeleitet (Orchesterwerke, Musiktheater, Bearbeitungen ausgenommen; bei Konzerten nur das Soloinstrument).
+- „Ensemble mit und ohne Solisten“ = Werke mit „Ensemble“ in der Besetzungszeile (im Werkverzeichnis Teil von „Soloinstrumente mit Orchester / Ensemble“).
+- Kontexte: Komponisten/Persönlichkeiten aus „Tips zur Programmkomposition“, Genuss und Bibelstellen aus den Werktexten.
+- Nur Werke mit eigener Seite im Klickdummy sind verlinkt; die übrigen Zeilen sind nicht klickbar.
+- Downloads: `assets/downloads/` (Werkverzeichnis, Druckfehlerliste Stand 01/2019).
