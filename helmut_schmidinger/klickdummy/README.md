@@ -41,10 +41,12 @@ Statischer HTML/CSS/JS-Klickdummy für den WordPress-Relaunch. Start: `index.htm
 - `../klickdummy-vorher/` = eingefrorener Stand vor dem Feedback (Commit 0156e66) – nur zum Vergleichen, nicht weiterpflegen.
 - Umschalter „Stand: Vorher | Nachher“ unten links (assets/js/version.js) öffnet dieselbe Seite im anderen Stand.
 
-## Echte Daten (Werkverzeichnis 2024)
-- Gattungslisten, Zähler, „Werke nach Instrument“, Diskographie und Kontexte stammen aus dem Werkverzeichnis (Stand 13.09.2024), automatisch ausgelesen: 150 Werke, 72 Aufnahmen, 31 Werke „für Schulen“ (Symbol im PDF).
-- Instrumente wurden aus der Besetzung abgeleitet (Orchesterwerke, Musiktheater, Bearbeitungen ausgenommen; bei Konzerten nur das Soloinstrument).
-- „Ensemble mit und ohne Solisten“ = Werke mit „Ensemble“ in der Besetzungszeile (im Werkverzeichnis Teil von „Soloinstrumente mit Orchester / Ensemble“).
-- Kontexte: Komponisten/Persönlichkeiten aus „Tips zur Programmkomposition“, Genuss und Bibelstellen aus den Werktexten.
-- Nur Werke mit eigener Seite im Klickdummy sind verlinkt; die übrigen Zeilen sind nicht klickbar.
-- Downloads: `assets/downloads/` (Werkverzeichnis, Druckfehlerliste Stand 01/2019).
+## Echte Daten (alte Website, Stand 2025/26)
+- Quelle: helmutschmidinger.at im Internet Archive (web.archive.org, Aufnahmen 08/2025–04/2026) – die Live-Seite zeigt bereits die Wartungsseite.
+- Daraus erzeugt: **162 Werkseiten** (`werk-*.html`), Gattungslisten mit Zählern, „Besonders für Schulen“ (36), „Werke nach Instrument“, Kontexte, Diskographie (73 Aufnahmen).
+- Je Werk übernommen: Untertitel, Jahr, Dauer, Besetzung, Libretto, Uraufführung, Erstaufführungen, Widmung, Auftraggeber, Einführungstext, Sätze, Verlag + Bestelllink, Pressestimmen, Aufnahmen (aus der Diskographie), YouTube-Links.
+- Fehlt im Archiv: Werkbilder/Partiturseiten (nicht gespeichert) → Werkseiten vorerst ohne Bild.
+- Instrumente aus Untertitel/Besetzung abgeleitet (Orchesterwerke, Musiktheater, Bearbeitungen ausgenommen; bei Konzerten nur Soloinstrument). Kontexte: Werkverzeichnis 2024 („Tips zur Programmkomposition“) + Werktexte.
+- Bestehende Seiten ohne Archiv-Eintrag bleiben: `werk-22-kreuzer.html`, `werk-kulinarium-vocale.html`.
+- Skripte + Rohdaten (auch als Basis für den WordPress-Import): `../_daten/` (`arch_parse.py` liest die Archivseiten, `build_site.py` erzeugt die Seiten).
+- Downloads: `assets/downloads/` (Werkverzeichnis 2024, Druckfehlerliste Stand 01/2019).

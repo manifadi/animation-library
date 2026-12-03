@@ -1023,3 +1023,5 @@ body .c-contact--large a.c-contact__value { white-space: nowrap; }
 /* Echte Werkdaten (Werkverzeichnis 2024): Werke ohne eigene Seite im Klickdummy – keine Link-Anmutung */
 body .c-work-row--plain:hover .c-work-row__title { color: inherit; }
 .c-work-row__text strong { font-weight: 500; color: var(--c-ink, inherit); }
+/* Werkseiten aus der alten Website: noch ohne Partiturbild */
+body .p-work-intro--noimg { grid-template-columns: minmax(0, 1fr); }

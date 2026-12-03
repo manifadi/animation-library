@@ -1,0 +1,789 @@
+[
+ {
+  "id": "125",
+  "work": "116",
+  "title": "Akrostichon",
+  "sub": "Konzert für Violine und Orchester (1995/1996)",
+  "perf": "Christian Altenburger, Violine | Bruckner Orchester Linz | Ingo Ingensand",
+  "media": [
+   "cd"
+  ],
+  "label": "Privater Mitschnitt (R 1995)"
+ },
+ {
+  "id": "92",
+  "work": "36",
+  "title": "Als Fridolin Flöte flöten ging",
+  "sub": "Blockflötengeschichte zum Mitspielen für Blockflötenquartett und Publikum (1997)",
+  "perf": "Blockflötenensemble „IL DOLCIMELO“ · Ingrid Leidl, Ursula Leidl, Peter M. Lackner, Peter Rauter · Christian Lichtenberg, Sprecher",
+  "media": [
+   "cd"
+  ],
+  "label": "CSM Production (R+C 1997)"
+ },
+ {
+  "id": "132",
+  "work": "7",
+  "title": "anagrammophon",
+  "sub": "für Klavier (1997)",
+  "perf": "Sophia Geisselhofer, Klavier",
+  "media": [
+   "cd"
+  ],
+  "label": "CD ZEITTASTEN 01 Studio Weinberg SW 010187-2 (R + C ????)"
+ },
+ {
+  "id": "135",
+  "work": "45",
+  "title": "Annäherung",
+  "sub": "für Viola, Klarinette und Violoncello (2002)",
+  "perf": "Teresa Nawara , Viola | Werner Mayrhuber, Klarinette | Elisabeth Stadler, Violoncello",
+  "media": [
+   "cd"
+  ],
+  "label": "CD VIOLA Studio Weinberg SW 010191-2 (R + C ????)"
+ },
+ {
+  "id": "142",
+  "work": "151",
+  "title": "a piacere",
+  "sub": "Sextett für Klavier und Streichquintett (2014)",
+  "perf": "",
+  "media": [
+   "cd"
+  ],
+  "label": "K & K Verlagsanstalt (R 2015)"
+ },
+ {
+  "id": "127",
+  "work": "110",
+  "title": "Art. 17a STGG",
+  "sub": "Notizen für Orchester (2001)",
+  "perf": "Bruckner Orchester Linz | Ingo Ingensand",
+  "media": [
+   "cd"
+  ],
+  "label": "Privater Mitschnitt der Uraufführung (R 2001)"
+ },
+ {
+  "id": "111",
+  "work": "44",
+  "title": "Attack und Decay",
+  "sub": "zum Sonatensatz in g KV 312 von Wolfgang Amadeus Mozart für Klavier (2005)",
+  "perf": "Clemens Zeilinger, Klavier",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkproduktion ORF OÖ (R )"
+ },
+ {
+  "id": "123",
+  "work": "69",
+  "title": "Ausgangspunkte",
+  "sub": "Hommage à Johannes Brahms für Orchester (1997)",
+  "perf": "Brünner Philharmoniker | Jirí Belohlávek",
+  "media": [
+   "cd"
+  ],
+  "label": "Privater Mitschnitt der Österreichischen Erstaufführung (R 1997)"
+ },
+ {
+  "id": "150",
+  "work": "29",
+  "title": "\" … between thin slices …\"",
+  "sub": "5 Intermezzi nach Incipits verschiedener Dichter für großes Orchester (2010/2011)",
+  "perf": "",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt SWR der Uraufführung (R 2012)"
+ },
+ {
+  "id": "144",
+  "work": "40",
+  "title": "\"da siz ich in meiner Einöde\"",
+  "sub": "Sinfonie in fünf Sätzen für Streichorchester (2009)",
+  "perf": "",
+  "media": [
+   "cd"
+  ],
+  "label": "privater Mitschnitt (R 2009)"
+ },
+ {
+  "id": "99",
+  "work": "12",
+  "title": "\"… das Geräusch von den Flügeln, die einander berührten …\"",
+  "sub": "Konzert für Violine, Violoncello und Streichorchester (2009/2010)",
+  "perf": "Christian Altenburger, Violine | Reinhard Latzko, Violoncello |Wiener Concert-Verein | Lior Shambadal",
+  "media": [
+   "cd",
+   "dvd"
+  ],
+  "label": "Rundfunkmitschnitt ORF OÖ (R 2010)"
+ },
+ {
+  "id": "146",
+  "work": "178",
+  "title": "\"Das ist alles Windhauch und Luftgespinst.\"",
+  "sub": "5 Fantasien für Flöte und Streichorchester (2019)",
+  "perf": "",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF der Uraufführung (R 2019)"
+ },
+ {
+  "id": "105",
+  "work": "18",
+  "title": "Das Leben ist eben nicht einfach nur schwarz oder weiß …",
+  "sub": "perSPEktiven für Orgel (2008)",
+  "perf": "Elke Eckerstorfer, Orgel",
+  "media": [
+   "cd"
+  ],
+  "label": "Privater Mitschnitt (R 2009)"
+ },
+ {
+  "id": "115",
+  "work": "120",
+  "title": "\"Das letzte Kapitel\"",
+  "sub": "Rondo nach dem gleichnamigen Gedicht von Erich Kästner für Violine, Sprecher, kleine Trommel und Streichorchester (2005)",
+  "perf": "Christian Altenburger, Violine | Julia Stemberger, Sprecherin | Wiener Concert-Verein | Krzysztof Penderecki",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF OÖ (R 2005)"
+ },
+ {
+  "id": "110",
+  "work": "92",
+  "title": "\"... dass sie schatten und licht geben ...\"",
+  "sub": "Liederzyklus nach Brieftexten von Wolfgang Amadeus Mozart für Bariton und Orchester (2006)",
+  "perf": "Wolfgang Holzmair | Bruckner Orchester Linz | Dennis Russell Davies",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF OÖ der Uraufführung (R 2006)"
+ },
+ {
+  "id": "148",
+  "work": "99",
+  "title": "Der Engel hob an",
+  "sub": "für gemischten Chor a cappella (2013)",
+  "perf": "",
+  "media": [
+   "cd"
+  ],
+  "label": "Mitschnitt Studio Weinberg"
+ },
+ {
+  "id": "108",
+  "work": "51",
+  "title": "Die Schnupftabaksdose",
+  "sub": "nach Texten von Joachim Ringelnatz für gemischten Chor a cappella (1992)",
+  "perf": "daraus: Die Schnupftabaksdose / Ein männlicher Briefmark / Sie faule, verbummelte Schlampe · company of music | Johannes Hiemetsberger",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF OÖ (R 2008)"
+ },
+ {
+  "id": "109",
+  "work": "39",
+  "title": "\"Drei Kratere nur mische ich für die Vernünftigen\"",
+  "sub": "für Klarinette, Violine, Viola und Violoncello (2007/2008)",
+  "perf": "Gerald Pachinger, Klarinette | Christian Altenburger, Violine | Thomas Selditz, Viola | Reinhard Latzko, Violoncello",
+  "media": [
+   "cd"
+  ],
+  "label": "Musiksammlung des Landes Oberösterreich SW 010412-2 (R 2008, C2012)"
+ },
+ {
+  "id": "119",
+  "work": "31",
+  "title": "Duo",
+  "sub": "für Querflöte Solo (2000)",
+  "perf": "Kathrin Lösch, Querflöte",
+  "media": [
+   "cd"
+  ],
+  "label": "PRIMA 2003 Musik der Jugend (R + C 2003)"
+ },
+ {
+  "id": "174",
+  "work": "203",
+  "title": "\"Ein bisschen Märchen ist dies schon [...] So soll es sein.\"",
+  "sub": "(2019)",
+  "perf": "Anton Bashynskyi, Klavier",
+  "media": [],
+  "label": "col legno (R + C 2023)"
+ },
+ {
+  "id": "152",
+  "work": "201",
+  "title": "\"... einzelne Puncte ihrer Flugbahn ...\"",
+  "sub": "Beinahe 17 Einträge in Beethovens Konversationshefte (2020/2021)",
+  "perf": "Klenke Quartett",
+  "media": [],
+  "label": "Rundfunkmitschnitt NDR der Uraufführung (R 2019)"
+ },
+ {
+  "id": "89",
+  "work": "132",
+  "title": "Elf Aphorismen",
+  "sub": "für Violoncello und Bläsertrio (1992)",
+  "perf": "Marcus Pouget, Violoncello | Erwin Klambauer, Querflöte | Peter Tavernaro, Oboe |Werner Mayrhuber, Klarinette",
+  "media": [
+   "cd"
+  ],
+  "label": "CD ORF OÖ 94/1 (R + C 1994)"
+ },
+ {
+  "id": "104",
+  "work": "41",
+  "title": "\"… erneuern sich ständig und bleiben sich selbst treu.\"",
+  "sub": "für Orgel (2007)",
+  "perf": "Elke Eckerstorfer, Orgel",
+  "media": [
+   "cd"
+  ],
+  "label": "Privater Mitschnitt (R 2009)"
+ },
+ {
+  "id": "154",
+  "work": "38",
+  "title": "Operation Fliegenklappe",
+  "sub": "Crimical für Jugendliche in 3 Akten (1996)",
+  "perf": "Chor und Orchester der Musikhauptschule Lambach | Christoph Niederhauser · daraus: \"Fliegenklappe ist das Zeichen\"",
+  "media": [],
+  "label": "BAL-9432-1 (R"
+ },
+ {
+  "id": "113",
+  "work": "34",
+  "title": "frei schwebend",
+  "sub": "aus: Zwei Träumereien für Klavier ((2005))",
+  "perf": "Magdalena Lang, Klavier",
+  "media": [],
+  "label": "CD ZEITTASTEN 05 Studio Weinberg SW 010262-2 (R + C ????)"
+ },
+ {
+  "id": "156",
+  "work": "23",
+  "title": "Gefülltes Gansl",
+  "sub": "für gemischten Chor a cappella, aus: Kulinarium Vocale ((2010))",
+  "perf": "Hard-Chor | Alexander Koller",
+  "media": [],
+  "label": "Mitschitt ORF OÖ (Treffpunkt Neue Musik)"
+ },
+ {
+  "id": "158",
+  "work": "23",
+  "title": "Gefülltes Gansl",
+  "sub": "für gemischten Chor a cappella, aus: Kulinarium Vocale ((2010))",
+  "perf": "Hard-Chor | Alexander Koller",
+  "media": [],
+  "label": "Mitschnitt Studio Weinberg"
+ },
+ {
+  "id": "130",
+  "work": "46",
+  "title": "\"Gesang zwischen den Stühlen\"",
+  "sub": "Eine sachliche Romanze für Klarinette, Violoncello und Klavier (2001)",
+  "perf": "Werner Mayrhuber, Klarinette | Elisabeth Ragl, Violoncello | Gerhard Hofer, Klavier",
+  "media": [
+   "cd"
+  ],
+  "label": "CD ARGE KLANG 010201"
+ },
+ {
+  "id": "112",
+  "work": "32",
+  "title": "geschüttelt, nicht gerührt",
+  "sub": "ein musikalisches Spiel mit Würfeln nach Mozarts Fragment zu KV Anh. 51 (501a) für Violine (1. Lage), Violoncello (1. Lage) und Klavier (2006)",
+  "perf": "Linda Lang, Violine | Marlene Gumpoldsberger, Violoncello | Johannes Teufl, Klavier",
+  "media": [
+   "cd"
+  ],
+  "label": "CD ZEITTASTEN 06 Studio Weinberg SW 010277-2 (R + C ????)"
+ },
+ {
+  "id": "114",
+  "work": "33",
+  "title": "Herzspur",
+  "sub": "aus: Zwei Träumereien für Klavier ((2005))",
+  "perf": "Barbara Friedl, Klavier",
+  "media": [],
+  "label": "CD ZEITTASTEN 05 Studio Weinberg SW 010262-2 (R + C ????)"
+ },
+ {
+  "id": "162",
+  "work": "157",
+  "title": "„hoc scripserunt“",
+  "sub": "5 Sonette an Don Quijote von der Mancha für Violoncello und Orchester (2015)",
+  "perf": "Kian Soltani | Württembergische Philharmonie Reutlingen | Ola Rudner",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF Vorarlberg der ÖEA"
+ },
+ {
+  "id": "164",
+  "work": "148",
+  "title": "Ich glaube, darum rede ich",
+  "sub": "aus dem Psalm 116 für gemischten Chor und 3 Posaunen (2014)",
+  "perf": "Linzer Jeunesse-Chor | Wolfgang Mayrhofer",
+  "media": [
+   "cd"
+  ],
+  "label": "CD Alleluja! Anton Bruckner Spiegelungen (musica sacra) (R + P 2015)"
+ },
+ {
+  "id": "118",
+  "work": "15",
+  "title": "Intermezzo",
+  "sub": "für Klavier (2003)",
+  "perf": "Ludwig Schwab, Klavier",
+  "media": [
+   "cd"
+  ],
+  "label": "CD ZEITTASTEN 04 Studio Weinberg SW 010232-2 (R + C ????)"
+ },
+ {
+  "id": "131",
+  "work": "2",
+  "title": "Jet-Set-Trio in 3 Minuten",
+  "sub": "für Violine, Violoncello und Klavier (2000)",
+  "perf": "Sophie Kargl, Violine | Sebastian Kargl, Violoncello | Andrea Hopf, Klavier",
+  "media": [
+   "cd"
+  ],
+  "label": "CD ZEITTASTEN 01 Studio Weinberg SW 010187-2 (R + C ????)"
+ },
+ {
+  "id": "124",
+  "work": "70",
+  "title": "Kammermusik",
+  "sub": "für großes Orchester (1997/1998)",
+  "perf": "Mozarteum Orchester | Hubert Soudant",
+  "media": [
+   "cd"
+  ],
+  "label": "Privater Mitschnitt der Uraufführung (R 1998)"
+ },
+ {
+  "id": "134",
+  "work": "13",
+  "title": "Konzert",
+  "sub": "für Violine und Blasorchester (1991)",
+  "perf": "Christian Altenburger, Violine | Österreichische Kammersymphoniker | Ernst Theis",
+  "media": [
+   "cd"
+  ],
+  "label": "CD - ORF/OÖ 94/1 (R 1992, C 1994)"
+ },
+ {
+  "id": "87",
+  "work": "115",
+  "title": "Konzert",
+  "sub": "für Violoncello und Streichorchester (1994)",
+  "perf": "Martin Rummel, Violoncello | Oberösterreichisches Kammerorchester | Helmut Trawöger",
+  "media": [],
+  "label": "privater Mitschnitt der UA"
+ },
+ {
+  "id": "166",
+  "work": "147",
+  "title": "Mein Engel, mein alles, mein Ich",
+  "sub": "Liederzyklus nach Ludwig van Beethovens Brief \"An die unsterbliche Geliebte\" für Bariton und Klavier (2014)",
+  "perf": "Wolfgang Holzmair, Bariton | Dario Vagliengo, Klavier",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF OÖ der Uraufführung"
+ },
+ {
+  "id": "168",
+  "work": "165",
+  "title": "Ménage à trois",
+  "sub": "9 Konstellationen für Streichtrio (2017)",
+  "perf": "OÖ. David Trio (Sabine Reiter, Violine | Peter Aigner, Viola | Andreas Pözlberger, Violoncello",
+  "media": [
+   "cd"
+  ],
+  "label": "privater Mitschnitt"
+ },
+ {
+  "id": "100",
+  "work": "48",
+  "title": "Metamorphosen über Joseph Haydn",
+  "sub": "Konzert für Violine und Orchester (2009)",
+  "perf": "Hibiki Kobayashi | Österreichisch-Ungarische Haydn Philharmonie | Adam Fischer",
+  "media": [
+   "cd",
+   "dvd"
+  ],
+  "label": "Privater Mitschnitt der Uraufführung (R 2009)"
+ },
+ {
+  "id": "97",
+  "work": "106",
+  "title": "Montagmorgen 1834",
+  "sub": "Transkription eines Briefes von Franz Liszt für Klavier (2010)",
+  "perf": "Chris Pichler, Rezitation | Clemens Zeilinger, Klavier",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF OÖ (R 2011)"
+ },
+ {
+  "id": "170",
+  "work": "142",
+  "title": "Neue Stimmen in der Stadt",
+  "sub": "Prolog und sechs ornithologische Miniaturen für gemischten Chor a cappella (2010)",
+  "perf": "Chor der WU | Andres Garcia",
+  "media": [],
+  "label": "privater Mitschnitt"
+ },
+ {
+  "id": "82",
+  "work": "25",
+  "title": "… nicht ehe die Trommeln verstummen …",
+  "sub": "Concertino für 2 kleine Trommeln und Kammerensemble (1997)",
+  "perf": "Ensemble 20. Jahrhundert / Peter Burwik",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt Ö1der Uraufführung"
+ },
+ {
+  "id": "78",
+  "work": "25",
+  "title": "… nicht ehe die Trommeln verstummen …",
+  "sub": "Concertino für 2 kleine Trommeln und Kammerensemble (1997)",
+  "perf": "Benjamin Schmidinger / Ensemble Kontrapunkte / Peter Keuschnig",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt Ö1"
+ },
+ {
+  "id": "122",
+  "work": "24",
+  "title": "\"Nur ein Hauch! - und er ist Zeit\"",
+  "sub": "Phantastische Fortschreibung von Schuberts D 703 für Streichorchester (2002)",
+  "perf": "Wiener Kammerorchester | Christoph Eberle",
+  "media": [
+   "cd"
+  ],
+  "label": "Privater Mitschnitt (R 2003)"
+ },
+ {
+  "id": "172",
+  "work": "141",
+  "title": "\"Nur ein Hauch! - und er ist Zeit!\"",
+  "sub": "eine phantastische Fortschreibung von Schuberts D 703 für Streichquartett (2002)",
+  "perf": "Hugo Wolf Quartett",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF Kärnten"
+ },
+ {
+  "id": "98",
+  "work": "5",
+  "title": "Postdormitium",
+  "sub": "für Streichorchester (1997)",
+  "perf": "Academia Allegro Vivo | Bijan Khadem-Missagh",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF Ö1 (R 2010)"
+ },
+ {
+  "id": "102",
+  "work": "4",
+  "title": "quasi Divertimento",
+  "sub": "für Bläseroktett (2009)",
+  "perf": "Oktavian Ensemble",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF OÖ der Uraufführung (R 2010)"
+ },
+ {
+  "id": "137",
+  "work": "136",
+  "title": "Restzeit",
+  "sub": "6 Vorschläge zu deren Gestaltung für Viola und Marimbaphon (2002)",
+  "perf": "Erntraud Passin, Viola | Albin Zaininger, Marimbaphon",
+  "media": [
+   "cd"
+  ],
+  "label": "Studio Weinberg SW 010191-2 (R + C 2003)"
+ },
+ {
+  "id": "90",
+  "work": "105",
+  "title": "Rhapsodie",
+  "sub": "für Cembalo (1991)",
+  "perf": "Gertrud Jetschgo, Cembalo",
+  "media": [
+   "cd"
+  ],
+  "label": "CD ORF OÖ 94/1 (R + C 1994)"
+ },
+ {
+  "id": "141",
+  "work": "11",
+  "title": "Sankt Magdalena",
+  "sub": "Anagramm für Bläserquintett (2001)",
+  "perf": "Mitglieder der Wiener Symphoniker",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF Vorarlberg (R 2016)"
+ },
+ {
+  "id": "79",
+  "work": "37",
+  "title": "Sechs Bagatellen über Ludwig van Beethoven",
+  "sub": "für Klavier zu vier Händen (2003)",
+  "perf": "Klavierduo Dino Sequi und Gerhard Hofer",
+  "media": [
+   "cd"
+  ],
+  "label": "Studio Weinberg SW 010237-2 (R + C 2005)"
+ },
+ {
+  "id": "80",
+  "work": "37",
+  "title": "Sechs Bagatellen über Ludwig van Beethoven",
+  "sub": "für Klavier zu vier Händen (2003)",
+  "perf": "Klavierduo Dino Sequi und Gerhard Hofer",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF OÖ (R ????)"
+ },
+ {
+  "id": "121",
+  "work": "135",
+  "title": "\"... schickt sich wahrscheinlich nicht in einem so ernsten Konzert.\"",
+  "sub": "Zehn Sätze aus „Leutnant Gustl“ von Arthur Schnitzler für Violine, Violoncello und Klavier (2003/2004)",
+  "perf": "Altenberg Trio Wien · Claus-Christian Schuster, Klavier | Amiram Ganz, Violine | Martin Hornstein, Violoncello",
+  "media": [
+   "cd"
+  ],
+  "label": "Musiksammlung des Landes Oberösterreich SW 010412-2 (R 2004, C 2012)"
+ },
+ {
+  "id": "91",
+  "work": "75",
+  "title": "Sinfonie",
+  "sub": "für Querflötenquartett (1993)",
+  "perf": "Ensemble HALIL · Erwin Klambauer, Flöte | Elisabeth Klambauer, Altflöte | Hubert Riepl, Bassflöte | Albert Pesendorfer, Kontrabassflöte",
+  "media": [
+   "cd"
+  ],
+  "label": "CD ORF OÖ 94/1 (R+C 1994)"
+ },
+ {
+  "id": "128",
+  "work": "55",
+  "title": "Solo",
+  "sub": "für Querflöte (1994)",
+  "perf": "Lucia Klonner, Querflöte",
+  "media": [
+   "cd"
+  ],
+  "label": "Gradus 2000 Studio Weinberg SW 010 140-2 (R 2000)"
+ },
+ {
+  "id": "139",
+  "work": "155",
+  "title": "... so werden wir sein wie die Träumenden",
+  "sub": "Psalm 126 für Oberstimmenchor und Klavier (2015)",
+  "perf": "Vokalensemble der Don Bosco Schulen Vöcklabruck | Christine Zeppetzauer, Leitung",
+  "media": [
+   "cd"
+  ],
+  "label": "BeispielsWeisen 3 NEUE CHORMUSIK aus Oberösterreich Studio Weinberg SW 010486-2 (R 2015, C 2016)"
+ },
+ {
+  "id": "138",
+  "work": "155",
+  "title": "... so werden wir sein wie die Träumenden",
+  "sub": "Psalm 126 für Oberstimmenchor und Klavier (2015)",
+  "perf": "Cameratat Kremsegg | Simone Weigl, Leitung | Tibor Pazmany, Klavier",
+  "media": [
+   "cd"
+  ],
+  "label": "CD CHORLANDSCHAFT OBERÖSTERREICH 8 Studio Weinberg SW 010525-2 (C 2018)"
+ },
+ {
+  "id": "117",
+  "work": "14",
+  "title": "Toccata",
+  "sub": "für Klavier zu vier Händen (2000)",
+  "perf": "Barbara Jetschgo, Eva Hollaus – Klavier",
+  "media": [
+   "cd"
+  ],
+  "label": "CD ZEITTASTEN 04 Studio Weinberg SW 010232-2 (R + C ????)"
+ },
+ {
+  "id": "116",
+  "work": "14",
+  "title": "Toccata",
+  "sub": "für Klavier zu vier Händen (2000)",
+  "perf": "Klavierduo Dino Sequi und Gerhard Hofer",
+  "media": [
+   "cd"
+  ],
+  "label": "CD Hommage Studio Weinberg SW 010237-2 (R + C 2005)"
+ },
+ {
+  "id": "133",
+  "work": "66",
+  "title": "\"… und das Rad des Lebens in Brand setzt ...\"",
+  "sub": "Konzert für Oboe und Streichorchester (2002/2003)",
+  "perf": "Peter Tavernaro, Oboe | Bruckner Orchester Linz | Ingo Ingensand",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF OÖ der Uraufführung (R 2003)"
+ },
+ {
+  "id": "75",
+  "work": "1",
+  "title": "\"... und haben fast die Sprache in der Fremde verloren.\"",
+  "sub": "Fünf Figuren für Violine und Violoncello (2005)",
+  "perf": "Christian Altenburger, Violine | Patrick Demenga, Violoncello",
+  "media": [
+   "cd"
+  ],
+  "label": "Musiksammlung des Landes Oberösterreich SW 010412-2 (Aufnahme 2005, Copyright 2012)"
+ },
+ {
+  "id": "96",
+  "work": "93",
+  "title": "\"… und mich nach ihm zu Tode sehnend.“",
+  "sub": "Oszillogramm nach Brieftexten von Gustav Mahler an Anna von Mildenburg für Sopran und Kammerensemble (2010/2011)",
+  "perf": "Ildiko Raimondi, Sopran | Wiener Virtuosen",
+  "media": [
+   "cd"
+  ],
+  "label": "Privater Mitschnitt der Uraufführung (R 2011)"
+ },
+ {
+  "id": "94",
+  "work": "123",
+  "title": "... und wenn sie sie nicht finden können ...",
+  "sub": "nach einem Text von George Bernhard Shaw für Sprecher, 2 Klarinetten und Schlagwerk (1998)",
+  "perf": "Hannes Raffaseder, Sprecher | Klaus Hasholzner und Gebhard Schneebichler, Klarinette | Josef Wieser, Schlagzeug",
+  "media": [
+   "cd"
+  ],
+  "label": "einklang records 001/001 (R+C 1998)"
+ },
+ {
+  "id": "136",
+  "work": "50",
+  "title": "… unvollendet …",
+  "sub": "das fast fertige Klavierstück mit der persönlichen Note (2001)",
+  "perf": "Lisa Hopf, Klavier",
+  "media": [
+   "cd"
+  ],
+  "label": "CD ZEITTASTEN 02 Studio Weinberg SW 010206-2 (R + C ????)"
+ },
+ {
+  "id": "81",
+  "work": "80",
+  "title": "Vier gefiederte Worte des Odysseus",
+  "sub": "für Oboe (1998)",
+  "perf": "Peter Tavernaro, Oboe",
+  "media": [
+   "cd"
+  ],
+  "label": "TONSTUDIO WEIKERT TW A13791 (R + C 2001)"
+ },
+ {
+  "id": "101",
+  "work": "3",
+  "title": "Von der Ellbogentechnik zum Fingerspitzengefühl",
+  "sub": "Sechs Tipps zum vierhändigen Umgang (2009)",
+  "perf": "Klavierduo Dino Sequi und Gerhard Hofer",
+  "media": [
+   "cd"
+  ],
+  "label": "Studio Weinberg SW 010356-2 (R + C 2010)"
+ },
+ {
+  "id": "126",
+  "work": "117",
+  "title": "\"Wenn die Strenge ein wenig nachgibt ...\"",
+  "sub": "Konzert für Klarinette, Klavier und 13 Streicher (1999/2000)",
+  "perf": "Sharon Kam, Klarinette | Gerhard Hofer, Klavier | Festival Strings Lucerne | Achim Fiedler",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt ORF OÖ (R 2000)"
+ },
+ {
+  "id": "129",
+  "work": "43",
+  "title": "\"Wenn sie schweigen, werden die Steine schreien\"",
+  "sub": "Musik wider das Vergessen für Violoncello und Perkussion (2000/2001)",
+  "perf": "Elisabeth Ragl, Violoncello | Wolfgang Reifeneder, Perkussion",
+  "media": [
+   "cd"
+  ],
+  "label": "CD ARGE KLANG 010201 (R ????)"
+ },
+ {
+  "id": "107",
+  "work": "16",
+  "title": "\"Wo der Bartl den Most holt\"",
+  "sub": "Sprüche, Gedichte und Geschichten rund um den Most für Bariton und Klavier (2008/2009)",
+  "perf": "Wolfgang Holzmair, Bariton | Paul Gulda, Klavier",
+  "media": [
+   "cd"
+  ],
+  "label": "Privater Mitschnitt der Uraufführung (R 2009)"
+ },
+ {
+  "id": "88",
+  "work": "107",
+  "title": "Zeitläufe",
+  "sub": "Suite für Klarinette in A (1992)",
+  "perf": "Werner Mayrhuber, Klarinette",
+  "media": [
+   "cd"
+  ],
+  "label": "CD ORF OÖ 94/1 (R + C 1994)"
+ },
+ {
+  "id": "95",
+  "work": "28",
+  "title": "Zum Beispiel Franz",
+  "sub": "Kammermusiktheater für eine Sängerin, einen Schauspieler und Streichquartett (2010/2011)",
+  "perf": "Franz Strasser, Schauspieler | Birgit Heindler, Sopran | Franz-Quartett",
+  "media": [
+   "dvd"
+  ],
+  "label": "Privater Mitschnitt der Uraufführung (R 2011)"
+ },
+ {
+  "id": "106",
+  "work": "17",
+  "title": "Zyklen",
+  "sub": "für Streichquartett (2008/2009)",
+  "perf": "Mozarteum Quartett Salzburg",
+  "media": [
+   "cd"
+  ],
+  "label": "Rundfunkmitschnitt BR der Uraufführung (R 2009)"
+ }
+]

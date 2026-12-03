@@ -23,7 +23,10 @@
     });
 
     var page = location.pathname.split('/').pop() || 'index.html';
-    var other = CMP.path + page + location.hash;
+    // Seiten, die es im Vorher-Stand nicht gibt (z. B. neue Werkseiten) → nächstliegende Übersicht
+    var VORHER = ['aktuelles.html','biographie.html','datenschutz.html','diskographie.html','gattung-bearbeitungen.html','gattung-ensemble.html','gattung-kammermusik.html','gattung-musiktheater.html','gattung-orchesterwerke.html','gattung-schulen.html','gattung-soloinstrumente-mit-orchester.html','gattung-solowerke.html','gattung-vokalwerke.html','impressum.html','index.html','kontakt.html','kontexte.html','preise.html','privates.html','styleguide.html','suche.html','termin-hilfe-mein-schueler-komponiert.html','termin-vom-alltagshoeren-zum-schoepferischen-hoeren.html','werk-22-kreuzer.html','werk-akrostichon.html','werk-als-fridolin-floete-floeten-ging.html','werk-anagrammophon.html','werk-begegnungszonen.html','werk-drei-kratere.html','werk-jet-set-trio.html','werk-kulinarium-vocale.html','werk-musterwerk-eigenverlag.html','werk-musterwerk-fremdverlag.html','werk-peter-und-der-wolf.html','werk-vier-gefiederte-worte.html','werk-was-macht-man-mit-einer-idee.html','werk-wo-der-bartl-den-most-holt.html','werk-zyklen.html','werk.html','zur-person.html'];
+    var target = VORHER.indexOf(page) > -1 ? page : (/^werk-/.test(page) ? 'werk.html' : 'index.html');
+    var other = CMP.path + target + (target === page ? location.hash : '');
     var bar = document.createElement('nav');
     bar.className = 'v-ab';
     bar.setAttribute('aria-label', 'Vergleich vorher / nachher');
