@@ -349,9 +349,12 @@ def page(w):
     if w['ctx']:
         chips = ''.join(f'<a class="c-chip" href="kontexte.html#{c}">{CTXNAME[c].replace(" und einzelne Werke", "")}</a>' for c in w['ctx'])
         out += f'<section class="c-block">\n  <div class="c-block__head"><h2>Kontexte</h2><a class="c-link-arrow" href="kontexte.html">Alle Kontexte {ARROW}</a></div>\n  <div class="c-chips" data-acf="kontext">{chips}</div>\n</section>\n'
-    ev = EVENTS.get(w['slug'], [])[:5]   # aktuelles.html ist absteigend sortiert → neueste zuerst
+    # Feedback Helmut: keine vergangenen Aufführungen auf der Werkseite → nur kommende (WP: Datum >= heute)
+    import datetime
+    today = datetime.date.today().isoformat()
+    ev = [a for a in EVENTS.get(w['slug'], []) if re.search(r'data-acf="datum">([\d-]+)<', a).group(1) >= today][::-1][:5]
     if ev:
-        out += f'<section class="c-block" id="auffuehrungen">\n  <div class="c-block__head"><h2>Aufführungen</h2><a class="c-link-arrow" href="aktuelles.html">Alle Termine {ARROW}</a></div>\n  <div class="c-events c-events--compact">' + ''.join(ev) + '</div>\n</section>\n'
+        out += f'<section class="c-block" id="auffuehrungen">\n  <div class="c-block__head"><h2>Kommende Aufführungen</h2><a class="c-link-arrow" href="aktuelles.html">Alle Termine {ARROW}</a></div>\n  <div class="c-events c-events--compact">' + ''.join(ev) + '</div>\n</section>\n'
     form_fields = ''
     if not w['eigen']:
         vname = w['verlag_name'].split(',')[0]
