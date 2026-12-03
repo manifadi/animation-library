@@ -1025,3 +1025,8 @@ body .c-work-row--plain:hover .c-work-row__title { color: inherit; }
 .c-work-row__text strong { font-weight: 500; color: var(--c-ink, inherit); }
 /* Werkseiten aus der alten Website: noch ohne Partiturbild */
 body .p-work-intro--noimg { grid-template-columns: minmax(0, 1fr); }
+
+/* Termine aus der alten Website (12/2026): Werk-Untertitel, Anmerkung, ältere Termine nachladen */
+.c-event__sub { display: block; margin: .1rem 0 .3rem; font-size: var(--fs-small); color: var(--c-muted); }
+.c-event__note { margin: 0 0 .5rem; font-size: var(--fs-small); font-style: italic; color: var(--c-muted); }
+[data-event-list] [data-older]:not(.is-shown) { display: none; }

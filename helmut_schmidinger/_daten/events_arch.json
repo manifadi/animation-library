@@ -1,0 +1,967 @@
+{
+ "auffuehrungen": [
+  {
+   "id": "1127",
+   "date": "2026-11-10",
+   "time": "",
+   "place": "Wels – Stadttheater",
+   "work": "243",
+   "title": "„22 Kreuzer für haidn und mich chokolade“",
+   "sub": "",
+   "perf": "Württembergische Philharmonie Reutlingen | Georg Köhler, Leitung",
+   "note": "Österreichische Erstaufführung"
+  },
+  {
+   "id": "1112",
+   "date": "2026-11-09",
+   "time": "",
+   "place": "Reutlingen (D) – Stadthalle",
+   "work": "243",
+   "title": "„22 Kreuzer für haidn und mich chokolade“",
+   "sub": "",
+   "perf": "Württembergische Philharmonie Reutlingen | Marc André, Leitung",
+   "note": "Uraufführung"
+  },
+  {
+   "id": "1123",
+   "date": "2026-08-30",
+   "time": "11:00 Uhr",
+   "place": "Mondsee – Schloss Mondsee",
+   "work": "95",
+   "title": "Serge Prokofieff: Peter und der Wolf",
+   "sub": "ein musikalisches Märchen für Erzähler und Kammerensemble",
+   "perf": "Lilja Steininger, Flöte | Céline Moinet, Oboe | Julian Bliss, Klarinette | Amy Harman, Fagott | Matthias Lingenfelder, Marc Destrubé, Violine | Matthias Buchholz, Viola | Quirine Viersen, Violoncello | Rainer Furthner, Schlagzeug | Oliver Triendl, Klavier | | Joseph Lorenz, Erzähler",
+   "note": ""
+  },
+  {
+   "id": "1126",
+   "date": "2026-07-09",
+   "time": "18:00 Uhr",
+   "place": "Graz",
+   "work": "36",
+   "title": "Als Fridolin Flöte flöten ging",
+   "sub": "Blockflötengeschichte zum Mitspielen für Blockflötenquartett und Publikum",
+   "perf": "Orchester der Helmut-Schmidinger-Musikschule Graz | Philipp Gaspari, Leitung",
+   "note": "In einem Arrangement für Musikschulorchester von Philipp Gaspari"
+  },
+  {
+   "id": "1120",
+   "date": "2026-06-28",
+   "time": "",
+   "place": "Muge (P) – Casa Cadaval",
+   "work": "2",
+   "title": "Jet-Set-Trio in 3 Minuten",
+   "sub": "für Violine, Violoncello und Klavier",
+   "perf": "Amadeus Trio Wien (Bernhard Parz, Klavier | Wolfgang David, Violine | Wolfgang Panhofer, Violoncello)",
+   "note": ""
+  },
+  {
+   "id": "1128",
+   "date": "2026-05-21",
+   "time": "15:00 Uhr",
+   "place": "Graz – Kunstuniversität",
+   "work": "80",
+   "title": "Vier gefiederte Worte des Odysseus",
+   "sub": "für Oboe",
+   "perf": "Milla Udvárhelyi, Oboe",
+   "note": "Daraus die Sätze: Proömium, Odysseus, \"... auf Menschenfleisch ist der Wein gut\""
+  },
+  {
+   "id": "1114",
+   "date": "2026-04-20",
+   "time": "19:30 Uhr",
+   "place": "Graz – Kunstuniversität, Florentinersaal",
+   "work": "219",
+   "title": "Masterclass",
+   "sub": "an der Kunstuniversität Graz",
+   "perf": "Studierende der Liedklasse Joseph Breinl interpretieren ausgewählte Lieder von Helmut Schmidinger in Zusammenarbeit mit dem Komponisten",
+   "note": ""
+  },
+  {
+   "id": "1109",
+   "date": "2026-03-08",
+   "time": "15:00 Uhr",
+   "place": "Walpersdorf – Schloss, Festsaal",
+   "work": "95",
+   "title": "Serge Prokofieff: Peter und der Wolf",
+   "sub": "ein musikalisches Märchen für Erzähler und Kammerensemble",
+   "perf": "Julia Stemberger, Erzählerin & Christian Altenburger und Freunde",
+   "note": ""
+  },
+  {
+   "id": "1108",
+   "date": "2026-02-20",
+   "time": "",
+   "place": "Mailand (I) – Teatro alla Scala, Auditorium",
+   "work": "2",
+   "title": "Jet-Set-Trio in 3 Minuten",
+   "sub": "für Violine, Violoncello und Klavier",
+   "perf": "Amadeus Trio Wien (Bernhard Parz, Klavier | Wolfgang David, Violine | Wolfgang Panhofer, Violoncello)",
+   "note": ""
+  },
+  {
+   "id": "1110",
+   "date": "2026-01-25",
+   "time": "11:00 Uhr",
+   "place": "Wien – Arnold Schönberg Center",
+   "work": "147",
+   "title": "Mein Engel, mein alles, mein Ich",
+   "sub": "Liederzyklus nach Ludwig van Beethovens Brief \"An die unsterbliche Geliebte\" für Bariton und Klavier",
+   "perf": "Günter Haumer, Bariton | Clara Murnig, Klavier",
+   "note": ""
+  },
+  {
+   "id": "1102",
+   "date": "2025-11-30",
+   "time": "16:00 Uhr",
+   "place": "Graz",
+   "work": "2",
+   "title": "Jet-Set-Trio in 3 Minuten",
+   "sub": "für Violine, Violoncello und Klavier",
+   "perf": "ALEA-Ensemble (Sigrid Präsent, Violine | Tobias Stosiek, Violoncello | Rita Melem, Klavier)",
+   "note": ""
+  },
+  {
+   "id": "1104",
+   "date": "2025-10-23",
+   "time": "19:00 Uhr",
+   "place": "Wien – Altes Rathaus",
+   "work": "2",
+   "title": "Jet-Set-Trio in 3 Minuten",
+   "sub": "für Violine, Violoncello und Klavier",
+   "perf": "ALEA-Ensemble (Igmar Jenner, Violine | Tobias Stosiek, Violoncello | Rita Melem, Klavier)",
+   "note": ""
+  },
+  {
+   "id": "1067",
+   "date": "2025-09-21",
+   "time": "",
+   "place": "Linz – Brucknerhaus",
+   "work": "231",
+   "title": "\"... weil Sie so schön mit den Augen hören können.\"",
+   "sub": "Kurzfilme für Streichquartett",
+   "perf": "Atalante-Quartett",
+   "note": "Uraufführung"
+  },
+  {
+   "id": "1082",
+   "date": "2025-07-09",
+   "time": "19:30 Uhr",
+   "place": "Meiringen (CH) – Michaelskirche",
+   "work": "233",
+   "title": "\"Verweile doch, du bist so schön!\"",
+   "sub": "Prolog und 5 Fermaten für Klavierquartett",
+   "perf": "Christian Altenburger, Violine | Hiyoli Togawa, Viola | Patrick Demenga, Violoncello | Björn Lehmann, Klavier",
+   "note": "Schweizer Erstaufführung"
+  },
+  {
+   "id": "1093",
+   "date": "2025-06-27",
+   "time": "",
+   "place": "Durres (AL) – Kathedrale Santa Lucia",
+   "work": "2",
+   "title": "Jet-Set-Trio in 3 Minuten",
+   "sub": "für Violine, Violoncello und Klavier",
+   "perf": "Amadeus Trio Wien (Bernhard Parz, Klavier | Wolfgang David, Violine | Wolfgang Panhofer, Violoncello)",
+   "note": ""
+  },
+  {
+   "id": "1100",
+   "date": "2025-05-28",
+   "time": "09:30 Uhr",
+   "place": "Wien – Musikuniversität, Joseph-Haydn-Saal",
+   "work": "95",
+   "title": "Serge Prokofieff: Peter und der Wolf",
+   "sub": "ein musikalisches Märchen für Erzähler und Kammerensemble",
+   "perf": "",
+   "note": ""
+  },
+  {
+   "id": "1091",
+   "date": "2025-05-04",
+   "time": "ganztägig Uhr",
+   "place": "Linz – Brucknerhaus",
+   "work": "239",
+   "title": "Der Ohrensessel",
+   "sub": "ein Musikmobiliar (Hommage à Erik Satie)",
+   "perf": "",
+   "note": ""
+  },
+  {
+   "id": "1069",
+   "date": "2025-03-31",
+   "time": "19:30 Uhr",
+   "place": "Wels – Minoriten-Kirche",
+   "work": "177",
+   "title": "\"In Eile - wie immer!\"",
+   "sub": "5 Codas für 8 Violoncelli",
+   "perf": "Reinhard-Latzko-Cellooktett",
+   "note": ""
+  },
+  {
+   "id": "1085",
+   "date": "2025-02-25",
+   "time": "16:25 Uhr",
+   "place": "Linz – Anton Bruckner Privatuniversität",
+   "work": "14",
+   "title": "Toccata",
+   "sub": "für Klavier zu vier Händen",
+   "perf": "Klavierduo Joyo (Johanna Lehfeldt, Yochai Pillersdorf)",
+   "note": "Im Rahmen des Landeswettbewerbs \"prima la musica\"."
+  },
+  {
+   "id": "1062",
+   "date": "2025-01-12",
+   "time": "17:00 Uhr",
+   "place": "Schwanenstadt – Landesmusikschule, Franz Xaver Süßmayr Saal",
+   "work": "14",
+   "title": "Toccata",
+   "sub": "für Klavier zu vier Händen",
+   "perf": "Klavierduo Dino Sequi & Gerhard Hofer",
+   "note": ""
+  },
+  {
+   "id": "1049",
+   "date": "2024-11-16",
+   "time": "19:30 Uhr",
+   "place": "Linz – Anton Bruckner Privatuniversität, Großer Saal",
+   "work": "14",
+   "title": "Toccata",
+   "sub": "für Klavier zu vier Händen",
+   "perf": "Klavierduo Theresa Cerenko & Hannah Zeilinger",
+   "note": "im Rahmen der EPTA-Tagung"
+  },
+  {
+   "id": "1045",
+   "date": "2024-10-15",
+   "time": "19:00 Uhr",
+   "place": "Graz – Kunstuniversität, Hermann-Markus-Preßl-Saal",
+   "work": "14",
+   "title": "Toccata",
+   "sub": "für Klavier zu vier Händen",
+   "perf": "Klavierduo Zezhou Dong & Yichen Wei",
+   "note": ""
+  },
+  {
+   "id": "1042",
+   "date": "2024-09-30",
+   "time": "",
+   "place": "Stuttgart (D) – Hospitalhof",
+   "work": "95",
+   "title": "Serge Prokofieff: Peter und der Wolf",
+   "sub": "ein musikalisches Märchen für Erzähler und Kammerensemble",
+   "perf": "Orchester der Musikhochschule Stuttgart | Florian Wiek",
+   "note": ""
+  },
+  {
+   "id": "1032",
+   "date": "2024-08-22",
+   "time": "16:00 Uhr",
+   "place": "Tallinn (EST) – MUBA Great Hall",
+   "work": "20",
+   "title": "Four and more … (strings)",
+   "sub": "für Streichquartett",
+   "perf": "KRATT Small Orchestra | Achim Fiedler, Dirigent",
+   "note": "In der Fassung für Streichorchester im Rahmen des \"Classical music festival KRATT for children and youth 17-23 August 2024 in Tallinn\" · Estnische Erstaufführung"
+  },
+  {
+   "id": "1037",
+   "date": "2024-07-29",
+   "time": "",
+   "place": "Feuchtwangen (D) – Ulrichsaal",
+   "work": "95",
+   "title": "Serge Prokofieff: Peter und der Wolf",
+   "sub": "ein musikalisches Märchen für Erzähler und Kammerensemble",
+   "perf": "Konstantin Krisch, Erzähler | Mitglieder der Würth Philharmoniker | David Afkham",
+   "note": ""
+  },
+  {
+   "id": "1000",
+   "date": "2024-07-28",
+   "time": "",
+   "place": "Stiftskirche Waldhausen",
+   "work": "221",
+   "title": "... continuierlich ...",
+   "sub": "Metamorphosen für Cembalo und Streichorchester",
+   "perf": "Erich Traxler, Cembalo | L'Orfeo Barockorchester | Michi Gaigg, Leitung",
+   "note": ""
+  },
+  {
+   "id": "1029",
+   "date": "2024-06-17",
+   "time": "20:00 Uhr",
+   "place": "Wien – Porgy & Bess",
+   "work": "17",
+   "title": "Zyklen",
+   "sub": "für Streichquartett",
+   "perf": "Raika Yamakage, Violine | Seina Matsuoka, Violine | Maximilian Pammer, Viola | Manuel Schager, Violoncello",
+   "note": "Daraus Satz I + IV"
+  },
+  {
+   "id": "1023",
+   "date": "2024-06-16",
+   "time": "",
+   "place": "Schloss Atzenbrugg",
+   "work": "141",
+   "title": "\"Nur ein Hauch! - und er ist Zeit!\"",
+   "sub": "eine phantastische Fortschreibung von Schuberts D 703 für Streichquartett",
+   "perf": "Koehne-Quartett | Ildiko Raimondi, Sprecherin",
+   "note": ""
+  },
+  {
+   "id": "1034",
+   "date": "2024-05-05",
+   "time": "",
+   "place": "Eichgraben",
+   "work": "95",
+   "title": "Serge Prokofieff: Peter und der Wolf",
+   "sub": "ein musikalisches Märchen für Erzähler und Kammerensemble",
+   "perf": "Brücken-Ensemble | Johannes Hiemetsberger",
+   "note": ""
+  },
+  {
+   "id": "1027",
+   "date": "2024-05-04",
+   "time": "",
+   "place": "Deutschlandsberg",
+   "work": "227",
+   "title": "„In jedem jungen Menschen …“",
+   "sub": "Perpetuum mobile auf einen Text von Hans Werner Henze für Bariton und Violoncello",
+   "perf": "Wolfgang Holzmair, Bariton | Valentin Erben, Violoncello",
+   "note": "Uraufführung"
+  },
+  {
+   "id": "1048",
+   "date": "2024-04-28",
+   "time": "",
+   "place": "Cortez (USA) – Bartlett Artobertum Belle Plain",
+   "work": "95",
+   "title": "Serge Prokofieff: Peter und der Wolf",
+   "sub": "ein musikalisches Märchen für Erzähler und Kammerensemble",
+   "perf": "Sunflower Theatre Foundation",
+   "note": ""
+  },
+  {
+   "id": "1020",
+   "date": "2024-03-22",
+   "time": "19:00 Uhr",
+   "place": "Wien – Musikquartier",
+   "work": "22",
+   "title": "Drei Klavierstücke",
+   "sub": "",
+   "perf": "Andrés Añazco, Klavier",
+   "note": "daraus die Stücke: Nr. 2 \"Intermezzo\" und Nr. 3 \".... unvollendet ...\""
+  },
+  {
+   "id": "1006",
+   "date": "2024-03-15",
+   "time": "11:10 Uhr",
+   "place": "Graz – KUG, Florentinersaal",
+   "work": "223",
+   "title": "Musikalisches Pralinchen",
+   "sub": "für Violine",
+   "perf": "Hanna Höck, Violine",
+   "note": "Im Rahmen des Landeswettbewerbs \"prima la musica\". · Uraufführung"
+  },
+  {
+   "id": "995",
+   "date": "2024-02-23",
+   "time": "",
+   "place": "Johannesburg (ZA) – Art Gallery Barbara Praetorius",
+   "work": "199",
+   "title": "\"Auff den mund\"",
+   "sub": "5 mündliche Miniaturen nach Versen von Christian Hoffmann von Hoffmannswaldau für Blockflötenquintett",
+   "perf": "Blockflötenquintett \"Element of Prime\" (Carin van Heerden, Magdalena Rath, Domenika Thanner, Veronika Traxler, Michaela Vaught)",
+   "note": ""
+  },
+  {
+   "id": "1057",
+   "date": "2024-01-27",
+   "time": "11:00 Uhr",
+   "place": "Weil am Rhein (D) – Haus der Fortbildung, Großer Saal",
+   "work": "14",
+   "title": "Toccata",
+   "sub": "für Klavier zu vier Händen",
+   "perf": "Lucas Lin und Nathan Langen, Klavier",
+   "note": "Preisträgerkonzert des Regionalwettbewerbes \"Jugend musiziert\" · Die \"Weiler Zeitung\" schreibt darüber am 28.1.2024: · [...] Schon fast theatralisch traten dann die Pianisten Lucas Lin und Nathan Langen auf. Zuerst wurde ein Teil des Flügels präpariert. Umso gespannter war man dann auf die „Toccata“ von Helmut Schmidinger. Fast wörtlich interpretiert wurde der Titel durch das Berühren der Klaviersaiten und dadurch entstehende akustische Spezialeffekte. Tosender Applaus war der Lohn für diese außergewöhnliche Leistung. [...]"
+  },
+  {
+   "id": "1003",
+   "date": "2024-01-27",
+   "time": "17:30 Uhr",
+   "place": "Bamberg (D) – Firma Neupert, Ausstellungsraum",
+   "work": "14",
+   "title": "Toccata",
+   "sub": "für Klavier zu vier Händen",
+   "perf": "Leo Wilk und Lea Hugel, Klavier",
+   "note": "Im Rahmen des Regionalwettbewerbes \"Jugend musiziert\" Bamberg"
+  }
+ ],
+ "vortraege": [
+  {
+   "date": "2026-08-26",
+   "date_label": "26.08.2026",
+   "title": "„AugenHören & OhrenSehen“ - Gehörbildung im Instrumental(Vokal)unterricht",
+   "desc": [
+    "Workshop im Rahmen der Fortbildungswoche 2026 für die „Fachgruppe Musikkunde“ der Musikschulen Burgenland"
+   ],
+   "place": "Burgenland",
+   "art": "workshop",
+   "slug": "augenhoeren-ohrensehen-gehoerbildung-im-instrumental"
+  },
+  {
+   "date": "2026-08-25",
+   "date_label": "25.08.2026",
+   "title": "„Hilfe, mein Schüler komponiert“ - Komponieren im Instrumental(Vokal)Unterricht",
+   "desc": [
+    "Vortrag und Workshop im Rahmen der Fortbildungswoche 2026 der Musikschulen Burgenland"
+   ],
+   "place": "Burgenland",
+   "art": "vortrag",
+   "slug": "hilfe-mein-schueler-komponiert-komponieren-im"
+  },
+  {
+   "date": "2026-08-14",
+   "date_label": "14.08.2026",
+   "title": "Komponieren im Instrumental- bzw. Vokalunterricht - Chancen und Möglichkeiten",
+   "desc": [
+    "Vortrag und Workshop für Lehrende an der Musikschule Mutschellen (CH)"
+   ],
+   "place": "Mutschellen (CH)",
+   "art": "vortrag",
+   "slug": "komponieren-im-instrumental-bzw-vokalunterricht-chancen"
+  },
+  {
+   "date": "2026-02-05",
+   "date_label": "05.02.2026",
+   "title": "„Ich höre was, was du nicht hörst ...“ Wege zum fantasievollen Hören",
+   "desc": [
+    "Fortbildung für die PH der Steiermark"
+   ],
+   "place": "Graz – PH Steiermark",
+   "art": "workshop",
+   "slug": "ich-hoere-was-was-du-nicht-hoerst-wege-zum"
+  },
+  {
+   "date": "2026-01-27",
+   "date_label": "27.01.2026",
+   "title": "Prädikat: Praxiserprobt! - Klaviermusik von Helmut Schmidinger für junge Interpret:innen",
+   "desc": [
+    "Impulsvortrag und Workshop für Klavierpädagog:innen im OÖ. Landesmusikschulwerk"
+   ],
+   "place": "Oberösterreich",
+   "art": "vortrag",
+   "slug": "praedikat-praxiserprobt-klaviermusik-von-helmut"
+  },
+  {
+   "date": "2026-01-10",
+   "date_label": "10.01.2026",
+   "title": "Gehörbildung im Instrumental(Vokal)unterricht",
+   "desc": [
+    "Vortrag und Workshop am Department Musikpädagogik Innsbruck der Universität Mozarteum Salzburg"
+   ],
+   "place": "Innsbruck",
+   "art": "vortrag",
+   "slug": "gehoerbildung-im-instrumental-vokal-unterricht"
+  },
+  {
+   "date": "2026-01-09",
+   "date_label": "09.01.2026",
+   "title": "Komponieren im Instrumentalunterricht",
+   "desc": [
+    "Workshop für Lehrende im Fach Blockflöte an der Musikschule Innsbruck"
+   ],
+   "place": "Innsbruck",
+   "art": "workshop",
+   "slug": "komponieren-im-instrumentalunterricht"
+  },
+  {
+   "date": "2025-11-05",
+   "date_label": "05.11.2025",
+   "title": "Entwicklung kompositorischen Gestaltens von Kindern und Jugendlichen",
+   "desc": [
+    "Präsentation meiner Forschungsarbeit auf Einladung vom Max Planck Institute for empirical Aesthetics in Frankfurt"
+   ],
+   "place": "Frankfurt am Main (D)",
+   "art": "vortrag",
+   "slug": "entwicklung-kompositorischen-gestaltens-von-kindern-und"
+  },
+  {
+   "date": "2025-10-24",
+   "date_label": "24.10.2025",
+   "title": "Werkbezug. Ein didaktischer Ansatz als Missing Link zwischen Kunst und Pädagogik.",
+   "desc": [
+    "Keynote beim Vernetzungstreffen von Lehrenden aus den Bereichen Harmonik, Kontrapunkt und Gehörbildung in der Musikpädagogik an der Universität für Musik und darstellende Kunst Wien"
+   ],
+   "place": "Wien – mdw",
+   "art": "vortrag",
+   "slug": "werkbezug-ein-didaktischer-ansatz-als-missing-link"
+  },
+  {
+   "date": "2025-10-17",
+   "date_label": "17.10.2025",
+   "title": "Kompositionspädagogik – eine Fachrichtung im Spannungsfeld von Kunst und Wissenschaft",
+   "desc": [
+    "Vortrag im Rahmen der 25. Jahrestagung der GMTH in Lübeck"
+   ],
+   "place": "Lübeck (D)",
+   "art": "vortrag",
+   "slug": "kompositionspaedagogik-eine-fachrichtung-im"
+  },
+  {
+   "date": "2025-09-27",
+   "date_label": "27.09.2025",
+   "title": "AugenHören & OhrenSehen",
+   "desc": [
+    "Vortrag, Workshop und Diskussion rund ums Hören auf Einladung vom „Kulturverein arcus raetiae EO“ in Plawenn (Südtirol)"
+   ],
+   "place": "Plawenn (I)",
+   "art": "vortrag",
+   "slug": "augenhoeren-ohrensehen"
+  },
+  {
+   "date": "2025-04-28",
+   "date_label": "28.04.2025",
+   "title": "Gehörbildung im Instrumental(Vokal)unterricht",
+   "desc": [
+    "Vortrag und Workshop für Instrumental- und Gesangspädagog:innen der Musikschulen Wien und des MKM Musik & Kunst Schulen Management Niederösterreich an der Musikschule Wien, Skodagasse 20"
+   ],
+   "place": "Wien – Musikschule Wien",
+   "art": "vortrag",
+   "slug": "gehoerbildung-im-instrumental-vokal-unterricht-2025"
+  },
+  {
+   "date": "2025-01-18",
+   "date_label": "18.01.2025",
+   "title": "„Prädikat: Praxiserprobt.“ Musik von Helmut Schmidinger für junge Interpret:innen im Spiegel der Diskussion über „Pädagogische Musik“",
+   "desc": [
+    "Impulsvortrag und Workshop am Department Musikpädagogik Innsbruck der Universität Mozarteum Salzburg"
+   ],
+   "place": "Innsbruck",
+   "art": "vortrag",
+   "slug": "praedikat-praxiserprobt-musik-von-helmut-schmidinger"
+  },
+  {
+   "date": "2024-12-12",
+   "date_label": "12.12.2024",
+   "title": "Musiktheater für Kinder als an der Gegenwart orientierte Kunstform",
+   "desc": [
+    "Vortrag im Rahmen der Internationalen Tagung Europäische Musiktheater-Akademie in Kooperation mit dem MusikTheater an der Wien zum Thema „Spielräume der Fantasie. Kinder- und Familienoper: Eine Bestandsaufnahme“ im Theater an der Wien"
+   ],
+   "place": "Wien – Theater an der Wien",
+   "art": "vortrag",
+   "slug": "musiktheater-fuer-kinder-als-an-der-gegenwart"
+  },
+  {
+   "date": "2024-11-29",
+   "date_label": "29.11.2024",
+   "title": "Gehörbildung im Instrumental(Vokal)unterricht",
+   "desc": [
+    "Vortrag und Workshop für Instrumental- und Gesangspädagog:innen des OÖ Landesmusikschulwerks an der Landesmusikschule Wels"
+   ],
+   "place": "Wels – Landesmusikschule",
+   "art": "vortrag",
+   "slug": "gehoerbildung-im-instrumental-vokal-unterricht-2024"
+  },
+  {
+   "date": "2024-10-15",
+   "date_label": "15.10.2024",
+   "title": "„Machen wir doch den Versuch!“",
+   "desc": [
+    "Über die Lehr- und Lernbarkeit des Komponierens in Geschichte, Gegenwart und Zukunft",
+    "Antrittsvorlesung Univ.Prof. Mag.art. Dr.phil. Helmut Schmidinger",
+    "Es musizieren Lehrende und Studierende der KUG sowie Schülerinnen und Schüler der Helmut-Schmidinger-Musikschule Graz",
+    "19:00 Uhr im Hermann-Markus-Preßl-Saal an der KUG, Brandhofgasse 21, 8010 Graz; Eintritt frei"
+   ],
+   "place": "Graz – Kunstuniversität",
+   "art": "vortrag",
+   "slug": "machen-wir-doch-den-versuch"
+  },
+  {
+   "date": "2024-06-21",
+   "date_label": "21.06.2024",
+   "title": "Workshops zu LISTENING LAB im Rahmen des Masterlehrgangs „Musikvermittlung“ an der Anton Bruckner Privatuniversität in Linz gemeinsam mit Constanze Wimmer",
+   "desc": [],
+   "place": "Linz – Anton Bruckner Privatuniversität",
+   "art": "workshop",
+   "slug": "workshops-zu-listening-lab-im-rahmen-des"
+  },
+  {
+   "date": "2024-03-11",
+   "date_label": "11.03. & 12.03.2024",
+   "title": "Voraussetzungsloses Komponieren in der Gruppe",
+   "desc": [
+    "Gastvortrag und Workshop am Department Musikpädagogik Innsbruck der Universität Mozarteum Salzburg"
+   ],
+   "place": "Innsbruck",
+   "art": "vortrag",
+   "slug": "voraussetzungsloses-komponieren-in-der-gruppe"
+  },
+  {
+   "date": "2024-02-03",
+   "date_label": "03.02.2024",
+   "title": "Resonanzen lebensweltlicher Erfahrungen von Kindern und Jugendlichen in ihren Kompositionen. Ein Forschungsprojekt des Archivs für Kinder- und Jugendkompositionen an der Kunstuniversität Graz",
+   "desc": [
+    "Vortrag an der Gustav-Mahler-Privatuniversität Klagenfurt im Rahmen des MFÖ-Symposiums „Musikpädagogik Österreich - The Big Picture“"
+   ],
+   "place": "Klagenfurt – Gustav Mahler Privatuniversität",
+   "art": "vortrag",
+   "slug": "resonanzen-lebensweltlicher-erfahrungen-von-kindern-und"
+  },
+  {
+   "date": "2023-11-25",
+   "date_label": "25.11.2023",
+   "title": "Komponieren im Instrumental- bzw. Vokalunterricht",
+   "desc": [
+    "Keynote und Workshop an der Universität für Musik und darstellende Kunst Wien im Rahmen vom IGP-Brunch 2023"
+   ],
+   "place": "Wien – mdw",
+   "art": "vortrag",
+   "slug": "komponieren-im-instrumental-bzw-vokalunterricht"
+  },
+  {
+   "date": "2023-10-23",
+   "date_label": "23.10.2023",
+   "title": "Komponieren im Kontext (Musik)Schule",
+   "desc": [
+    "Gastvortrag und Workshop am Department Musikpädagogik Innsbruck der Universität Mozarteum Salzburg"
+   ],
+   "place": "Innsbruck",
+   "art": "vortrag",
+   "slug": "komponieren-im-kontext-musik-schule"
+  },
+  {
+   "date": "2023-10-13",
+   "date_label": "13.10. & 14.10.2023",
+   "title": "Singer meets Composer.",
+   "desc": [
+    "Meisterklasse zu meinem Vokalschaffen mit Studierenden der Gesangsklasse Ildikó Raimondi an der Universität Mozarteum Salzburg"
+   ],
+   "place": "Salzburg – Mozarteum",
+   "art": "workshop",
+   "slug": "singer-meets-composer"
+  },
+  {
+   "date": "2023-09-18",
+   "date_label": "18.09.2023",
+   "title": "Komponieren im Musikkundeunterricht - Chancen und Möglichkeiten",
+   "desc": [
+    "Vortrag im Rahmen der Tagung „Musikkunde kreativ & logisch“ auf Einladung des OÖ. Landesmusikschulwerks an der Landesmusikschule Wels"
+   ],
+   "place": "Wels – Landesmusikschule",
+   "art": "vortrag",
+   "slug": "komponieren-im-musikkundeunterricht-chancen-und"
+  },
+  {
+   "date": "2023-09-04",
+   "date_label": "04.09.2023",
+   "title": "„Hilfe, mein Schüler komponiert“ - Komponieren im Instrumental(Vokal)Unterricht",
+   "desc": [
+    "Workshop im Rahmen der Fortbildungswoche 2023 der Musikschulen in der Steiermark am Johann-Joseph-Fux Konservatorium in Graz"
+   ],
+   "place": "Graz",
+   "art": "workshop",
+   "slug": "hilfe-mein-schueler-komponiert-komponieren-im-2023"
+  },
+  {
+   "date": "2023-03-15",
+   "date_label": "15.03.2023",
+   "title": "Entwicklung kompositorischen Gestaltens von Kindern und Jugendlichen. Ein Forschungsprojekt an der Kunstuniversität Graz",
+   "desc": [
+    "Vortrag an der Gustav-Mahler-Privatuniversität Klagenfurt im Rahmen des Symposiums „Komposition & Forschung “"
+   ],
+   "place": "Klagenfurt – Gustav Mahler Privatuniversität",
+   "art": "vortrag",
+   "slug": "entwicklung-kompositorischen-gestaltens-von-kindern-und-2023"
+  },
+  {
+   "date": "2022-10-01",
+   "date_label": "01.10.2022",
+   "title": "Being a Composer in Austria",
+   "desc": [
+    "Autobiographical Lecture an der Juilliard School New York (USA)"
+   ],
+   "place": "New York (USA) – Juilliard School",
+   "art": "vortrag",
+   "slug": "being-a-composer-in-austria"
+  },
+  {
+   "date": "2022-09-19",
+   "date_label": "19.09.2022",
+   "title": "Rahmenbedingungen kreativer Prozesse",
+   "desc": [
+    "Public-Lecture an der FH Campus Wien"
+   ],
+   "place": "Wien",
+   "art": "vortrag",
+   "slug": "rahmenbedingungen-kreativer-prozesse"
+  },
+  {
+   "date": "2022-04-08",
+   "date_label": "08.04.2022",
+   "title": "Workshops zu LISTENING LAB im Rahmen des Masterlehrgangs „Musikvermittlung“ an der Anton Bruckner Privatuniversität in Linz gemeinsam mit Constanze Wimmer",
+   "desc": [],
+   "place": "Linz – Anton Bruckner Privatuniversität",
+   "art": "workshop",
+   "slug": "workshops-zu-listening-lab-im-rahmen-des-2022"
+  },
+  {
+   "date": "2022-01-14",
+   "date_label": "14.01.2022",
+   "title": "Kreativitätslabor Pubertät",
+   "desc": [
+    "in Folge von Corona abgesagt",
+    "Workshop im Rahmen der Fortbildungsakademie des OÖ. Landesmusikschulwerks an der Landesmusikschule Wels"
+   ],
+   "place": "Wels – Landesmusikschule",
+   "art": "workshop",
+   "slug": "kreativitaetslabor-pubertaet"
+  },
+  {
+   "date": "2021-12-03",
+   "date_label": "03.12.2021",
+   "title": "Komponieren im Musikkundeunterricht - Chancen und Möglichkeiten",
+   "desc": [
+    "in Folge von Corona abgesagt",
+    "Vortrag im Rahmen der Tagung „Musikkunde kreativ & logisch“ auf Einladung des OÖ. Landesmusikschulwerks an der Landesmusikschule Wels"
+   ],
+   "place": "Wels – Landesmusikschule",
+   "art": "vortrag",
+   "slug": "komponieren-im-musikkundeunterricht-chancen-und-2021"
+  },
+  {
+   "date": "2021-09-23",
+   "date_label": "23.09.2021",
+   "title": "Kompositionspädagogik - eine Fachrichtung der Musikpädagogik?",
+   "desc": [
+    "Vortrag und Workshop an der Hochschule für Musik und Darstellende Kunst Frankfurt auf Einladung von Prof. Dr. Spychiger"
+   ],
+   "place": "Frankfurt am Main (D)",
+   "art": "vortrag",
+   "slug": "kompositionspaedagogik-eine-fachrichtung-der"
+  },
+  {
+   "date": "2021-09-11",
+   "date_label": "11.09.2021",
+   "title": "„Reiseziel: Unbekannt“. Das Führen offener Prozesse als Herausforderung in der Kompositionspädagogik.",
+   "desc": [
+    "Vortrag im Rahmen der Tagung „Musik erfinden. Komponieren mit Kindern und Jugendlichen“ auf Einladung des Verbandes Fachdidaktik Musik Schweiz in Basel"
+   ],
+   "place": "",
+   "art": "vortrag",
+   "slug": "reiseziel-unbekannt-das-fuehren-offener-prozesse-als"
+  },
+  {
+   "date": "2019-11-22",
+   "date_label": "22.11.2019",
+   "title": "Komponieren im Kontext Musikschule. Formate und Modelle im Einzel- und Gruppenunterricht",
+   "desc": [
+    "Weitere Termine: 25.01.2020 & 18.04.2020",
+    "Vortrag auf Einladung des Musik & Kunst Schulen Managements Niederösterreich in der Reihe „triolog:musik|lehre|kunst“",
+    "04.11.-06.11.2019",
+    "Collaboration between university, schools and opera house as a multi-level learning opportunity",
+    "Vortrag gemeinsam mit Julia Wieneke im Rahmen der ISME-Tagung 2019 in Kathmandu"
+   ],
+   "place": "Wien",
+   "art": "vortrag",
+   "slug": "komponieren-im-kontext-musikschule-formate-und-modelle"
+  },
+  {
+   "date": "2019-10-25",
+   "date_label": "25.10.2019",
+   "title": "„Hilfe, mein Schüler komponiert!“ Komponieren im Instrumental- und Vokalunterricht",
+   "desc": [
+    "Weitere Termine: 10.12.2019 & 13.01.2020",
+    "Fortbildungsveranstaltung für die Stadt Wien - Musikschulen"
+   ],
+   "place": "Wien",
+   "art": "workshop",
+   "slug": "hilfe-mein-schueler-komponiert-komponieren-im-2019"
+  },
+  {
+   "date": "2019-09-14",
+   "date_label": "14.09.2019",
+   "title": "„Das ist alles Windhauch und Luftgespinst“",
+   "desc": [
+    "Einführungsworkshop zu meinem Flötenkonzert an der AHS Korneuburg",
+    "15.05.-18.05.2019",
+    "Sounds of the City - a Collaborative Composition Project of Middle Schools, University and Opera House",
+    "Vortrag gemeinsam mit Julia Wieneke im Rahmen der EAS-Tagung 2019 in Malmö"
+   ],
+   "place": "Wien",
+   "art": "workshop",
+   "slug": "das-ist-alles-windhauch-und-luftgespinst"
+  },
+  {
+   "date": "2019-01-19",
+   "date_label": "19.01.2019",
+   "title": "Kreativitätslabor Pubertät",
+   "desc": [
+    "Ganztägiger Workshop im Rahmen der „Pick-Up-Kurse“ an der Kunstuniversität Graz"
+   ],
+   "place": "Graz – Kunstuniversität",
+   "art": "workshop",
+   "slug": "kreativitaetslabor-pubertaet-2019"
+  },
+  {
+   "date": "2018-10-13",
+   "date_label": "13.10.2018",
+   "title": "Schönbergs Bedeutung für die aktuelle Kompositionspädagogik",
+   "desc": [
+    "Vortrag im Rahmen des Internationalen Schönberg-Symposiums am Arnold Schönberg Center in Wien"
+   ],
+   "place": "Wien",
+   "art": "vortrag",
+   "slug": "schoenbergs-bedeutung-fuer-die-aktuelle"
+  },
+  {
+   "date": "2018-06-06",
+   "date_label": "06.06.2018",
+   "title": "Hör-Pfade in ein Musikstück",
+   "desc": [
+    "Podiumsdiskussion im Rahmen des Symposions „Musik - die offene Frage“ aus Anlass des 100. Geburtstages von Leonard Bernstein im Musikverein in Wien"
+   ],
+   "place": "Wien",
+   "art": "vortrag",
+   "slug": "hoer-pfade-in-ein-musikstueck"
+  },
+  {
+   "date": "2018-04-27",
+   "date_label": "27.04.2018",
+   "title": "Arrangieren - Instrumentieren - Komponieren",
+   "desc": [
+    "Workshops zu LISTENING LAB im Rahmen des Masterlehrgangs „Musikvermittlung“ an der Anton Bruckner Privatuniversität in Linz gemeinsam mit Constanze Wimmer",
+    "26.02. & 12.03. & 19.03.2018",
+    "Fortbildungsveranstaltung für aktive und angehende ChorleiterInnen der OÖ Vokalakademie auf Schloss Kremsegg"
+   ],
+   "place": "Linz – Anton Bruckner Privatuniversität",
+   "art": "workshop",
+   "slug": "arrangieren-instrumentieren-komponieren"
+  },
+  {
+   "date": "2018-02-28",
+   "date_label": "28.02.2018",
+   "title": "Mit kultureller Bildung Demokratie und Gesellschaft gestalten",
+   "desc": [
+    "Kompositionsworkshop am Bundesrealgymnasium Schloss Wagrain in Vöcklabruck"
+   ],
+   "place": "",
+   "art": "workshop",
+   "slug": "mit-kultureller-bildung-demokratie-und-gesellschaft"
+  },
+  {
+   "date": "2017-11-08",
+   "date_label": "08.11.2017",
+   "title": "Klimpern als Kunst. Vom Wert des Improvisierens",
+   "desc": [
+    "Vortrag an der Musikschule Graz St. Peter"
+   ],
+   "place": "Graz",
+   "art": "vortrag",
+   "slug": "klimpern-als-kunst-vom-wert-des-improvisierens"
+  },
+  {
+   "date": "2017-10-14",
+   "date_label": "14.10.2017",
+   "title": "Mitten im Klang | Zeit im Ton",
+   "desc": [
+    "Einführungsworkshop zum Orchesterkonzert am 23.10.2017 im Wiener Konzerthaus gemeinam mit Axel Petri-Preis"
+   ],
+   "place": "Wien",
+   "art": "workshop",
+   "slug": "mitten-im-klang-zeit-im-ton"
+  },
+  {
+   "date": "2017-03-25",
+   "date_label": "25.03.2017",
+   "title": "Kompositionspädagogik - eine Fachrichtung der Musikpädagogik?",
+   "desc": [
+    "im Rahmen des Symposiums „Anregen - Vertiefen - Ausbilden. Komponieren im didaktischen Kontext“ an der Universität Mozarteum"
+   ],
+   "place": "Salzburg – Mozarteum",
+   "art": "vortrag",
+   "slug": "kompositionspaedagogik-eine-fachrichtung-der-2017"
+  },
+  {
+   "date": "2016-12-12",
+   "date_label": "12.12.2016",
+   "title": "Die Rolle der inneren Gehörbildung im Studium der Kompositions- und Musiktheoriepädagogik",
+   "desc": [
+    "Vortrag im Rahmen des Symposiums „Gehörbildung neu denken“ an der Anton Bruckner Privatuniversität Linz",
+    "08. & 09.04.2016",
+    "Workshops zu LISTENING LAB im Rahmen des Masterlehrgangs „Musikvermittlung“ an der Anton Bruckner Privatuniversität in Linz gemeinsam mit Constanze Wimmer"
+   ],
+   "place": "Linz – Anton Bruckner Privatuniversität",
+   "art": "vortrag",
+   "slug": "die-rolle-der-inneren-gehoerbildung-im-studium-der"
+  },
+  {
+   "date": "2016-02-04",
+   "date_label": "04.02.2016",
+   "title": "Workshop zu LISTENING LAB im Rahmen des Kongresses „the art of music education vol. V“ in Hamburg gemeinsam mit Constanze Wimmer",
+   "desc": [],
+   "place": "",
+   "art": "workshop",
+   "slug": "workshop-zu-listening-lab-im-rahmen-des-kongresses-the"
+  },
+  {
+   "date": "2015-12-03",
+   "date_label": "03.12.2015",
+   "title": "Der Umgang mit Klavierauszügen",
+   "desc": [
+    "Vortrag im Rahmen des Symposions „Die Kunst der Vokalbegleitung“ an der Kunstuniversität Graz"
+   ],
+   "place": "Graz – Kunstuniversität",
+   "art": "vortrag",
+   "slug": "der-umgang-mit-klavierauszuegen"
+  },
+  {
+   "date": "2015-09-25",
+   "date_label": "25.09.2015",
+   "title": "Das Bachelorstudium Kompositions- und Musiktheoriepädagogik an der KUG",
+   "desc": [
+    "Vortrag im Rahmen des Symposions zur Kompositionspädagogik in der Musikakademie Schloss Weikersheim (Deutschland)"
+   ],
+   "place": "Graz – Kunstuniversität",
+   "art": "vortrag",
+   "slug": "das-bachelorstudium-kompositions-und"
+  },
+  {
+   "date": "2015-09-09",
+   "date_label": "09.09.2015",
+   "title": "Musikalische Modelle im Spannungsfeld zwischen Komposition und Pädagogik, zwischen Kunst und Vermittlung",
+   "desc": [
+    "Vortrag im Rahmen der Sommerakademie der Studienstiftung PRO SCIENTIA in Celje (Slowenien)"
+   ],
+   "place": "",
+   "art": "vortrag",
+   "slug": "musikalische-modelle-im-spannungsfeld-zwischen"
+  },
+  {
+   "date": "2015-03-27",
+   "date_label": "27.03.2015",
+   "title": "Alban Berg - Violin Concerto",
+   "desc": [
+    "Workshop aus der Reihe LISTENING LAB im Rahmen des eas (European Association of Music in School) Kongresses an der Hochschule für Musik und Theater in Rostock (Deutschland) gemeinsam mit Constanze Wimmer"
+   ],
+   "place": "",
+   "art": "workshop",
+   "slug": "alban-berg-violin-concerto"
+  },
+  {
+   "date": "2015-02-02",
+   "date_label": "02.02.2015",
+   "title": "Kompositionspädagogik als Studium - zwischen „Anfangszauber“ und Universitätsalltag",
+   "desc": [
+    "im Rahmen der KOMPÄD Expertentagung an der Musikhochschule Saarbrücken",
+    "12. & 13.04.2014",
+    "Workshops zu LISTENING LAB im Rahmen des Masterlehrgangs „Musikvermittlung“ an der Anton Bruckner Privatuniversität in Linz gemeinsam mit Constanze Wimmer",
+    "//Cufon.replace('#navigation a', { fontFamily: 'FuturaPT', hover:'true' });",
+    "Page.init();"
+   ],
+   "place": "Linz – Anton Bruckner Privatuniversität",
+   "art": "workshop",
+   "slug": "kompositionspaedagogik-als-studium-zwischen"
+  }
+ ]
+}

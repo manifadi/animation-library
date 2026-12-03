@@ -210,4 +210,14 @@
       v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1" title="Video" allow="autoplay; encrypted-media" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
     });
   });
+
+  /* Termine: ältere Einträge nachladen */
+  $$('[data-load-older]').forEach(function (btn) {
+    var older = $$('[data-older]');
+    if (!older.length) { btn.parentNode.hidden = true; return; }
+    btn.addEventListener('click', function () {
+      older.forEach(function (el) { el.classList.add('is-shown'); });
+      btn.parentNode.hidden = true;
+    });
+  });
 })();

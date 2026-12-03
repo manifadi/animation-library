@@ -234,7 +234,7 @@ EVENTS = {}
 for a in re.findall(r'<article class="c-event"[^>]*data-work="([^"]+)"[^>]*>.*?</article>', akt, flags=re.S):
     pass
 for m in re.finditer(r'(<article class="c-event"[^>]*data-work="([^"]+)"[^>]*>.*?</article>)', akt, flags=re.S):
-    EVENTS.setdefault(m.group(2), []).append(m.group(1))
+    EVENTS.setdefault(m.group(2), []).append(m.group(1).replace(' data-older', ''))
 
 # ---------- Werkseiten ----------
 ARROW = '<svg viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg>'
@@ -349,9 +349,9 @@ def page(w):
     if w['ctx']:
         chips = ''.join(f'<a class="c-chip" href="kontexte.html#{c}">{CTXNAME[c].replace(" und einzelne Werke", "")}</a>' for c in w['ctx'])
         out += f'<section class="c-block">\n  <div class="c-block__head"><h2>Kontexte</h2><a class="c-link-arrow" href="kontexte.html">Alle Kontexte {ARROW}</a></div>\n  <div class="c-chips" data-acf="kontext">{chips}</div>\n</section>\n'
-    ev = EVENTS.get(w['slug'], [])
+    ev = EVENTS.get(w['slug'], [])[:5]   # aktuelles.html ist absteigend sortiert → neueste zuerst
     if ev:
-        out += f'<section class="c-block" id="auffuehrungen">\n  <div class="c-block__head"><h2>Kommende Aufführungen</h2><a class="c-link-arrow" href="aktuelles.html">Alle Termine {ARROW}</a></div>\n  <div class="c-events c-events--compact">' + ''.join(ev) + '</div>\n</section>\n'
+        out += f'<section class="c-block" id="auffuehrungen">\n  <div class="c-block__head"><h2>Aufführungen</h2><a class="c-link-arrow" href="aktuelles.html">Alle Termine {ARROW}</a></div>\n  <div class="c-events c-events--compact">' + ''.join(ev) + '</div>\n</section>\n'
     form_fields = ''
     if not w['eigen']:
         vname = w['verlag_name'].split(',')[0]
