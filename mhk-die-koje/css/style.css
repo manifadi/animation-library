@@ -479,9 +479,6 @@ main { position: relative; z-index: 1; }
   color: #261e22;
 }
 .mhk-footer__col li + li { margin-top: .55em; }
-.mhk-footer__badge { display: block; height: auto; margin-top: 1.6em; }
-.mhk-footer__badge--dtgv { width: clamp(120px, 8.5vw, 170px); }
-.mhk-footer__badge--service { width: clamp(150px, 12vw, 250px); }
 .mhk-footer .mhk-footer__social { display: flex; gap: 10px; margin: 2.4em 0 2.6em; }
 .mhk-footer__social li + li { margin-top: 0; }
 .mhk-footer__social a {
@@ -520,6 +517,7 @@ main { position: relative; z-index: 1; }
   border-top: 1px solid #ddd;
   line-height: 1.2;
 }
+.mhk-footer__note { margin: .8em 0 0; font-size: .8em; color: #999; }
 .mhk-footer__bottom ul { display: flex; flex-wrap: wrap; gap: 12px clamp(24px, 3vw, 52px); }
 
 /* ---------- Video-Overlay ----------
