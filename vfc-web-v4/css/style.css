@@ -1,0 +1,2357 @@
+/* =========================================================
+   vfc web – Startseite (schlankes Setup)
+   Ordner: index.html · css/style.css · js/main.js · js/vendor/lenis.min.js · assets/logo · assets/video
+   Desktop-Maße aus Figma (1600 px Frame = 1520 Inhalt + 80 Seitenleiste)
+   werden über --u fluid skaliert. Mobile-Maße aus dem 375-px-Frame.
+   ========================================================= */
+
+/* =========================================================
+   Schrift: Helvetica Now Display (lokal, assets/fonts)
+   ========================================================= */
+@font-face { font-family: "Helvetica Now Display"; src: url("../assets/fonts/HelveticaNowDisplay-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Now Display"; src: url("../assets/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Now Display"; src: url("../assets/fonts/HelveticaNowDisplay-Bold.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
+
+:root {
+  --ink: #000000;   /* Schwarz ist überall #000000 */
+  --black: #000000;
+  --white: #ffffff;
+  --lime: #cbfe4c;
+  --green: #00b27e;
+  --orange: #e49366;
+  --orange-nav: #ff9154;
+  --lila: #ceb2f2;
+  --pink: #df7cd9;
+  --yellow: #dfd77c;
+  --yellow-nav: #fbf07c;
+  --turquoise: #7cdfde;
+  --red: #ff002e;
+  --line: #000000;
+  --line-dark: rgba(255, 255, 255, 0.35);
+
+  --bar: 80px;              /* Seitenleiste Desktop */
+  --topbar: 60px;           /* Topbar Mobile */
+  --u: min(calc((100vw - var(--bar)) / 1520), 1.25px);
+  --pad: max(calc(80 * var(--u)), 32px);
+
+  --font: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);   /* Expo-Out: schneller Start, langer Auslauf */
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+
+  --video-overlay: rgba(0, 0, 0, 0.50);   /* Culture-Video (#000000 / 50 %) */
+  --hero-overlay: rgba(0, 0, 0, 0.50);    /* Hero-Videos Startseite + Projektseite (#000000 / 50 %) */
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Lenis (Softscroll) übernimmt das Glätten selbst */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; overflow-anchor: none; } /* kein Gegensteuern des Browsers, wenn der Fächer Höhe abgibt */
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 300;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+/* clip statt hidden: schneidet genauso ab, macht body aber nie zum eigenen
+   Scroll-Container – sonst bricht position: sticky (v. a. in Safari) */
+@supports (overflow: clip) { body { overflow-x: clip; } }
+body.nav-open { overflow: hidden; }
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, p { margin: 0; }
+address { font-style: normal; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed; left: 12px; top: 12px; z-index: 100;
+  padding: 10px 16px; background: var(--ink); color: var(--white); border-radius: 999px;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* ---------- Text-Reveal (Wörter teilt main.js auf und setzt die Zustände) ---------- */
+
+.w {
+  display: inline-block;
+  vertical-align: top;
+  text-indent: 0; /* sonst erbt jedes Wort den Einzug des Absatzes */
+}
+.w__i { display: inline-block; }
+/* Reiner Wort-Fade – keine Bewegung nach oben. Wörter blenden gestaffelt (--d) ein,
+   beim Rausscrollen in umgekehrter Reihenfolge wieder aus. */
+.has-reveal .w__i {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease) var(--d, 0s);
+}
+.has-reveal .w.is-in .w__i {
+  opacity: 1;
+  transition: opacity 1.1s var(--ease-out) var(--d, 0s);
+}
+
+/* Headlines (.lift: Hero, Projects, Culture) wie das Loader-Logo – jede ZEILE gleitet aus ihrer Maske
+   nach oben (Expo-Out), Zeile für Zeile, bei jedem Reinscrollen erneut. */
+.lift .w {
+  overflow: hidden;
+  padding: 0.14em 0.06em 0.2em;
+  margin: -0.14em -0.06em -0.2em;
+}
+.has-reveal .lift .w__i {
+  opacity: 1;
+  transform: translateY(160%);   /* weit genug unter der Maske – keine Oberkante blitzt hervor */
+  transition: transform 0.9s var(--ease-in) var(--d, 0s);
+}
+.has-reveal .lift .w.is-in .w__i {
+  transform: none;
+  transition: transform 1.1s var(--ease-out) var(--d, 0s);
+}
+
+/* ---------- Pixel-Animationen (Pixel baut main.js aus den Symbolen) ---------- */
+
+.px__p, .band__p { transform-box: fill-box; transform-origin: center; }
+/* Hero-Pixellinie: Pixel springen um eine Zelle und zurück (kein Gleiten → Stop-Motion) */
+.band__p { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Herz: Stop-Motion-Pixel – beim Schlag springen die Pixel eine Zelle nach außen (Schlag, 1 s
+     Pause, Schlag, 3 s Pause), in der langen Pause blinken die Pixel nacheinander kurz aus. */
+  svg[data-px="heart"] .px__p {
+    animation: px-heart-beat 4.6s steps(1, end) infinite, px-heart-blink 4.6s steps(1, end) calc(var(--n) * 0.1s) infinite;
+  }
+  /* Welle: Pixel springen Spalte für Spalte in die andere Reihe → die Welle läuft */
+  svg[data-px="wave"] .px__p { animation: px-wave 1.6s steps(1, end) infinite; animation-delay: calc(var(--x) * -0.2s); }
+  svg[data-px="wave"] .px__p--low { animation-name: px-wave-up; }
+  /* Smiley in den Pills: zwinkert regelmäßig */
+  svg[data-px="smiley"] .px__p--wink { animation: px-wink 3.6s steps(1, end) infinite; }
+}
+@keyframes px-heart-beat {       /* 4,6 s: Schlag 0,3 s · 1 s Pause · Schlag 0,3 s · 3 s Pause */
+  0%     { transform: translate(var(--dx), var(--dy)); }
+  6.5%   { transform: translate(0, 0); }
+  28.3%  { transform: translate(var(--dx), var(--dy)); }
+  34.8%  { transform: translate(0, 0); }
+  100%   { transform: translate(0, 0); }
+}
+@keyframes px-heart-blink {
+  0%   { opacity: 1; }
+  55%  { opacity: 0; }
+  59%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes px-wave    { 0% { transform: translateY(0); } 50% { transform: translateY(1px); } }
+@keyframes px-wave-up { 0% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+@keyframes px-wink {
+  0%   { transform: scaleY(1); }
+  86%  { transform: scaleY(0.2); }
+  91%  { transform: scaleY(1); }
+  100% { transform: scaleY(1); }
+}
+
+/* Laufweite: alle Headlines und Copy etwas weiter gesetzt (negative Werte um ca. 0,01–0,015em gelockert) */
+/* ---------- Text-Links: 1-px-Linie ca. 2 px unter dem Text, wächst beim Hover von links,
+   beim Verlassen schrumpft sie nach rechts weg ---------- */
+.addresses a {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
+  transition: background-size 0.55s var(--ease-out);
+}
+@media (hover: hover) {
+  .addresses a:hover { background-position: left bottom; background-size: 100% 1px; }
+  .nav__link:hover { color: var(--red); }   /* Hauptpunkte im Menü: rot statt Linie */
+}
+.addresses a:focus-visible { background-position: left bottom; background-size: 100% 1px; }
+.nav__link { transition: color 0.25s var(--ease); }
+.nav__link:focus-visible { color: var(--red); }
+
+/* ---------- Basis-Elemente ---------- */
+
+.eyebrow {
+  font-size: clamp(10px, calc(12 * var(--u)), 13px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.px { fill: currentColor; shape-rendering: crispEdges; overflow: visible; }
+.px--smiley { width: calc(56.4 * var(--u)); aspect-ratio: 5 / 4; height: auto; }
+.px--heart { width: calc(56.4 * var(--u)); aspect-ratio: 5 / 4; height: auto; }
+.px--arrow { width: calc(110 * var(--u)); aspect-ratio: 1; height: auto; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: calc(39 * var(--u));
+  min-height: 28px;
+  padding: 0 max(calc(15 * var(--u)), 12px);
+  border-radius: 999px;
+  background: var(--c, var(--white));
+  color: var(--ink);
+  font-size: clamp(11px, calc(12 * var(--u)), 13px);
+  font-weight: 500;
+    letter-spacing: 0.020em;
+  white-space: nowrap;
+}
+.chip--lg {
+  height: 39px;
+  padding: 0 20px;
+  font-size: 14px;
+  transition: transform 0.25s var(--ease), filter 0.25s var(--ease);
+}
+.chip--lg:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.chip--outline {
+  background: transparent;
+  color: var(--white);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.chip--outline:hover { background: var(--white); color: var(--ink); filter: none; }
+
+/* Start-a-project-Pill
+   Hover: der Smiley rollt nach rechts, die Pill invertiert und das Label taucht links hinter
+   dem Smiley auf. Beide Labels werden an der linken Kante des Smileys geschnitten; gleiche Dauer
+   und Kurve wie die Rollbewegung halten Schnittkante und Smiley synchron. */
+.cta {
+  --roll: 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 322px;
+  height: 92px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px currentColor;
+  color: var(--white);
+  font-size: 29px;
+  font-weight: 400;
+  letter-spacing: -0.00em;
+  white-space: nowrap;
+  container-type: inline-size; /* 100cqw = Breite der Pill */
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+}
+.cta__face {
+  position: absolute; left: 6px; top: 6px; z-index: 1;
+  width: 80px; height: 80px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--white); color: var(--ink);
+  transition: transform var(--roll), background-color 0.35s var(--ease), color 0.35s var(--ease);
+}
+.cta__face svg { width: 45px; height: 36px; fill: currentColor; shape-rendering: crispEdges; }
+.cta__label {
+  position: absolute; inset: 0;
+  display: flex; align-items: center;
+  padding-left: 105px;
+  clip-path: inset(0 0 0 6px);
+    padding-bottom: 8px;
+  transition: clip-path var(--roll);
+}
+.cta__label--alt { padding-left: 32px; clip-path: inset(0 calc(100cqw - 6px) 0 0); }
+.cta:hover, .cta:focus-visible { background: var(--white); color: var(--ink); }
+.cta:hover .cta__face, .cta:focus-visible .cta__face {
+  background: var(--ink); color: var(--white);
+  transform: translateX(calc(100cqw - 92px)) rotate(360deg);
+}
+.cta:hover .cta__label, .cta:focus-visible .cta__label { clip-path: inset(0 0 0 calc(100cqw - 86px)); }
+.cta:hover .cta__label--alt, .cta:focus-visible .cta__label--alt { clip-path: inset(0 86px 0 0); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 56px; padding: 0px 40px 4px 40px;   /* unten 4 px → Text sitzt optisch mittig */
+  border-radius: 999px;
+  background: var(--white); color: var(--ink);
+  font-size: 16px; font-weight: 500;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+
+.btn:not(.wave-swap):not(.btn--flow):hover { background: var(--ink); color: var(--white); }
+
+/* Wave-Hover wie bei Manzenreiter (browsersicher, ohne mix-blend-mode)
+   Der Hover-Zustand liegt als fertige Ebene über dem Button (::after mit dem Text aus
+   data-label). Eine Maske mit Wellenkante deckt ihn von rechts auf und zieht sich beim
+   Verlassen wieder nach rechts zurück. */
+.wave-swap {
+  position: relative;
+  isolation: isolate;
+}
+.wave-swap::after {
+  content: attr(data-label);
+  content: attr(data-label) / "";          /* Screenreader lesen den Text nicht doppelt */
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: var(--swap-bg);
+  color: var(--swap-fg);
+  white-space: nowrap;
+  pointer-events: none;
+  /* Ebene 1: Wellenkante (28 × 44 px, senkrecht wiederholt), Ebene 2: volle Fläche.
+     Versteckt liegen beide rechts außerhalb; sichtbar decken sie alles ab. */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 44' preserveAspectRatio='none'%3E%3Cpath d='M28 0H14C2 5.5 2 16.5 14 22C26 27.5 26 38.5 14 44H28Z'/%3E%3C/svg%3E"), linear-gradient(#000000, #000000);
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 44' preserveAspectRatio='none'%3E%3Cpath d='M28 0H14C2 5.5 2 16.5 14 22C26 27.5 26 38.5 14 44H28Z'/%3E%3C/svg%3E"), linear-gradient(#000000, #000000);
+  -webkit-mask-size: 28px 44px, 200% 100%;
+          mask-size: 28px 44px, 200% 100%;
+  -webkit-mask-repeat: repeat-y, no-repeat;
+          mask-repeat: repeat-y, no-repeat;
+  -webkit-mask-position: calc(100% + 28px) 0, calc(-100% + 27px) 0;
+          mask-position: calc(100% + 28px) 0, calc(-100% + 27px) 0;
+  transition:
+    -webkit-mask-position .8s cubic-bezier(.16, 1, .3, 1),
+    mask-position .8s cubic-bezier(.16, 1, .3, 1);
+}
+.wave-swap:hover::after,
+.wave-swap:focus-visible::after {
+  -webkit-mask-position: -28px 0, -1px 0;
+          mask-position: -28px 0, -1px 0;
+  transition-duration: 1s;
+}
+/* Weißer Button → dunkel mit weißer Schrift. Ebene ragt 2px über, geschnitten wird einmal per
+   clip-path → kein weißer Saum an den Kanten. */
+.btn.wave-swap {
+  --swap-bg: var(--ink);
+  --swap-fg: var(--white);
+  clip-path: inset(0 round 999px);
+}
+.btn.wave-swap::after { inset: -2px; padding-bottom: 4px; }   /* Hover-Ebene: Text exakt auf derselben Höhe wie im Button */
+/* Schwarzer Button (Stack-Karten): gleiche Wellen-Animation, invertiert → weiß mit dunkler Schrift */
+.btn--dark { background: var(--black); color: var(--white); }
+.btn--dark.wave-swap { --swap-bg: var(--white); --swap-fg: var(--ink); }
+.card__btn { margin-top: calc(36 * var(--u) + 8px); margin-left: calc(6 * var(--u)); }
+
+/* Logo als Maske, Farbe = currentColor */
+.logo {
+  display: block;
+  width: 155px;
+  aspect-ratio: 155.179 / 12.3154;
+}
+/* Logos liegen als Inline-SVG im HTML (funktioniert auch per Doppelklick/file://), Farbe = currentColor */
+.logo svg, .logo-v svg, .footer__logo svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+
+/* ---------- Pixel-Rahmen (Karo-Kante + Seitenspalte) ---------- */
+
+.frame {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  color: var(--frame);
+  container-type: inline-size;
+}
+.frame__band {
+  position: absolute; left: 0; right: 0; bottom: -1px;
+  width: 100%; height: auto;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+.frame__band--m { display: none; }
+.frame__col {
+  position: absolute; top: 0; right: 0;
+  width: calc(100cqw * 43.03 / 1521);
+  bottom: calc(100cqw * 87.5 / 1521);
+  background: currentColor;
+}
+.frame--culture .frame__col {
+  right: calc(100cqw * 41 / 1520);
+  width: calc(100cqw * 42 / 1520);
+  bottom: calc(100cqw * 84 / 1520);
+}
+
+/* =========================================================
+   Seitenleiste / Topbar
+   ========================================================= */
+
+.bar {
+  position: fixed; z-index: 50;
+  top: 0; right: 0; bottom: 0;
+  width: var(--bar);
+  background: var(--white);
+  color: var(--ink);
+  border-left: 1px solid var(--ink);
+  transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+/* Hover auf die Leiste: Schwarz füllt sie von links nach rechts, beim Verlassen zieht es nach
+   rechts weg. Logo + Burger springen ohne Übergang auf Weiß – mit 0,2 s Verzögerung, damit die
+   Füllung schon da ist (raus: 0,25 s, bis das Schwarz weg ist). Der Burger wird zum Plus. */
+.bar::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: var(--black);
+  transform: scaleX(0); transform-origin: right center;
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
+}
+.bar__logo, .bar__toggle { z-index: 1; }
+.bar { transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease), color 0s 0.3s; }
+@media (hover: hover) {
+  .bar:hover::before { transform: scaleX(1); transform-origin: left center; }
+  .bar:hover { color: var(--white); transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease), color 0s 0.3s; }
+  /* Burger → Plus (raus läuft dieselbe Bewegung rückwärts) */
+  body:not(.nav-open) .bar:hover .burger span:nth-child(1) { top: 7.25px; transform: rotate(90deg); }
+  body:not(.nav-open) .bar:hover .burger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  body:not(.nav-open) .bar:hover .burger span:nth-child(3) { top: 7.25px; transform: none; }
+}
+.nav-open .bar { transition: border-color 0.4s var(--ease), color 0s 0.3s; }
+/* Logo + Burger: rein nach 0,3 s weiß, raus nach 0,3 s wieder dunkel */
+.bar__logo { color: var(--ink); transition: color 0s 0.3s; }
+@media (hover: hover) { .bar:hover .bar__logo { color: var(--white); transition: color 0s 0.3s; } }
+.nav-open .bar__logo { color: var(--white); transition: color 0s 0.3s; }
+.nav-open .bar::before { transform: scaleX(1); transform-origin: left center; }   /* offenes Menü: Schwarz bleibt unter dem Rot → nie weiß */
+/* Menü öffnen: Rot füllt die Leiste von links nach rechts (gleichzeitig mit den 3 Balken),
+   beim Schließen läuft es am Ende rückwärts wieder heraus */
+.bar::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: var(--bar-c, var(--red));
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
+}
+.nav-open .bar::after { transform: scaleX(1); }
+.bar__logo {
+  position: absolute; top: 35px; left: 50%;
+  width: 13px; height: 156px;
+  margin-left: -6.5px;
+}
+.bar__logo .logo { display: none; }            /* horizontales Logo nur in der Mobile-Topbar */
+.logo-v {
+  display: block;
+  width: 13px; height: 156px;
+  transition: opacity 0.3s var(--ease);
+}
+.bar__toggle {
+  position: absolute; left: 0; right: 0; top: 50%;
+  height: 40px; margin-top: -40px;
+  display: grid; place-items: center;
+}
+/* Desktop: die ganze Leiste öffnet das Menü – der Button füllt die Leiste, das Logo liegt
+   darüber (eigener Link zur Startseite). Der Burger bleibt optisch an derselben Stelle. */
+@media (min-width: 1024px) {
+  .bar__toggle { top: 0; bottom: 0; height: auto; margin-top: 0; display: block; }
+  .bar__toggle .burger { position: absolute; left: 50%; top: calc(50% - 28px); margin-left: -17.5px; }
+  .bar__toggle:focus-visible { outline-offset: -4px; }
+  .bar__logo { z-index: 2; }
+}
+
+.burger { position: relative; display: block; width: 35px; height: 16px; }
+.burger span {
+  position: absolute; left: 0; width: 100%; height: 2px;
+  background: currentColor;
+  transition: transform 0.45s var(--ease), opacity 0.25s var(--ease), top 0.45s var(--ease);
+}
+.burger span:nth-child(1) { top: 0; }
+.burger span:nth-child(2) { top: 7.25px; }
+.burger span:nth-child(3) { top: 14.5px; }
+.nav-open .burger span:nth-child(1) { top: 7.25px; transform: rotate(45deg) scaleX(1.06); }
+.nav-open .burger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-open .burger span:nth-child(3) { top: 7.25px; transform: rotate(-45deg) scaleX(1.06); }
+
+.nav-open .bar { color: var(--white); border-color: var(--bar-c, var(--red)); }
+
+main, .footer { margin-right: var(--bar); }
+
+/* =========================================================
+   Navigation
+   ========================================================= */
+
+/* Menü-Ablauf (main.js):
+   Öffnen    – drei schwarze Balken ziehen von rechts nach links herein (wie der Page-Reveal),
+               dann gleiten die Hauptpunkte versetzt aus ihrer Maske hoch, die Pills blenden schnell
+               nacheinander ein und die „Most viewed“-Leiste wird mit weißem Curtain aufgedeckt.
+   Schließen – Inhalt ist auf Klick sofort weg, die Balken ziehen nach rechts raus. */
+.nav {
+  position: fixed; z-index: 40;
+  top: 0; left: 0; bottom: 0; right: var(--bar);
+  color: var(--white);
+  overflow: hidden;
+}
+.nav[hidden] { display: none; }
+.nav__bars {
+  position: absolute; inset: 0; z-index: 0;
+  display: grid; grid-template-rows: repeat(3, 1fr);
+  pointer-events: none;
+}
+.nav__bars span {
+  background: var(--black);
+  box-shadow: 0 1px 0 var(--black);
+  transform: translateX(101%);
+}
+
+.nav__inner {
+  position: relative; z-index: 1;
+  height: 100%;
+  display: flex; flex-direction: column;
+}
+.nav__main {
+  flex: 1 1 auto; min-height: 0;      /* schrumpft, damit „Most viewed“ immer unten an der Kante bleibt */
+  overflow-y: auto; overscroll-behavior: contain;
+  /* Die 4 Hauptpunkte verteilen sich immer über die verfügbare Breite und schrumpfen bei Bedarf */
+  display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: flex-start;
+  gap: calc(30 * var(--u)) max(calc(56 * var(--u)), 32px);
+  padding: max(calc(48 * var(--u)), 32px) 10% max(calc(48 * var(--u)), 32px) calc(50 * var(--u));   /* rechts immer 10 % */
+}
+.nav__main > li { flex: 0 1 auto; min-width: 0; }
+.nav__link { white-space: nowrap; }
+.nav__viewed { flex: 1 1 auto; min-width: 0; }
+.nav__mid .cta { flex: none; }
+.nav__link {
+  display: inline-block;
+  font-size: clamp(30px, calc(66 * var(--u)), 82px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.004em;
+}
+/* Maske für den Headline-Reveal der Hauptpunkte (Struktur baut main.js) */
+.nav__mask { display: inline-block; vertical-align: top; overflow: hidden; padding: 0.06em 0.04em 0.14em; margin: -0.06em -0.04em -0.14em; }
+.nav__mask > span { display: inline-block; transform: translateY(160%); }
+.nav.is-revealed .nav__mask > span {
+  transform: none;
+  transition: transform 0.9s var(--ease-out) var(--d, 0s);
+}
+
+.nav__chips {
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 10px;
+  margin-top: max(calc(22 * var(--u)), 14px);
+}
+.nav__chips--cols {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, auto);   /* wenig Höhe: zwei Spalten à 4 */
+  justify-content: start;
+  justify-items: start;
+  column-gap: max(calc(27 * var(--u)), 10px);
+}
+/* Menü-Pills: Hover immer weiß mit schwarzer Schrift (auch die Outline-Pills) */
+.nav .chip--lg { transition: background-color 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+@media (hover: hover) {
+  .nav .chip--lg:hover { background: var(--white); color: var(--ink); transform: none; filter: none; }
+}
+.nav__chips--row { flex-direction: row; flex-wrap: wrap; gap: 6px; margin-top: 0; }   /* ohne „Most viewed“-Überschrift */
+/* Pills blenden schnell nacheinander ein (--d setzt main.js) */
+.nav__chips > li { opacity: 0; }
+.nav.is-revealed .nav__chips > li { opacity: 1; transition: opacity 0.8s cubic-bezier(0.33, 1, 0.68, 1) var(--d, 0s); }
+
+.nav__mid {
+  position: relative; flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  padding: 28px calc(40 * var(--u)) 28px calc(50 * var(--u));
+  border-top: 1px solid transparent;   /* Linie erst mit dem Reveal */
+}
+/* „Most viewed“-Leiste: Curtain in zufälliger CI-Farbe (--mid-c, main.js) wischt von oben rein
+   und gibt sie nach unten frei */
+.nav__mid::after {
+  content: ""; position: absolute; inset: 0; z-index: 2;
+  background: var(--mid-c, var(--lime));
+  transform: scaleY(0); transform-origin: center top;
+  pointer-events: none;
+}
+.nav__mid > * { opacity: 0; }
+.nav.is-mid .nav__mid::after { animation: curtain-down 1.2s cubic-bezier(0.77, 0, 0.18, 1) both; }
+.nav.is-mid .nav__mid > * { opacity: 1; transition: opacity 0s 0.54s; }
+.nav.is-mid .nav__mid { border-top-color: var(--line-dark); transition: border-color 0s 0.54s; }
+
+/* Schließen = Öffnen rückwärts: Most viewed (weißer Curtain von unten) → Pills → Hauptpunkte →
+   Balken → rote Leiste. --dc (Verzögerung beim Schließen) setzt main.js. */
+.nav.is-closing .nav__mid::after { animation: curtain-up 0.8s cubic-bezier(0.77, 0, 0.18, 1) both; }
+.nav.is-closing .nav__mid > * { transition: opacity 0s 0.36s; }
+.nav.is-closing .nav__mid { transition: border-color 0s 0.36s; }
+.nav.is-closing .nav__chips > li { transition: opacity 0.35s var(--ease) var(--dc, 0s); }
+.nav.is-closing .nav__mask > span { transition: transform 0.6s var(--ease-in) var(--dc, 0s); }
+@keyframes curtain-up {
+  0%   { transform: scaleY(0); transform-origin: center bottom; }
+  45%  { transform: scaleY(1); transform-origin: center bottom; }
+  55%  { transform: scaleY(1); transform-origin: center top; }
+  100% { transform: scaleY(0); transform-origin: center top; }
+}
+
+
+/* =========================================================
+   Adressen (Footer + Menü)
+   ========================================================= */
+
+.addresses {
+  display: grid;
+  grid-template-columns: calc(255 * var(--u)) 1fr auto calc(283 * var(--u));
+  font-size: 12px;
+  font-weight: 700;
+letter-spacing: 0.030em;
+  line-height: 20px;
+  /*text-transform: uppercase;*/
+}
+.addresses__col--contact, .addresses__col--social { text-align: right; }
+
+
+/* =========================================================
+   Hero
+   ========================================================= */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  max-height: calc(1100 * var(--u) + 200px);
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+}
+.hero .frame, .culture .frame { z-index: 1; }
+.hero__content, .culture__content { z-index: 2; }
+
+/* Video-Overlay: #000000 mit 65 % über Hero- und Culture-Video (nicht bei Stack-Karten und Projekt-Vorschau) */
+.hero::after, .culture::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--video-overlay);
+  pointer-events: none;
+}
+/* Pixel-Struktur über den Hero-Videos (Startseite, Cases, Leistungen): Schachbrett aus 2 × 2 px – Schwarz / transparent */
+/* Pattern: assets/img/pattern_digi.png (2 × 2 px, 1 px Schwarz / 1 px transparent), immer 70 % Deckkraft */
+.hero::before, .case-hero::before, .service-hero .card__media::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: url("../assets/img/pattern_digi.png") 0 0 / 2px 2px repeat;
+  image-rendering: pixelated;
+  opacity: 0.7;
+}
+.hero::after { background: var(--hero-overlay); }
+
+.hero__video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%;
+}
+.hero__content {
+  position: absolute; left: calc(78 * var(--u)); right: var(--pad);
+  bottom: calc(153 * var(--u) + 20px);
+}
+.hero__title {
+  max-width: none;   /* breitere Spalte: Headline steht immer in drei Zeilen (Umbrüche im HTML) */
+  margin-top: calc(6 * var(--u));
+  font-size: clamp(40px, calc(86 * var(--u)), 108px);
+  font-weight: 500;
+  line-height: 1.045;
+  letter-spacing: -0.002em;
+}
+.hero__smiley { margin-top: calc(42 * var(--u)); margin-left: calc(4 * var(--u)); color: var(--red); }
+
+/* Hero-Ablauf: Headline-Zeilen → Eyebrow blendet ein → Smiley baut sich Pixel für Pixel auf
+   (harte Schritte wie Stop-Motion), zwinkert, baut sich Pixel für Pixel wieder ab – Loop 6 s.
+   Klassen setzt main.js (heroSequence). */
+.has-reveal :is(.hero, .case-hero, .service-hero) .eyebrow { opacity: 0; transition: opacity 0.4s var(--ease); }
+.has-reveal :is(.hero, .case-hero, .service-hero) .eyebrow.is-shown { opacity: 1; transition: opacity 0.8s var(--ease); }
+.smiley__px, .smiley__wink { transform-box: fill-box; transform-origin: center; }
+.has-reveal .hero__smiley .smiley__px { opacity: 0; }
+.has-reveal .hero__smiley.is-built .smiley__px { animation: smiley-life 6s steps(1, end) calc(var(--n) * 0.14s) infinite; }
+.has-reveal .hero__smiley.is-built .smiley__wink { animation: smiley-wink 6s steps(1, end) infinite; }
+@keyframes smiley-life {
+  0%   { opacity: 1; }
+  82%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes smiley-wink {
+  0%   { transform: scaleY(1); }
+  40%  { transform: scaleY(0.2); }
+  43%  { transform: scaleY(1); }
+  55%  { transform: scaleY(0.2); }
+  58%  { transform: scaleY(1); }
+  100% { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smiley__px, .smiley__wink { animation: none !important; transform: none; opacity: 1 !important; }
+}
+
+/* =========================================================
+   Projects
+   ========================================================= */
+
+/* Projects-Section: mehr Luft oben und unten */
+.projects { padding: max(calc(110 * var(--u)), 56px) 0 max(calc(60 * var(--u)), 32px); }
+.projects__intro { padding: 0 var(--pad); padding-left: calc(67 * var(--u)); }
+.projects__title {
+  display: inline-flex; align-items: flex-start;
+  font-size: clamp(48px, calc(100 * var(--u)), 132px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.projects__title .px--heart { margin-top: 0.36em; margin-left: 0.3em; color: var(--red); flex: none; }
+.projects__lede {
+  max-width: calc(1380 * var(--u));
+  margin-top: max(calc(40 * var(--u)), 20px);   /* mehr Abstand zur Headline */
+  /*padding-left: calc(11 * var(--u));*/
+  padding-left: calc(0 * var(--u));
+  font-size: clamp(18px, calc(48 * var(--u)), 60px);
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: -0.010em;
+}
+
+/* Filter */
+.filters {
+  margin-top: calc(126 * var(--u));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.filters__track {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding: calc(75 * var(--u)) var(--pad);
+  padding-left: calc(78 * var(--u));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filters__track::-webkit-scrollbar { display: none; }
+.filter {
+  --dot: max(calc(42 * var(--u)), 32px);   /* farbiger Zähl-Punkt */
+  --inset: max(calc(7 * var(--u)), 5px);
+  --ox: calc(var(--inset) + var(--dot) / 2); /* Mitte des Punkts = Ursprung der Füllung */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  height: max(calc(56 * var(--u)), 44px);
+  padding: 0 max(calc(20 * var(--u)), 16px) 0 var(--inset);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  font-size: clamp(13px, calc(15 * var(--u)), 17px);
+    letter-spacing: 0.010em;
+  white-space: nowrap;
+  transition: color 0.35s var(--ease);
+}
+.filter[data-filter="all"] { --ox: 50%; padding: 0 max(calc(30 * var(--u)), 22px); }
+.filter__count {
+  display: grid; place-items: center;
+  width: var(--dot); aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--ink);
+  font-size: 0.85em;
+  /* Punkt: rein sofort schwarz, raus sofort wieder in Farbe (ohne Überblendung) */
+  transition: none;
+}
+/* Aktiv: der Punkt geht nicht in der Füllung unter, sondern wird weiß und hält die Zahl */
+.filter.is-active .filter__count { background: var(--black); color: var(--white); }
+/* Klick: die Farbe des Punkts breitet sich als Kreis über den ganzen Button aus,
+   beim Abwählen zieht sie sich zurück in den Punkt. Nur scale → läuft auf der Grafikkarte. */
+.filter::before {
+  content: "";
+  position: absolute; z-index: -1;
+  left: var(--ox); top: 50%;
+  /* genau so groß, dass der Kreis bei voller Größe das entfernteste Ende der Pill erreicht –
+     so ist die Ausbreitung über die ganze Dauer sichtbar */
+  width: calc(200% - 2 * var(--ox) + 4px); aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+  translate: -50% -50%;
+  scale: 0;
+  transition: scale 0.7s var(--ease-in);   /* raus = rein rückwärts */
+}
+.filter.is-active::before { scale: 1; transition: scale 0.7s var(--ease-out); }
+/* Schwarze Outline liegt über der Füllung → bleibt bei Hover und Aktiv immer sichtbar */
+.filter::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  pointer-events: none;
+}
+.filter[data-filter="all"].is-active { color: var(--white); }
+/* Hover: Label rollt (wie im Menü), der Punkt wächst ein Stück und kündigt die Füllung an */
+/* Hover: organische Wellen-Füllung wie beim Explore-Button. Sie startet an der Seite, über die
+   die Maus hereinkommt, und zieht sich zur Seite zurück, über die sie geht (main.js setzt --flip).
+   .filter__fill hat links eine Wellenkante; --flip: -1 spiegelt das Ganze → Start von links. */
+.filter__wave {
+  position: absolute; inset: 0; z-index: -1;
+  transform: scaleX(var(--flip, 1));
+  pointer-events: none;
+}
+.filter__fill {
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: calc(100% + 28px);
+  background: var(--c);
+  transform: translateX(101%);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 44' preserveAspectRatio='none'%3E%3Cpath d='M28 0H14C2 5.5 2 16.5 14 22C26 27.5 26 38.5 14 44H28Z'/%3E%3C/svg%3E") 0 0 / 28px 44px repeat-y,
+    linear-gradient(#000000 0 0) 27px 0 / 100% 100% no-repeat;
+          mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 44' preserveAspectRatio='none'%3E%3Cpath d='M28 0H14C2 5.5 2 16.5 14 22C26 27.5 26 38.5 14 44H28Z'/%3E%3C/svg%3E") 0 0 / 28px 44px repeat-y,
+    linear-gradient(#000000 0 0) 27px 0 / 100% 100% no-repeat;
+}
+.filter.is-hover .filter__fill { transform: translateX(-28px); transition-duration: 1s; }
+.filter.is-hover .filter__count { background: var(--black); color: var(--white); transition: none; }
+.filter[data-filter="all"].is-hover { color: var(--white); }
+
+/* Projektliste */
+.project { border-bottom: 1px solid var(--line); }
+.project[hidden] { display: none; }
+.project__link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: calc(480 * var(--u)) 1fr;
+  column-gap: calc(53 * var(--u));
+  padding: max(calc(52 * var(--u)), 24px) var(--pad);   /* Projektzeilen: mehr Luft oben/unten */
+  transition: color 0.3s var(--ease) 0.08s;
+}
+/* Hover (Klasse setzt main.js): dunkle Fläche fährt von der Kante herein, über die die Maus
+   kommt (--from = -101 % oben / 101 % unten), und verlässt die Zeile in Mausrichtung. */
+.project__link::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  background: var(--black);
+  transform: translateY(var(--from, -101%));
+  transition: transform var(--wipe-t, 0.7s) var(--ease-out);
+}
+.project__link.is-hover, .project__link:focus-visible { color: var(--white); }
+.project__link.is-hover::before, .project__link:focus-visible::before { transform: none; }
+.project__media { position: relative; align-self: start; }   /* Curtain-Container (vf-motion), nur so hoch wie das Bild */
+/* Video-Vorschau im Bild, blendet erst ein, wenn sie wirklich läuft */
+.project__preview {
+  position: absolute; inset: 0; z-index: 1;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+  pointer-events: none;
+}
+.project__preview video { width: 100%; height: 100%; object-fit: cover; }
+.project__link.is-preview .project__preview { opacity: 1; }
+.project__img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; background: #ddd; }
+
+/* Reinfahren beim Scrollen (is-in setzt main.js): Trennlinie zeichnet sich von links,
+   Tags folgen gestaffelt. Bild = Curtain, Texte = Wort-Reveal. */
+.has-reveal .project { position: relative; }   /* Trennlinien stehen immer (keine Linien-Animation) */
+.has-reveal .project .chip {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--ease), transform 0.9s var(--ease-out);
+}
+.has-reveal .project.is-in .chip {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.5s + var(--ci, 0) * 70ms);
+}
+.project__text { padding-top: calc(13 * var(--u)); }
+.project__title {
+  margin-top: calc(1 * var(--u));
+  font-size: clamp(30px, calc(64 * var(--u)), 80px);
+  font-weight: 500;
+  line-height: 1.09;
+  letter-spacing: -0.002em;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: calc(46 * var(--u)); }
+.project__arrow {
+  position: absolute; right: calc(90 * var(--u)); top: 50%;
+  color: var(--white);
+  opacity: 0; transform: translate(-30%, -50%);
+  transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
+}
+.project__link.is-hover .project__arrow, .project__link:focus-visible .project__arrow { opacity: 1; transform: translate(0, -50%); }
+.project__link:focus-visible { outline-offset: -4px; }
+.project-empty { padding: 48px var(--pad); font-size: 18px; border-bottom: 1px solid var(--line); }
+
+/* „View All Projects“ – gestaffelter Echo-Text */
+.echo {
+  display: block;
+  margin: calc(30 * var(--u)) calc(33 * var(--u)) calc(30 * var(--u)) calc(51 * var(--u));
+  container-type: inline-size;
+}
+.echo__stack { position: relative; display: block; height: calc(100cqw * var(--stack-box, 700) / 1436); overflow: hidden; }   /* --stack-box setzt main.js (Mobile höher) */
+/* Fächer als Endlos-Band: jede Ebene zeigt den oberen Teil des Schriftzugs.
+   --y = Oberkante, --h = sichtbare Höhe (Einheiten der 1436er-Breite). main.js schiebt die
+   Ebenen beim Scrollen nach oben durch; hier steht der Ruhezustand mit sechs sichtbaren Ebenen. */
+.echo__slice {
+  --y: 0; --h: 0; --off: 23;
+  position: absolute; left: 0; right: 0; top: 0;
+  height: calc(100cqw * 202 / 1436);
+  overflow: hidden;
+  z-index: var(--i);
+  /* Maske nur über transform, damit beim Scrollen nichts neu gezeichnet wird: das Fenster sitzt
+     mit seiner Unterkante bei y + h, der Inhalt wird um dasselbe Stück zurückgeschoben. */
+  transform: translateY(calc(100cqw * (var(--y) + var(--h) - 202) / 1436));
+  will-change: transform;
+}
+.echo__in {
+  position: absolute; inset: 0;
+  background: var(--white);
+  transform: translateY(calc(100cqw * (202 - var(--h)) * (1 - var(--a, 0)) / 1436));   /* --a: 0 = oberer Teil sichtbar (Fächer nach oben), 1 = unterer Teil (Fächer nach unten) */
+  will-change: transform;
+}
+.echo__in > span {
+  position: absolute; left: calc(100cqw * 22 / 1436);
+  top: calc(100cqw * (var(--off) - 44) / 1436);
+  font-size: calc(100cqw * 188 / 1436);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0em;
+  white-space: nowrap;
+}
+
+/* Projektbild: schwarze Fläche wischt von oben rein und gibt das Bild nach unten frei */
+.curtain { overflow: hidden; isolation: isolate; }
+.curtain::after {
+  content: ""; position: absolute; inset: 0; z-index: 5;
+  background: var(--black);
+  transform: scaleY(0); transform-origin: center top;
+  pointer-events: none;
+}
+.has-reveal .curtain > :is(img, video) { opacity: 0; transform: scale(1.08) translateY(-3%); }
+.curtain.is-in::after { animation: curtain-down 1.6s cubic-bezier(0.77, 0, 0.18, 1) both; }
+.has-reveal .curtain.is-in > :is(img, video) {
+  opacity: 1; transform: none;
+  transition: opacity 0s 0.72s, transform 1.8s var(--ease-out) 0.72s;
+}
+@keyframes curtain-down {
+  0%   { transform: scaleY(0); transform-origin: center top; }
+  45%  { transform: scaleY(1); transform-origin: center top; }
+  55%  { transform: scaleY(1); transform-origin: center bottom; }
+  100% { transform: scaleY(0); transform-origin: center bottom; }
+}
+
+/* =========================================================
+   Leistungen (Sticky-Stack) + Culture
+   ========================================================= */
+
+.stack { display: flow-root; } /* flow-root: Margin der letzten Karte bleibt im Stack */
+/* Abschluss nach Culture: Sticky hält nur bis zum Ende des Stacks – darum ein Abstandhalter statt Margin */
+.stack > .card:last-of-type { margin-bottom: 0; }
+.stack > .card:nth-of-type(1) { z-index: 1; }
+.stack > .card:nth-of-type(2) { z-index: 2; }
+.stack > .card:nth-of-type(3) { z-index: 3; }
+.stack > .card:nth-of-type(4) { z-index: 4; }
+
+/* Pagination der Stack-Karten: Punkte rechts, aktiv schwarz, inaktiv weiß, klickbar */
+.stack-dots {
+  position: fixed; z-index: 30;
+  right: calc(var(--bar) + 28px); top: 50%;
+  display: flex; flex-direction: column; gap: 10px;
+  transform: translateY(-50%);
+  visibility: hidden;
+}
+.stack-dots.is-visible { visibility: visible; }   /* ohne Fade: einfach da / weg */
+.stack-dots button {
+  width: 9px; height: 9px;
+  display: grid; place-items: center;
+}
+.stack-dots button::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--white);
+}
+/* aktiv = Hintergrundfarbe der aktuellen Karte (setzt main.js als --active-c) */
+.stack-dots button.is-active::before { background: var(--active-c, var(--black)); }
+.stack-dots button:focus-visible { outline-offset: 2px; border-radius: 50%; }
+.stack__end { height: var(--card-hold, 70vh); }   /* letzte Karte bleibt so lange stehen, dann scrollt alles normal weiter */
+.stack > .card {
+  position: -webkit-sticky; position: sticky; top: 0;   /* -webkit-: ältere Safari-/iOS-Versionen */
+  height: 100vh; height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  /* Eigene Ebene pro Karte mit fester Reihenfolge: Safari legt Videos sonst
+     gern als eigene Compositing-Ebene über die nachfolgende Karte */
+  isolation: isolate;
+  -webkit-transform: translateZ(0); transform: translateZ(0);
+  /* Jede Karte bleibt diese Scrollstrecke voll stehen, bevor die
+     nächste kommt */
+  margin-bottom: var(--card-hold, 70vh);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--card);
+}
+.card__text {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: calc(70 * var(--u)) var(--pad) calc(90 * var(--u) + 24px) calc(74 * var(--u));
+}
+.card__title {
+  margin-top: calc(4 * var(--u));
+  margin-left: calc(-4 * var(--u));
+  font-size: clamp(56px, calc(90 * var(--u)), 160px);
+  font-weight: 500;
+  line-height: 0.99;
+  letter-spacing: -0.002em;
+  max-width: 5.6em;
+}
+/* Einzelnes langes Wort (z. B. „Campaigning“) muss in die halbe Breite passen */
+.card__title--long { font-size: clamp(48px, calc(90 * var(--u)), 135px); }
+.card__px { margin-top: calc(28 * var(--u)); margin-left: calc(6 * var(--u)); color: var(--accent, var(--red)); }
+.card__body {
+  margin-top: auto;
+  max-width: calc(520 * var(--u) + 40px);
+  padding-left: calc(6 * var(--u));
+  font-size: clamp(15px, calc(22 * var(--u)), 24px);
+  line-height: 1.5;
+  letter-spacing: -0.003em;
+}
+.card__media { position: relative; overflow: hidden; }
+.card__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+
+/* Culture überlappt die letzte Karte minimal → keine weiße Haarlinie an der Kante */
+.culture-wrap { position: relative; z-index: 1; margin-top: -2px; background: var(--black); }
+.culture {
+  position: relative; overflow: hidden;
+  height: 100vh; height: 100svh; min-height: 640px;
+  color: var(--white); background: var(--black);
+}
+.culture__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+/* Culture: eine schwarze Fläche liegt über der ganzen Section (Video, Pixellinie, Text, Button).
+   Ist die Section zu ca. 30 % im Bild, fällt der Curtain nach unten weg und gibt alles frei,
+   danach gleiten die Headline-Zeilen hoch. Liegt die Section wieder ganz unter dem Fenster,
+   setzt sich alles zurück. */
+.culture__curtain {
+  position: absolute; inset: 0; z-index: 5;
+  background: var(--black);
+  transform: translateY(0);
+  pointer-events: none;
+}
+.culture.is-in .culture__curtain {
+  transform: translateY(101%);
+  transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.has-reveal .culture__video { transform: scale(1.08); }
+.has-reveal .culture.is-in .culture__video { transform: none; transition: transform 1.8s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .culture__curtain { display: none; } }
+body:not(.has-reveal) .culture__curtain { display: none; }
+.culture__content {
+  position: absolute; left: calc(80 * var(--u)); right: var(--pad);
+  bottom: calc(205 * var(--u) + 20px);
+}
+.culture__title {
+  max-width: 8.3em;
+  margin: calc(4 * var(--u)) 0 calc(36 * var(--u));
+  margin-left: calc(-4 * var(--u));
+  font-size: clamp(40px, calc(86 * var(--u)), 108px);
+  font-weight: 500;
+  line-height: 1.045;
+  letter-spacing: -0.008em;
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+/* Footer-Reveal: der Footer steht schon unten, die Seite schiebt sich darüber nach oben weg.
+   main.js setzt .footer-reveal nur, wenn der Footer ganz ins Fenster passt. */
+main { position: relative; z-index: 1; background: var(--white); }
+.footer-reveal .footer { position: sticky; bottom: 0; z-index: 0; }
+
+.footer {
+  position: relative; z-index: 1;
+  background: var(--black);   /* Startseite: #000000 */
+  color: var(--white);
+  padding: max(calc(53 * var(--u)), 40px) var(--pad) 0;
+  overflow: hidden;
+}
+.footer .addresses { padding-bottom: calc(62 * var(--u) + 2px); border-bottom: 1px solid var(--line-dark); }
+.footer__cta { display: flex; justify-content: center; padding-top: max(calc(166 * var(--u)), 64px); }
+.footer__logo { padding-top: max(calc(188 * var(--u)), 64px); }
+/* Logo sitzt bündig an der Unterkante und wird – wie im Design – von ihr angeschnitten */
+.footer__logo { color: var(--white); }
+.footer__logo svg { height: auto; aspect-ratio: 1363 / 79; }
+
+/* =========================================================
+   Page-Reveal: drei schwarze Balken, oben zuerst, von links rein und nach rechts raus.
+   Liegt über der GANZEN Seite – auch über der Navigation rechts (z-index 50).
+   ========================================================= */
+
+.pt {
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; grid-template-rows: repeat(3, 1fr);
+  pointer-events: none;
+}
+.pt.is-active { pointer-events: auto; } /* keine Klicks, solange der Vorhang läuft */
+.pt span {
+  background: var(--black);
+  box-shadow: 0 1px 0 var(--black); /* keine Haarlinie zwischen den Balken */
+  transform: translateX(-101%);
+}
+.pt-cover .pt span { transform: none; }
+
+/* =========================================================
+   Ladeanimation (nur wenn das Inline-Skript im <head> html.is-intro setzt)
+   Die weißen Vorhang-Balken decken ab, darauf: Logo → Smiley → Zwinkern → Balken ziehen ab.
+   ========================================================= */
+
+.intro {
+  position: fixed; inset: 0; z-index: 91;
+  display: none; place-items: center;
+  color: var(--white);
+  pointer-events: none;
+}
+html.is-intro .intro { display: grid; }
+html.is-intro .pt span { transform: none; }
+.intro > * { grid-area: 1 / 1; }
+.intro__mark { overflow: hidden; }            /* Maske: das Logo gleitet von unten herein */
+.intro__logo { width: clamp(160px, 24vw, 352px); transform: translateY(105%); }
+.intro__smiley {
+  width: clamp(56px, 5.5vw, 84px); height: auto; aspect-ratio: 5 / 4;
+  color: var(--red); fill: currentColor;
+  shape-rendering: crispEdges;
+  overflow: visible;
+}
+.intro__px { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+
+/* =========================================================
+   Mobile + Tablet (< 1024 px)
+   ========================================================= */
+
+@media (max-width: 1023.98px) {
+  :root {
+    --bar: 0px;
+    --pad: 20px;
+    --u: calc(100vw / 760);   /* nur noch für wenige Restwerte */
+  }
+    
+    
+    .projects {
+  padding: max(calc(60 * var(--u)), 32px) 0 max(calc(60 * var(--u)), 32px);
+}
+
+  main { padding-top: var(--topbar); }
+
+  /* Topbar */
+  .bar {
+    left: 0; bottom: auto;
+    width: auto; height: var(--topbar);
+    border-left: 0;
+    border-bottom: 1px solid var(--ink);
+      border-top: 1px solid var(--ink);
+  }
+  .bar__logo {
+    top: 0; left: 21px; margin: 0;
+    width: auto; height: var(--topbar);
+    display: flex; align-items: center;
+  }
+  .bar__logo .logo { display: block; position: static; transform: none; }
+  .bar__logo .logo-v { display: none; }
+  .bar__toggle {
+    left: auto; right: 0; top: 0; margin: 0;
+    width: 60px; height: var(--topbar);
+    border-left: 1px solid var(--ink);
+    transition: border-color 0.4s var(--ease);
+    height:59px;
+  }
+  .nav-open .bar { border-bottom-color: var(--bar-c, var(--red)); }
+  .nav-open .bar__toggle { border-left-color: rgba(255, 255, 255, 0.5); }
+  .burger { width: 30px; }
+
+  /* Menü */
+  .nav { top: var(--topbar); right: 0; }
+  .nav__main { flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 0; padding: 14px 20px 32px; }
+  .nav__link { font-size: clamp(46px, 12.5vw, 72px); line-height: 1.6; letter-spacing: -0.018em; }
+  .nav__chips, .nav__viewed { display: none; }
+  .nav__mid { padding: 24px 20px 24px 27px; border: 0; justify-content: flex-start; }
+
+  /* Hero */
+  .hero { height: calc(100svh - var(--topbar)); min-height: 560px; max-height: 820px; }
+  .hero__content { left: 20px; right: 36px; bottom: calc(100vw * 88 / 1008 + 40px); }
+  .hero__title { font-size: clamp(38px, 11.2vw, 64px); line-height: 1.10; max-width: 7.2em; margin-top: 8px; letter-spacing: 0.000em;}
+  .hero__title br { display: none; }   /* Mobile: natürlicher Umbruch */
+  .hero__smiley { width: 40px; margin-top: 20px; margin-left: 0; }
+
+  .frame__band--d { display: none; }
+  .frame__band--m { display: block; }
+  .frame__col { width: calc(100cqw * 43.03 / 1008); bottom: calc(100cqw * 87.5 / 1008); }
+  .frame--culture .frame__col {
+    right: calc(100cqw * 41 / 1008);
+    width: calc(100cqw * 42 / 1008);
+    bottom: calc(100cqw * 84 / 1008);
+  }
+
+  /* Projects */
+  .projects__intro { padding: 12px 20px 0; }
+  .projects__title { font-size: clamp(32px, 11.5vw, 100px); line-height: 1.16; }
+  .projects__title .px--heart { width: 40px; margin-top: 0.12em; margin-left: 14px; }
+  .projects__lede { max-width: 40em; margin-top: 15px; padding-left: 0; font-size: clamp(18px, 5.8vw, 28px); line-height: 1.36; padding-bottom: 10px; letter-spacing: 0px}
+
+  .filters { margin-top: 62px; }
+  .filters__track { padding: 23px 20px 25px; gap: 6px; }
+  .filters__track { flex-wrap: nowrap; }
+  .filter { --dot: 32px; --inset: 5px; height: 42px; font-size: 13px; padding: 0 16px 0 var(--inset); gap: 8px; }
+  .filter[data-filter="all"] { padding: 0 24px; }
+  .filter__count { font-size: 11px; }
+
+  .project__link { grid-template-columns: 1fr; padding: 28px 20px 36px; row-gap: 22px; }
+  .project__text { padding-top: 0; }
+  .project__title { font-size: clamp(30px, 8vw, 48px); line-height: 1.12; margin-top: 2px; }
+  .tags { margin-top: 18px; gap: 5px 6px; }
+  .chip { height: 39px; font-size: 12px; padding: 0 16px; }
+  .project__arrow { display: none; }
+
+  .echo { margin: 24px 8px 1px 9px; }
+
+  /* Stack: auf Mobile ohne Sticky, untereinander */
+  .stack__end { height: 0; }
+  .stack-dots { display: none; }
+  .stack > .card { position: relative; height: auto; min-height: 0; max-height: none; margin-bottom: 0; }
+  .card { grid-template-columns: 1fr; }
+  .card__text { padding: 30px 20px 40px 20px; }
+  .card__title { font-size: clamp(56px, 15vw, 104px); line-height: 1; margin-left: -2px; }
+  .card__px { width: 56px; margin: 18px 0 0 2px; }
+  .card__body { margin-top: 44px; max-width: 34em; padding-left: 0; font-size: 16px; line-height: 1.7; }
+  .card__media { aspect-ratio: 375 / 300; }
+
+  .culture { min-height: 640px; height: calc(100svh - var(--topbar)); max-height: 820px; }
+  .culture__content { left: 20px; right: 40px; bottom: calc(100vw * 84 / 1008 + 40px); }
+  .culture__title { font-size: clamp(38px, 11.2vw, 64px); max-width: 7.2em; margin: 8px 0 24px; letter-spacing: 0.000em; line-height: 1.10;}
+  .btn { height: 48px; padding: 0px 30px 4px 30px; font-size: 15px; }
+
+  /* Footer */
+  .footer { padding: 41px 20px 0; }
+  .addresses { grid-template-columns: 1fr; row-gap: 20px; }
+  .addresses__col--contact, .addresses__col--social { text-align: left; }
+  .footer .addresses { padding-bottom: 40px; }
+  .footer__cta { padding-top: 78px; }
+  .footer__logo { padding-top: 84px; }
+}
+
+/* Tablet (640–1023 px): Projektzeilen wieder zweispaltig */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  :root { --pad: 32px; }
+  .projects__intro, .filters__track { padding-left: 32px; padding-right: 32px; }
+  .project__link { grid-template-columns: minmax(0, 0.42fr) 1fr; column-gap: 28px; padding: 32px 32px; }
+  .project__title { font-size: clamp(28px, 4.4vw, 42px); }
+  .card__text { padding: 48px 32px 56px; }
+  .card__media { aspect-ratio: 16 / 9; }
+  .hero__content, .culture__content { left: 32px; }
+  .footer { padding-left: 32px; padding-right: 32px; }
+  .addresses { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 360px) {
+  .cta { width: 100%; max-width: 322px; font-size: 25px; }
+  .cta__label { padding-left: 100px; }
+  .cta__label--alt { padding-left: 24px; }
+}
+
+/* Reduzierte Bewegung */
+@media (prefers-reduced-motion: reduce) {
+  .curtain::after { display: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
+
+/* =========================================================
+   Projekt-Detailseite (projekt-egger.html)
+   Hero · Challenge · Approach · Outcome · Related Projects · Culture · Footer
+   ========================================================= */
+
+.case-hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  max-height: calc(1100 * var(--u) + 200px);
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--white);
+}
+.case-hero__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Video-Overlay wie im Hero der Startseite: #000000 / 45 % */
+.case-hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--hero-overlay);
+}
+.case-hero .frame { z-index: 1; }
+.case-hero__content {
+  position: absolute; z-index: 2;
+  top: calc(68 * var(--u)); left: calc(78 * var(--u)); right: var(--pad);
+  bottom: calc(150 * var(--u) + 20px);
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.case-hero__title {
+  margin-top: calc(10 * var(--u));
+  max-width: 7.2em;
+  font-size: clamp(48px, calc(128 * var(--u)), 160px);
+  font-weight: 500;
+  line-height: 0.99;
+  letter-spacing: -0.002em;
+}
+.case-hero .tags { margin-top: auto; }
+
+/* Abschnittszeile „Challenge … / Kürzel“ */
+.case-label {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  min-height: calc(92 * var(--u) + 8px);
+  padding: 0 var(--pad) 0 calc(78 * var(--u));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(16px, calc(24 * var(--u)), 30px);
+  letter-spacing: -0.000em;
+}
+.case-label h2 { font: inherit; }
+/* Linien stehen immer – keine Animation */
+
+.case-lede {
+  max-width: calc(1460 * var(--u));
+  padding: calc(110 * var(--u)) var(--pad) calc(150 * var(--u)) calc(78 * var(--u));
+  font-size: clamp(22px, calc(48 * var(--u)), 60px);
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: -0.002em;
+}
+
+/* Approach: Medien in voller Breite und höchstens zwei Texte, Anzahl je Projekt */
+.case-flow {
+  display: grid;
+  gap: calc(50 * var(--u));
+  padding: calc(56 * var(--u)) var(--pad) calc(96 * var(--u)) calc(80 * var(--u));
+}
+.case-media { position: relative; margin: 0; aspect-ratio: 16 / 9; background: #e9e9ec; }
+.case-media > img, .case-media > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.case-text {
+  padding: calc(10 * var(--u)) calc(2 * var(--u));
+  font-size: clamp(15px, calc(20 * var(--u)), 23px);
+  line-height: 1.75;
+  letter-spacing: 0em;
+  text-align: justify;
+}
+
+/* Outcome: Zitat + fünf Kennzahlen – stehen einfach da (kein Hochzählen) */
+.case-outcome {
+  display: grid;
+  grid-template-columns: 514fr 441fr 405fr;
+  row-gap: calc(56 * var(--u));
+  padding: calc(72 * var(--u)) var(--pad) calc(90 * var(--u)) calc(80 * var(--u));
+}
+.case-outcome__rule { grid-column: 1 / -1; height: 1px; background: var(--line); }
+.case-quote {
+  margin: 0;
+  padding-right: calc(70 * var(--u));
+  font-size: clamp(15px, calc(19 * var(--u)), 22px);
+  line-height: 1.6;
+}
+.case-quote cite {
+  display: block;
+  margin-top: 18px;
+  font-size: 12px; font-style: normal; font-weight: 500;
+  letter-spacing: 0.01em; text-transform: uppercase;
+}
+.kpi { display: flex; flex-direction: column; align-items: flex-start; }
+.kpi__num {
+  font-size: clamp(64px, calc(150 * var(--u)), 190px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.kpi__unit { margin-left: 0.12em; font-size: 0.32em; letter-spacing: -0.003em; }
+.kpi__label {
+  max-width: 17em;
+  margin-top: calc(14 * var(--u));
+  font-size: clamp(14px, calc(19 * var(--u)), 22px);
+  line-height: 1.4;
+}
+
+/* Related Projects: Fächer + zwei Projektzeilen */
+.related { border-top: 1px solid var(--line); }
+.related .echo { margin-top: calc(70 * var(--u)); }
+.related .project-list { border-top: 1px solid var(--line); }
+
+@media (max-width: 1023.98px) {
+  .case-hero { height: calc(100svh - var(--topbar)); min-height: 560px; max-height: 820px; }
+  .case-hero__content { top: 28px; left: 20px; right: 20px; bottom: calc(100vw * 88 / 1008 + 24px); }
+  .case-hero__title { font-size: clamp(40px, 15vw, 72px); line-height: 1.02; }
+  .case-label { min-height: 64px; padding: 0px 20px 5px 20px; font-size: 14px; font-weight: 500;}
+  .case-lede { padding: 48px 20px 70px 20px; font-size: clamp(22px, 5.8vw, 34px); }
+  .case-flow { gap: 28px; padding: 32px 20px 56px; }
+  .case-text { padding: 0; font-size: 16px; text-indent: 0; text-align: left; }
+  .case-outcome { grid-template-columns: 1fr 1fr; gap: 36px 20px; padding: 36px 20px 56px; }
+  .case-quote { grid-column: 1 / -1; padding-right: 0; }
+  .kpi__num { font-size: clamp(44px, 12vw, 80px); }
+    .case-lede {
+  font-size: clamp(22px, calc(48 * var(--u)), 60px);
+  font-weight: 300;
+  line-height: 1.40;
+  letter-spacing: -0.002em;
+}
+
+    
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .case-label, .case-lede, .case-flow, .case-outcome { padding-left: 32px; padding-right: 32px; }
+  .case-hero__content { left: 32px; right: 32px; }
+}
+
+
+/* Hero-Tags blenden nach Headline + Eyebrow nacheinander ein (--ci setzt main.js) */
+.has-reveal .case-hero .tags > li { opacity: 0; }
+.has-reveal .case-hero .tags.is-shown > li { opacity: 1; transition: opacity 0.4s var(--ease) calc(var(--ci, 0) * 50ms); }
+.related { padding-top: 0; padding-bottom: 0; }   /* schwarze Section endet an der letzten Linie */
+
+/* Approach: Bilder/Videos einfach untereinander – ohne Curtain, ohne Text, ohne Slider */
+.case-gallery { display: grid; gap: calc(50 * var(--u)); padding: calc(56 * var(--u)) var(--pad) calc(96 * var(--u)) calc(80 * var(--u)); }
+
+/* Idea: großer Text wie Challenge, auf 3 Zeilen gekürzt. Die animierten Punkte öffnen den Rest
+   nach unten (main.js setzt die Höhe). */
+.case-more__body {
+  max-height: calc(3 * 1.35em);
+  overflow: hidden;
+  transition: max-height 0.9s var(--ease-out);
+}
+.case-more__body p + p { margin-top: 1.35em; }
+/* Unter dem Text: hüpfende Pixel-Punkte – ein Klick öffnet den Rest, dann sind sie weg */
+.case-more__toggle {
+  display: inline-flex; align-items: center;
+  margin-top: 1.5em;
+  min-height: 44px;
+  font-size: 16px; color: var(--ink);
+  cursor: pointer;
+}
+.case-more__toggle[hidden] { display: none; }
+.case-more__dots { display: inline-flex; gap: 6px; }
+.case-more__dots span {
+  width: 8px; height: 8px; background: currentColor;   /* Pixel-Punkte */
+  animation: more-dot 1.2s steps(1, end) infinite;
+  animation-delay: calc(var(--i) * 0.15s);
+}
+@keyframes more-dot { 0% { transform: translateY(-6px); } 30% { transform: none; } }
+.case-more__toggle:hover { color: var(--red); }
+.case-more.is-open .case-more__dots { display: none; }
+@media (prefers-reduced-motion: reduce) { .case-more__dots span { animation: none; } }
+
+/* Related Projects: schwarze Section mit weißer Schrift – Curtain der Bilder hier weiß */
+.related--dark { background: var(--black); color: var(--white); border-top: 0; }
+.related--dark .curtain::after { background: var(--white); }
+.related--dark .echo__in { background: var(--black); }
+.related--dark .project-list { border-top-color: var(--line-dark); }
+.related--dark .project { border-bottom-color: var(--line-dark); }
+.related--dark .project__link::before { background: var(--white); }
+.related--dark .project__link.is-hover, .related--dark .project__link:focus-visible { color: var(--ink); }
+.related--dark .project__arrow { color: var(--ink); }
+.related--dark .project__img { background: var(--black); }
+
+@media (max-width: 1023.98px) {
+  .case-gallery { gap: 20px; padding: 32px 20px 56px; }
+}
+
+/* Projekt-Detailseiten: weißer Footer – Text, Logo und „Start a project“ in Schwarz */
+.page-case .footer { background: var(--white); color: var(--ink); }
+.page-case .footer .addresses { border-bottom-color: var(--line); }
+.page-case .footer__logo { color: var(--ink); }
+.page-case .footer .cta { color: var(--ink); }
+.page-case .footer .cta__face { background: var(--ink); color: var(--white); }
+.page-case .footer .cta:hover, .page-case .footer .cta:focus-visible { background: var(--ink); color: var(--white); }
+.page-case .footer .cta:hover .cta__face, .page-case .footer .cta:focus-visible .cta__face { background: var(--white); color: var(--ink); }
+
+/* =========================================================
+   Projektübersicht (projekte.html): Liste wie auf der Startseite, „Mehr laden“, Grid-Ansicht
+   ========================================================= */
+.page-projects .projects { padding-top: 0; }
+.page-projects .filters { margin-top: 0; border-top: 0; }   /* Seite startet direkt mit den Filtern */
+/* Filterleiste mit Ansichts-Schalter rechts */
+.view-toggle {
+  flex: none; display: flex; align-items: center; gap: 10px;
+  padding-right: var(--pad);
+  font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.01em;
+}
+/* Schalter: Track mit Knopf – ohne Übergang, springt sofort */
+.view-switch {
+  position: relative;
+  width: 48px; height: 26px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  background: var(--white);
+}
+.view-switch__knob {
+  position: absolute; top: 4px; left: 4px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--ink);
+}
+.view-switch[aria-checked="true"] { background: var(--ink); }
+.view-switch[aria-checked="true"] .view-switch__knob { left: 26px; background: var(--white); }
+
+/* Grid: drei Spalten, nur Overline + Headline (keine Pills, kein Pfeil) – Umschalten ohne Animation */
+.project-list--grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: calc(12 * var(--u)); row-gap: calc(30 * var(--u));
+  padding: calc(40 * var(--u)) calc(var(--pad) - 20px) calc(40 * var(--u)) calc(78 * var(--u) - 20px);
+}
+.project-list--grid .project { border-bottom: 0; }
+.project-list--grid { border-bottom: 1px solid var(--line); }   /* Linie zum Text darunter wie in der Liste */
+.project-list--grid .project__link { grid-template-columns: 1fr; row-gap: 18px; padding: 20px; }
+.project-list--grid .project__text { padding-top: 0; }
+.project-list--grid .project__title { font-size: clamp(22px, calc(36 * var(--u)), 44px); line-height: 1.1; }
+.project-list--grid .tags, .project-list--grid .project__arrow { display: none; }
+
+/* „Mehr laden“: runder Button mit Pixel-Plus */
+.load-more-wrap { display: flex; justify-content: center; padding: calc(70 * var(--u) + 20px) var(--pad); }
+.load-more {
+  width: 92px; height: 92px; border-radius: 50%;
+  display: grid; place-items: center;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  color: var(--ink);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.load-more[hidden] { display: none; }
+.load-more svg { width: 30px; height: 30px; }
+.load-more:hover, .load-more:focus-visible { background: var(--ink); color: var(--white); }
+
+@media (max-width: 1023.98px) {
+  .project-list--grid { grid-template-columns: 1fr; padding: 20px 0; row-gap: 8px; }
+  .view-toggle { padding-right: 12px; }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .project-list--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 24px 12px; }
+}
+
+/* Projektübersicht: Filterleiste flacher, sticky; verschwindet beim Runterscrollen und fährt beim
+   Hochscrollen von oben wieder herein (wie ein App-Header). Klasse is-hidden setzt main.js. */
+.page-projects .filters__track { padding-top: max(calc(28 * var(--u)), 16px); padding-bottom: max(calc(28 * var(--u)), 16px); }
+.filters--sticky {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--white);
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);   /* weich rein und raus */
+}
+.filters--sticky.is-hidden { transform: translateY(calc(-100% - 2px)); }
+/* kein weißer Rand unter dem letzten Projekt: ohne sichtbaren Plus-Button fällt der Bereich weg */
+.page-projects .projects { padding-bottom: 0; }
+.load-more-wrap:has(.load-more[hidden]) { display: none; }
+@media (max-width: 1023.98px) {
+  .filters--sticky { top: var(--topbar); }
+  .filters--sticky.is-hidden { transform: translateY(calc(-100% - var(--topbar) - 2px)); }
+  .page-projects .filters__track { padding-top: 14px; padding-bottom: 14px; }
+}
+
+/* Projektübersicht: Text „Projects“ (gekürzt, Punkte öffnen) und Showreel ohne Overlay */
+.showreel {
+  position: relative;
+  aspect-ratio: 16 / 9; max-height: 100vh; max-height: 100svh; width: 100%;
+  overflow: hidden;
+  background: var(--black);
+}
+.showreel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+
+.page-projects .case-section .case-label { margin-top: -1px; }   /* Linie oben liegt auf der Linie der letzten Projektzeile → 1 px */
+
+/* =========================================================
+   Projektübersicht v2 (projekte2.html)
+   Kopfzeile „Projekte · Filter · List/Grid“ (sticky wie zuvor), weißes Filter-Panel schiebt den
+   Inhalt nach unten, Liste: erstes Projekt groß, danach kompakte Zeilen
+   ========================================================= */
+.pfilter-head { border-bottom: 1px solid var(--line); }
+.pbar {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  min-height: max(64px, calc(80 * var(--u)));   /* etwas höher */
+  padding: 0 var(--pad) 0 calc(78 * var(--u));
+  background: var(--white);
+}
+.pbar__title { font-size: clamp(18px, calc(22 * var(--u)), 26px); font-weight: 400; letter-spacing: -0.003em; }
+.pbar__filter {
+  justify-self: center;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px;
+  font-size: 16px;
+letter-spacing: 0.01em;
+}
+.pbar__filter > span:first-child {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
+  transition: background-size 0.55s var(--ease-out);
+}
+.pbar__filter:hover > span:first-child, .pbar__filter[aria-expanded="true"] > span:first-child { background-position: left bottom; background-size: 100% 1px; }
+.pbar__head { display: flex; align-items: center; gap: 14px; }
+.pbar__active { display: inline-flex; }   /* gewählter Filter als Pill neben „Projekte“ */
+.pbar__active .chip--all { color: var(--white); }
+.pbar .view-toggle { justify-self: end; padding-right: 0; font-size: 12px; text-transform: none; font-weight: 400; letter-spacing: 0.01em; }
+
+/* Filter-Panel: Höhe von 0 auf Inhalt (schiebt den Content weich nach unten) */
+.filter-panel {
+  display: grid; grid-template-rows: 0fr;
+  background: var(--white);
+  transition: grid-template-rows 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.filter-panel.is-open { grid-template-rows: 1fr; }
+.filter-panel__inner { min-height: 0; overflow: hidden; }
+.filter-panel .filters__track { padding: max(calc(34 * var(--u)), 20px) var(--pad) max(calc(34 * var(--u)), 20px) calc(78 * var(--u)); }
+/* Liste kompakt: Thumbnail · Overline + Headline · Pills rechts */
+.project-list--compact:not(.project-list--grid) .project__link {
+  grid-template-columns: calc(300 * var(--u) + 20px) minmax(0, 1fr);   /* größere Bilder */
+  align-items: center;
+  column-gap: calc(28 * var(--u));
+  padding: max(calc(30 * var(--u)), 20px) var(--pad) max(calc(30 * var(--u)), 20px) calc(78 * var(--u));
+}
+.project-list--compact:not(.project-list--grid) .project__text {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center;
+  padding-top: 0;
+}
+.project-list--compact:not(.project-list--grid) .project__text .eyebrow,
+.project-list--compact:not(.project-list--grid) .project__title { grid-column: 1; }
+.project-list--compact:not(.project-list--grid) .project__title { font-size: clamp(22px, calc(42 * var(--u)), 54px); line-height: 1.1; }
+.project-list--compact:not(.project-list--grid) .project__title br { display: none; }
+.project-list--compact:not(.project-list--grid) .tags { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; justify-content: flex-end; }
+.project-list--compact .project__arrow { display: none; }
+/* Erstes Projekt groß, aufgebaut wie der Hero der Startseite (ohne Pixellinien): Video/Bild mit
+   45-%-Overlay, Overline + Headline oben links, Pills unten links – alles auf dem Bild */
+.project-list--compact:not(.project-list--grid) .is-featured .project__link {
+  grid-template-columns: 1fr; grid-template-areas: "hero";
+  padding-top: max(calc(40 * var(--u)), 24px); padding-bottom: max(calc(40 * var(--u)), 24px);
+}
+.project-list--compact:not(.project-list--grid) .is-featured :is(.project__media, .project__text) { grid-area: hero; align-self: stretch; }
+.project-list--compact:not(.project-list--grid) .is-featured .project__img { aspect-ratio: 21 / 9; }
+.project-list--compact:not(.project-list--grid) .is-featured .project__text {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: max(calc(56 * var(--u)), 20px) max(calc(56 * var(--u)), 20px);
+  background: var(--hero-overlay);
+  color: var(--white);
+}
+.project-list--compact:not(.project-list--grid) .is-featured .project__title {
+  margin-top: calc(6 * var(--u));
+  font-size: clamp(36px, calc(86 * var(--u)), 108px); line-height: 1.04; letter-spacing: -0.022em;
+}
+.project-list--compact:not(.project-list--grid) .is-featured .project__title br { display: inline; }
+.project-list--compact:not(.project-list--grid) .is-featured .tags { margin-top: auto; padding-top: 20px; justify-content: flex-start; }
+
+/* „Mehr laden“ als Text in einer eigenen Zeile */
+.load-more-wrap--row { padding: 0; border-bottom: 1px solid var(--line); }
+.load-more.load-more--text {
+  width: 100%; height: auto; border-radius: 0; box-shadow: none;
+  padding: max(calc(34 * var(--u)), 22px) var(--pad);
+  font-size: 16px;
+}
+.load-more.load-more--text:hover, .load-more.load-more--text:focus-visible { background: var(--black); color: var(--white); }
+
+@media (max-width: 1023.98px) {
+  .pbar { padding: 0 20px; }
+  .filter-panel .filters__track { flex-wrap: wrap; padding: 20px 20px 40px 20px; }
+  .project-list--compact:not(.project-list--grid) .project__link { grid-template-columns: 140px minmax(0, 1fr); padding: 18px 20px; column-gap: 16px; }
+  .project-list--compact:not(.project-list--grid) .project__text { grid-template-columns: 1fr; }
+  .project-list--compact:not(.project-list--grid) .tags { grid-column: 1; grid-row: auto; justify-content: flex-start; margin-top: 10px; }
+  .project-list--compact:not(.project-list--grid) .is-featured .project__img { aspect-ratio: 4 / 3; }
+  .project-list--compact .chip { height: 30px; font-size: 11px; padding: 0 12px; }
+}
+/* Großes erstes Projekt: Video läuft immer sichtbar, kein Hover */
+.project-list--compact:not(.project-list--grid) .is-featured .project__preview { opacity: 1; }
+/* Großes erstes Projekt: kein Curtain-Reveal – Bild/Video ist sofort da */
+.project-list--compact:not(.project-list--grid) .is-featured .curtain::after { display: none; }
+.has-reveal .project-list--compact:not(.project-list--grid) .is-featured .curtain > img { opacity: 1; transform: none; transition: none; }
+/* Projektübersicht: Pills in der Liste sind sofort da (kein Einblenden) */
+.has-reveal .project-list--compact .project .chip { opacity: 1; transform: none; transition: none; }
+/* Grid: Video-Vorschau ohne Ein-/Ausblenden – einfach an und aus */
+.project-list--grid .project__preview { transition: none; }
+/* Grid: die schwarze Hover-Fläche gibt es hier gar nicht (auch kein Rausfahren beim Verlassen) */
+.project-list--grid .project__link::before { display: none; }
+.project-list--grid .project__link { transition: none; }
+/* Projektübersicht: Bilder kommen wieder mit Curtain (beim Umschalten List/Grid setzt main.js alle auf „da“) */
+
+/* Projektübersicht: Text unter den Projekten wechselt mit dem Filter – Headline, Blindtext, Button */
+.topic { padding: max(calc(110 * var(--u)), 48px) var(--pad) max(calc(130 * var(--u)), 56px) calc(78 * var(--u)); }
+.topic__title {
+  font-size: clamp(48px, calc(100 * var(--u)), 132px);
+  font-weight: 500; line-height: 1.1; letter-spacing: -0.002em;
+}
+.topic .case-more {
+  margin-top: max(calc(48 * var(--u)), 24px);
+  max-width: calc(1380 * var(--u));
+  font-size: clamp(20px, calc(40 * var(--u)), 50px);
+  font-weight: 300; line-height: 1.35; letter-spacing: -0.002em;
+}
+/* Button in der Farbe der Pill (ohne Filter: Rot). Hover: Schwarz fließt mit flacher Welle von der
+   Seite herein, über die die Maus kommt (Füllung baut main.js, wie bei den Filter-Pills) */
+.topic__btn { margin-top: max(calc(44 * var(--u)), 24px); background: var(--c, var(--red)); color: var(--ink); }
+.topic__btn.is-all { color: var(--white); }
+.btn--flow { position: relative; isolation: isolate; overflow: hidden; transition: color 0.3s var(--ease); }
+.btn--flow:hover, .btn--flow.is-hover { background: var(--c, var(--red)); }
+.btn__wave { position: absolute; inset: 0; z-index: -1; transform: scaleX(var(--flip, 1)); pointer-events: none; }
+.btn__fill {
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: calc(100% + 28px);
+  background: var(--fill, var(--black));
+  transform: translateX(101%);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  /* flachere Welle als beim Explore-Button */
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 44' preserveAspectRatio='none'%3E%3Cpath d='M28 0H14C9 5.5 9 16.5 14 22C19 27.5 19 38.5 14 44H28Z'/%3E%3C/svg%3E") 0 0 / 28px 44px repeat-y,
+    linear-gradient(#000000 0 0) 27px 0 / 100% 100% no-repeat;
+          mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 44' preserveAspectRatio='none'%3E%3Cpath d='M28 0H14C9 5.5 9 16.5 14 22C19 27.5 19 38.5 14 44H28Z'/%3E%3C/svg%3E") 0 0 / 28px 44px repeat-y,
+    linear-gradient(#000000 0 0) 27px 0 / 100% 100% no-repeat;
+}
+.btn--flow.is-hover .btn__fill { transform: translateX(-28px); transition-duration: 1s; }
+.btn--flow.is-hover { color: var(--white); }
+/* nach dem Umschalten List/Grid: Curtain übersprungen */
+.curtain.no-anim::after { display: none; }
+.has-reveal .curtain.no-anim > :is(img, video) { opacity: 1; transform: none; transition: none; }
+
+/* =========================================================
+   Pills ohne Outline: digitales Graublau als Fläche, Farbe füllt beim Hover/aktiv
+   ========================================================= */
+:root { --pill-bg: #f0f2f9; --pill-bg-dark: #323333; }
+.filter { background: var(--pill-bg); box-shadow: none; }
+.filter::after { display: none; }   /* keine Outline mehr */
+/* im offenen Menü (schwarz): dunkle Pills ohne Outline, Hover weiß */
+.chip--outline { background: var(--pill-bg-dark); color: var(--white); box-shadow: none; }
+.nav .chip--outline:hover { background: var(--white); color: var(--ink); }
+/* alle Pills: Text optisch zentriert (unten 1 px mehr Luft → Text sitzt 1 px höher) */
+.chip, .filter { padding-bottom: 2px; }
+/* „Start a project“-Pill: Rahmen immer 2 px */
+.cta { box-shadow: inset 0 0 0 2px currentColor; }
+/* Menü-Leistungen: genug Höhe → alle 8 Pills in einer Spalte untereinander */
+@media (min-height: 700px) {
+  .nav__chips--cols { grid-template-rows: repeat(8, auto); }
+}
+/* List/Grid-Schalter: Knopf fährt rüber, der Track füllt sich schwarz – zurück rückwärts
+   (die Ansicht selbst springt weiter ohne Animation um) */
+.view-switch { overflow: hidden; isolation: isolate; }
+.view-switch::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  background: var(--ink);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.view-switch[aria-checked="true"] { background: var(--white); }
+.view-switch[aria-checked="true"]::before { transform: scaleX(1); }
+.view-switch__knob { transition: left 0.4s cubic-bezier(0.65, 0, 0.35, 1), background-color 0.4s var(--ease); }
+
+/* =========================================================
+   Leistungsseite (leistung-brand-strategy.html)
+   Hero = Leistungs-Karte mit Pixellinie · Text + Video mit Play · Approach + Mission/Vision ·
+   „Our Solutions“-Fächer + Projekte · FAQ
+   ========================================================= */
+.service-hero { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; }
+.service-hero .card__text { padding-bottom: calc(110 * var(--u) + 10px); }   /* Fließtext weiter unten, knapp über der Pixellinie */
+.service-hero .frame { z-index: 1; }
+
+.service-lede p + p { margin-top: 1.1em; }
+.service-lede { padding-bottom: max(calc(120 * var(--u)), 48px); }   /* mehr Abstand zum Video */
+
+/* Leistungsseite: Video im 16:9-Rahmen */
+.media-play {
+  position: relative; margin: 0 var(--pad) calc(110 * var(--u)) calc(78 * var(--u));
+  aspect-ratio: 16 / 9; background: #e9e9ec; overflow: hidden;
+}
+.media-play video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Mission / Vision: Label links, Text rechts – größer, mehr Zeilenabstand, mehr Luft danach */
+.split { padding: 0 var(--pad) max(calc(90 * var(--u)), 40px) calc(78 * var(--u)); margin-top: calc(-70 * var(--u)); }
+.split__row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: calc(34 * var(--u)) 0; }   /* etwas mehr Luft zwischen den Blöcken */
+.split__label { font-size: clamp(18px, calc(20 * var(--u)), 32px); font-weight: 700; letter-spacing: -0.01em; }
+.split__text { font-size: clamp(16px, calc(21 * var(--u)), 26px); line-height: 1.55; max-width: 30em; }
+
+/* FAQ: schwarze Section, Akkordeon. Plus im Stil des Navigations-Plus (lange dünne Linien),
+   dreht sich beim Öffnen zum X */
+.faq { padding: max(calc(110 * var(--u)), 48px) var(--pad) max(calc(130 * var(--u)), 56px) calc(78 * var(--u)); background: var(--black); color: var(--white); }
+.related + .faq { margin-top: -1px; }   /* keine Doppellinie */
+.faq__title { font-size: clamp(34px, calc(70 * var(--u)), 104px); font-weight: 500; line-height: 1.05; letter-spacing: -0.002em; white-space: nowrap; }   /* einzeilig */
+@media (max-width: 767.98px) { .faq__title { white-space: normal; } }   /* Mobile: darf umbrechen, sonst läuft die Seite seitlich über */
+.faq__list { margin-top: max(calc(56 * var(--u)), 28px); border-top: 1px solid var(--line-dark); }
+.faq__item { border-bottom: 1px solid var(--line-dark); }
+.faq__item h3 { font: inherit; }
+.faq__q {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: max(calc(28 * var(--u)), 20px) 0; text-align: left;
+  font-size: clamp(20px, calc(32 * var(--u)), 40px); font-weight: 300; letter-spacing: -0.002em; line-height: 1.25;
+}
+.faq__q:hover { color: var(--service-c, var(--red)); }   /* Hover in der Farbe der Leistung */
+.faq__icon { position: relative; flex: none; width: 35px; height: 35px; transition: transform 0.3s var(--ease); }
+.faq__icon span { position: absolute; left: 0; top: 50%; width: 100%; height: 1px; margin-top: -0.5px; background: currentColor; }
+.faq__icon span:last-child { transform: rotate(90deg); }
+.faq__item.is-open .faq__icon { transform: rotate(45deg); }
+.faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s cubic-bezier(0.65, 0, 0.35, 1); }
+.faq__item.is-open .faq__a { grid-template-rows: 1fr; }
+.faq__a-inner { min-height: 0; overflow: hidden; }
+.faq__a p { max-width: 64em; padding-bottom: 28px; font-size: clamp(16px, calc(20 * var(--u)), 24px); line-height: 1.7; color: var(--white); }
+
+/* „Our Solutions“: Schriftzug im Fächer mittig wie bei den anderen Fächern */
+.service .echo__in > span { left: 0; right: 0; text-align: center; font-size: calc(100cqw * 220 / 1436); top: calc(100cqw * -30 / 1436); }   /* größer → füllt links/rechts */
+
+@media (max-width: 1023.98px) {
+  .service-hero { height: auto; min-height: 0; }
+  .service-hero .card__text { padding-bottom: 40px; }
+  .media-play { margin: 0 20px 56px; }
+  .split { padding: 0 20px 56px; }
+  .split__row { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+  .faq__icon { width: 24px; height: 24px; }
+  .faq { padding: 56px 20px 64px; }
+}
+/* Leistungsseite: Abstand Video → Approach-Text gleich wie Text → Video */
+.service .media-play { margin-bottom: 0; }
+.service .media-play + * , .service [aria-label="Approach"] > .case-lede:first-child { padding-top: max(calc(120 * var(--u)), 48px); }
+/* Leistungs-Hero: Headline → Overline → Pixel-Welle baut sich Pixel für Pixel auf → Fließtext blendet ein */
+.has-reveal .service-hero .card__px .px__p { opacity: 0; }
+.has-reveal .service-hero .card__px.is-built .px__p { opacity: 1; transition: opacity 0s calc(var(--k, 0) * 0.045s); }
+.has-reveal .service-hero .card__body { opacity: 0; }
+.has-reveal .service-hero .card__body.is-shown { opacity: 1; transition: opacity 0.8s var(--ease); }
+.faq__a p + p { margin-top: -8px; }
+/* Individuelle Pixel-Icons der Leistungen (Farbe = Akzent der Karte) */
+.px--svc { width: max(calc(84 * var(--u)), 48px); height: auto; }
+.card .px--svc { margin-top: calc(28 * var(--u)); margin-left: calc(6 * var(--u)); color: var(--accent, var(--red)); }
+
+/* =========================================================
+   Leistungsübersicht (leistungen.html): Headline + Pills, die herunterfallen
+   ========================================================= */
+.services-intro { position: relative; padding: max(calc(56 * var(--u)), 32px) 0 0; }
+.services-intro__text { padding: 0 var(--pad) 0 calc(78 * var(--u)); }
+.services-intro__title {
+  margin-top: calc(10 * var(--u));
+  font-size: clamp(40px, calc(80 * var(--u)), 108px); font-weight: 500; line-height: 1.095; letter-spacing: -0.002em;
+}
+/* Fläche, in der die Pills liegen – so hoch wie der große Hero der Projektübersicht */
+.services-intro { overflow: hidden; }
+/* Platzhalter für den Pill-Streifen unter der Headline */
+.services-intro__strip { aspect-ratio: 1360 / 285; margin-top: calc(20 * var(--u)); }   /* Hero-Höhe */
+/* Die Physik-Fläche liegt über dem ganzen Intro: Pills fallen von ganz oben, auch über die Headline */
+.pit {
+  position: absolute; inset: 0; z-index: 2;
+  pointer-events: none;
+}
+.pit__pill { pointer-events: auto; }
+.pit__pill {
+  position: absolute; left: 0; top: 0;
+  height: calc(64px * var(--s, 1)); padding: 0 calc(30px * var(--s, 1)) 2px;
+  font-size: calc(18px * var(--s, 1));
+  white-space: nowrap; user-select: none; -webkit-user-drag: none;
+  transform: translateY(-200%);
+  will-change: transform;
+  cursor: pointer;
+}
+/* ohne Bewegung: Pills liegen einfach unten nebeneinander */
+.pit:not(.is-live) { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 10px; padding: 0 var(--pad) 20px calc(78 * var(--u)); }
+.page-services .case-section .case-label { border-top: 1px solid var(--line); }
+.pit:not(.is-live) .pit__pill { position: static; transform: none; }
+.has-reveal .pit:not(.is-live) .pit__pill { visibility: hidden; }   /* bis sie fallen */
+.page-services .projects { padding-top: 0; }
+.page-services .project-list { border-top: 1px solid var(--line); }
+/* Hero füllt den Bildschirm so, dass der Balken „Wir denken Marken weiter“ genau an der Unterkante sitzt */
+.services-intro {
+  display: flex; flex-direction: column;
+  height: calc(100vh - (92 * var(--u) + 8px));
+  height: calc(100svh - (92 * var(--u) + 8px));
+  min-height: 560px;
+}
+.services-intro__strip { flex: 1 1 auto; aspect-ratio: auto; min-height: 240px; }
+@media (max-width: 1023.98px) {
+  .services-intro__text { padding: 0 20px; }
+  .services-intro { height: calc(100svh - var(--topbar) - 64px); min-height: 520px; }
+  .services-intro__strip { height: auto; }
+  .pit__pill--more { display: none; }   /* Mobile: weniger Pills, sonst verdecken sie die Headline */
+  .pit__pill { height: calc(46px * var(--s, 1)); padding: 0 calc(20px * var(--s, 1)) 2px; font-size: calc(14px * var(--s, 1)); }
+}
+
+/* =========================================================
+   Über uns (ueber-uns.html)
+   ========================================================= */
+/* Hero im Stil der „We are VFC“-Section: Culture-Video, weiße Pixellinie, Button */
+.hero--culture .hero__content { bottom: calc(205 * var(--u) + 20px); }
+.hero--culture .culture__btn { margin-top: calc(36 * var(--u)); }
+.hero--culture::after { background: var(--video-overlay); }
+
+/* Team-Marquee: drei Reihen Hochformat-Fotos, Reihe 1 + 3 nach links, Reihe 2 nach rechts */
+.marquee { display: grid; gap: calc(24 * var(--u) + 8px); padding: max(calc(56 * var(--u)), 28px) 0 max(calc(40 * var(--u)), 24px); overflow: hidden; }
+.marquee__row { overflow: hidden; }
+.marquee__track { display: flex; gap: calc(24 * var(--u) + 8px); width: max-content; padding-left: calc(78 * var(--u)); will-change: transform; }
+.marquee__item { margin: 0; width: clamp(160px, calc(330 * var(--u)), 420px); aspect-ratio: 3 / 4; background: #e9e9ec; overflow: hidden; }
+.marquee__item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Our Moments: lange schwarze Section, Fächer bleibt sticky in der Mitte, Fotos fahren parallax darüber */
+.moments { position: relative; height: 300vh; background: var(--black); color: var(--white); overflow: clip; }   /* clip statt hidden: sticky funktioniert */
+.moments__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; }
+.moments .echo { margin: 0 calc(33 * var(--u)) 0 calc(51 * var(--u)); }
+.moments .echo__in { background: var(--black); }
+.moments .echo__in > span { left: 0; right: 0; text-align: center; font-size: calc(100cqw * 220 / 1436); top: calc(100cqw * -30 / 1436); }
+.moment {
+  position: absolute; z-index: 2; margin: 0;
+  width: clamp(140px, calc(300 * var(--u)), 380px); aspect-ratio: 3 / 4; overflow: hidden;   /* gleiches Hochformat wie im Marquee */
+  will-change: transform;
+}
+.moment img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 1023.98px) {
+  .marquee__track { padding-left: 20px; }
+  .moments { height: 220vh; }
+  .moment { width: 42vw; }
+}
+.culture-page [aria-label="Haltung"] > .case-lede:first-child { padding-top: max(calc(50 * var(--u)), 28px); }   /* weniger Abstand nach dem Marquee */
+
+/* =========================================================
+   Kontakt (kontakt.html): zwei Standort-Flächen, „Join our team“, Showreel
+   ========================================================= */
+.contact-hero { display: grid; grid-template-columns: 1fr 1fr; }
+.contact-card {
+  min-height: max(calc(748 * var(--u)), 520px);
+  padding: max(calc(120 * var(--u)), 56px) calc(60 * var(--u)) max(calc(100 * var(--u)), 48px) calc(87 * var(--u));
+  background: var(--c); color: var(--ink);
+}
+.contact-card__media { width: max(calc(314 * var(--u)), 220px); aspect-ratio: 2 / 1; margin: 0; background: #d9d9d9; overflow: hidden; }
+.contact-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.contact-card__address {
+  margin-top: max(calc(44 * var(--u)), 28px);
+  font-style: normal; font-size: clamp(22px, calc(36 * var(--u)), 46px); line-height: 1.5; letter-spacing: -0.003em;
+}
+.contact-card__lines { margin-top: max(calc(64 * var(--u)), 32px); font-size: clamp(15px, calc(22 * var(--u)), 27px); line-height: 1.5; letter-spacing: -0.01em; }
+.contact-card__lines a {
+  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
+  transition: background-size 0.55s var(--ease-out);
+}
+.contact-card__lines a:hover, .contact-card__lines a:focus-visible { background-position: left bottom; background-size: 100% 1px; }
+
+/* „Join our team“: kurzer Text, darunter zwei Buttons in den Farben der Flächen */
+.join__lede { padding-bottom: 0; }
+.join__actions {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  padding: max(calc(56 * var(--u)), 32px) var(--pad) max(calc(130 * var(--u)), 64px) calc(78 * var(--u));
+}
+.join__btn { background: var(--c); color: var(--ink); }
+
+/* Karriere: Jobliste im Split-Raster */
+.job:not([hidden]) ~ .job:not([hidden]) { border-top: 1px solid var(--line); }
+
+@media (max-width: 767.98px) {
+  .contact-hero { grid-template-columns: 1fr; }
+  .contact-card { min-height: 0; padding: 48px 20px 56px; }
+  .join__actions { padding-left: 20px; padding-right: 20px; }
+  .jobs .split__row { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* Karriere: startet direkt mit der Jobliste auf Schwarz (Filter wie bei Projekte), Initiativbewerbung auf Lime, dann schwarzer Footer */
+.career-page { background: var(--black); }
+.jobs-section { background: var(--black); color: var(--white); --line: rgba(255, 255, 255, 0.28); }
+.jobs-section .pbar { background: var(--black); }
+.pbar__code { justify-self: end; font-size: clamp(16px, calc(24 * var(--u)), 30px); letter-spacing: -0.003em; }
+.jobs-section .pbar__active .chip--all { background: var(--white); color: var(--ink); }
+.jobs-section .filter { background: var(--pill-bg-dark); color: var(--white); }
+.jobs-section .filter[data-filter="all"] { --c: var(--white); }
+.jobs-section .filter[data-filter="all"].is-active, .jobs-section .filter[data-filter="all"].is-hover { color: var(--ink); }
+.jobs-section .filter:not([data-filter="all"]).is-active,
+.jobs-section .filter:not([data-filter="all"]).is-hover { color: var(--ink); }   /* Hover (Thalheim, Wien): Text schwarz auf der Farbfläche */
+.case-label h1 { font: inherit; }
+.jobs-section .split { margin-top: 0; padding: 0 0 max(calc(50 * var(--u)), 24px); }
+/* Trennlinien der Zeilen laufen bis zum Rand, Inhalt eingerückt wie die Kopfzeile */
+.jobs-section .split__row { padding: max(calc(64 * var(--u)), 36px) var(--pad) max(calc(64 * var(--u)), 36px) calc(78 * var(--u)); }   /* oben = unten */
+/* Kopfzeile wie die Abschnittszeilen: höher, größere Schrift, graue statt weiße Linie */
+.jobs-section .filters--sticky { background: var(--black); }
+.jobs-section .pfilter-head { border-bottom-color: rgba(255, 255, 255, 0.28); }
+.jobs-section .pbar { min-height: calc(92 * var(--u) + 8px); }
+.jobs-section .pbar__title { font-size: clamp(16px, calc(24 * var(--u)), 30px); }
+.job__head { display: grid; justify-items: start; align-content: start; gap: 8px; }
+.job__meta { font-size: clamp(14px, calc(17 * var(--u)), 20px); opacity: 0.55; }
+.job[hidden] { display: none; }
+.jobs-section .filter-panel { background: var(--black); }
+.btn.job__btn { margin-top: max(calc(28 * var(--u)), 18px); background: var(--c); color: var(--ink); --swap-bg: var(--white); --swap-fg: var(--ink); }
+.join--lime { background: var(--lime); color: var(--ink); --line: rgba(0, 0, 0, 0.25); }
+@media (max-width: 767.98px) { .jobs-section .split__row { padding-left: 20px; padding-right: 20px; } }
+
+
+/* Mobile Einstellungen - individuell */
+@media (max-width: 767.98px) {
+.topic {
+  padding: 60px 20px 60px 20px;
+}
+}
+
+
+/* =========================================================
+   Navigation: Leistenfarbe zufällig (Gelb / Rot / Pink, setzt main.js als --bar-c).
+   Beim Schließen fährt die Leiste als Erstes raus (Klasse nav-bar-out).
+   ========================================================= */
+.bar-light.nav-open .bar, .bar-light.nav-open .bar__logo { color: var(--ink); }   /* Gelb: dunkles Logo/Burger */
+@media (max-width: 1023.98px) { .bar-light.nav-open .bar__toggle { border-left-color: rgba(0, 0, 0, 0.25); } }
+body.nav-bar-out .bar::after, body.nav-bar-out .bar::before { transform: scaleX(0); transform-origin: right center; }
+body.nav-bar-out .bar, body.nav-bar-out .bar__logo { color: var(--ink); }
+body.nav-bar-out .bar { border-color: var(--ink); }
+body.nav-bar-out .burger span:nth-child(1) { top: 0; transform: none; }
+body.nav-bar-out .burger span:nth-child(2) { opacity: 1; transform: none; }
+body.nav-bar-out .burger span:nth-child(3) { top: 14.5px; transform: none; }
+@media (max-width: 1023.98px) { body.nav-bar-out .bar__toggle { border-left-color: var(--ink); } }
+
+/* =========================================================
+   Mobile-Anpassungen (Mobile + Tablet < 1024 px)
+   ========================================================= */
+@media (max-width: 1023.98px) {
+  /* Projektübersicht: immer Grid (untereinander), kein List/Grid-Schalter; „Filter“ sitzt rechts */
+  .pbar .view-toggle { display: none; }
+  .pbar .pbar__filter { grid-column: 3; justify-self: end; }
+
+  /* Stellenangebote: kein Filter */
+  .page-career .pbar__filter, .page-career .pbar__active, .page-career .filter-panel { display: none; }
+  .page-career .pbar__code { grid-column: 3; justify-self: end; }
+
+  /* Leistungsübersicht: weniger Pills im Hero, damit die Headline frei bleibt */
+  .pit__pill--mob-hide { display: none; }
+  /* Leistungsübersicht: Leistungen ohne Bild/Video, Text über die volle Breite */
+  .page-services .project__media { display: none; }
+  .page-services .project-list .project__link { grid-template-columns: minmax(0, 1fr); }
+
+  /* Startseite: Leistungskacheln – Video oben, darunter Farbfläche mit Text und Button */
+  .stack > .card .card__media { order: -1; }
+
+  /* Über uns: Textblock im Hero weiter nach unten */
+  .hero--culture .hero__content { bottom: calc(100vw * 84 / 1008 + 32px); }
+
+  /* Our Moments: kleinere Bilder in zwei Spalten, nichts überlappt oder ragt über den Rand */
+  .moment { width: 34vw; }
+  .moments .moment:nth-of-type(1) { left: 8% !important;  top: 8% !important; }
+  .moments .moment:nth-of-type(2) { left: 56% !important; top: 19% !important; }
+  .moments .moment:nth-of-type(3) { left: 8% !important;  top: 30% !important; }
+  .moments .moment:nth-of-type(4) { left: 56% !important; top: 41% !important; }
+  .moments .moment:nth-of-type(5) { left: 8% !important;  top: 52% !important; }
+  .moments .moment:nth-of-type(6) { left: 56% !important; top: 63% !important; }
+  .moments .moment:nth-of-type(7) { left: 8% !important;  top: 74% !important; }
+  .moments .moment:nth-of-type(8) { left: 56% !important; top: 85% !important; }
+}
+
+
+
+@media (max-width: 767.98px) {
+  .project__title {
+    font-size: clamp(30px, 8vw, 48px) !important;
+    line-height: 1.12;
+    margin-top: 2px;
+  }
+    
+    .project {
+  border-bottom: 0px solid var(--line);
+}
+    
+}
+
+/* =========================================================
+   Ladebalken: 3-px-Linie ganz oben über die volle Breite. Füllt sich beim Seitenwechsel und beim
+   ersten Laden von links nach rechts mit dem Ladestatus (main.js), Farbe jedes Mal zufällig (--lb-c).
+   ========================================================= */
+.loadbar {
+  position: fixed; z-index: 95;   /* über Vorhang (90) und Ladeanimation (91) */
+  top: 0; left: 0; right: 0; height: 3px;
+  pointer-events: none;
+  opacity: 0;
+}
+.loadbar > span {
+  display: block; height: 100%;
+  background: var(--lb-c, var(--lime));
+  transform: scaleX(0); transform-origin: left center;
+  will-change: transform;
+}
+/* sichtbar, solange die Seite verdeckt startet (bevor main.js läuft) bzw. sobald main.js lädt */
+html.pt-cover .loadbar, html.is-intro .loadbar, .loadbar.is-on { opacity: 1; }
+html.pt-cover .loadbar > span { transform: scaleX(0.15); }   /* = LB_NAV in main.js */
+html .loadbar.is-done { opacity: 0; transition: opacity 0.35s var(--ease) 0.1s; }
+@media (prefers-reduced-motion: reduce) { .loadbar { display: none; } }
+
+/* =========================================================
+   Mobile-Feinschliff (Mobile + Tablet < 1024 px)
+   ========================================================= */
+@media (max-width: 1023.98px) {
+  /* Menü: Leiste füllt sich direkt mit der Farbe – ohne schwarze Fläche darunter */
+  .bar::before { display: none; }
+
+  /* Menü: unter „Kontakt“ der Button „Stellenangebote“ (Stil wie Desktop) */
+  .nav .nav__chips--jobs { display: flex; margin-top: 10px; margin-bottom: 8px; }
+  .nav .nav__chips--jobs > li + li { display: none; }
+
+  /* Leistungs-Detailseite: Hero passt genau ins Fenster – die Pixellinie sitzt an der Unterkante
+     des Browsers. Farbfläche etwas kompakter, das Video nimmt den Rest der Höhe. */
+  .service-hero {
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+    height: auto;
+    min-height: calc(100vh - var(--topbar));
+    min-height: calc(100svh - var(--topbar));
+  }
+  .service-hero .card__text { padding-top: 26px; padding-bottom: 28px; }
+  .service-hero .card__title { font-size: clamp(46px, 13vw, 92px); }
+  .service-hero .card__px { margin-top: 14px; }
+  .service-hero .card__body { margin-top: 20px; line-height: 1.6; }
+  .service-hero .card__media { aspect-ratio: auto; min-height: 170px; }
+
+  /* Fächer (View All Projects · Related Projects · Our Solutions): höher, gleicher Abstand oben und unten */
+  .projects .echo { margin: 32px 8px 32px 9px; }
+  .related { display: flow-root; }   /* Abstand des Fächers bleibt in der (schwarzen) Section – kein weißer Streifen darüber */
+
+  /* „Mehr lesen“: unten so viel Luft wie oben (der Punkte-Button bringt selbst ~18 px mit) */
+  .case-lede.case-more { padding-bottom: 30px; }
+  .case-lede.case-more.is-open { padding-bottom: 48px; }
+
+  /* Startseite, Leistungskacheln: Video flacher, Headline kleiner, ohne Pixel-Icon */
+  .stack > .card .card__media { aspect-ratio: 375 / 210; }
+  .stack .card__title { font-size: clamp(40px, 11vw, 72px);letter-spacing: -0.005em; }
+  .stack .card__px { display: none; }
+  .stack .card__body { margin-top: 22px; }
+
+  /* Über uns – Our Moments: längere Strecke, Fächer weiter auseinander (Box-Höhe setzt main.js) */
+  .moments { height: 300vh; }
+
+  /* Leistungsübersicht: Headline kleiner, Pill größer, Linie unter jeder Leistung, oben = unten */
+  .page-services .project-list .project { border-bottom: 1px solid var(--line); }
+  .page-services .project-list .project__link { padding: 30px 20px 40px 20px; }
+  .page-services .project-list .project__title { font-size: clamp(22px, 6.2vw, 34px) !important; line-height: 1.15; }
+  .page-services .project-list .tags { margin-top: 14px; }
+  .page-services .project-list .chip { height: 40px; padding: 0 20px 2px; font-size: 14px; }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .page-services .project-list .project__link { padding: 32px 32px; }
+}
+@media (max-width: 767.98px) {
+  /* Kontakt: Buttons „Stellenangebote“ / „Initiativbewerbung“ enger untereinander */
+  .join__actions { gap: 8px; }
+  /* Karriere: unter jeder Stelle etwas mehr Luft */
+  .jobs-section .split__row { padding-bottom: 52px; }
+}
+
+/* =========================================================
+   Video-Player (Startseite Hero, Projektübersicht Showreel)
+   [data-player="…mp4"] → Hover zeigt einen runden Play-Button (folgt der Maus, Farbe zufällig
+   aus der CI, halbtransparent mit Blur). Klick öffnet das Overlay – ohne Animation, Video-Ende
+   schließt es automatisch. Button + Overlay baut main.js.
+   ========================================================= */
+
+/* Außen: Position (folgt der Maus mit Feder, setzt main.js per transform). Innen: Scheibe, die per
+   Scale 0 → 1 + Fade elastisch aufpoppt und beim Rausfahren wieder auf 0 schrumpft. */
+.vplay {
+  --vp-size: 62px;
+  position: absolute; z-index: 3;
+  left: 50%; top: 50%;
+  width: var(--vp-size); height: var(--vp-size); margin: calc(var(--vp-size) / -2) 0 0 calc(var(--vp-size) / -2);
+  border-radius: 50%;
+  color: var(--ink);
+  pointer-events: none;
+  will-change: transform;
+}
+.vplay__disc {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--vp-c, var(--lime));
+  opacity: 0; transform: scale(0);
+  transition: transform 0.35s cubic-bezier(0.55, 0, 0.75, 0), opacity 0.3s var(--ease);
+}
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .vplay__disc { background: color-mix(in srgb, var(--vp-c, var(--lime)) 78%, transparent); }
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .vplay__disc { -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+}
+.vplay svg { width: 30%; height: 30%; margin-left: 6%; fill: currentColor; }
+/* sichtbar: elastisch rein (leichtes Überschwingen) */
+[data-player].is-vp-hover .vplay__disc,
+.vplay:focus-visible .vplay__disc,
+.vplayer.is-paused .vplay__disc {
+  opacity: 1; transform: scale(1);
+  transition: transform 0.7s cubic-bezier(0.34, 1.7, 0.5, 1), opacity 0.25s var(--ease);
+}
+/* Maus: Cursor wird zum Play-Button, Position kommt aus main.js */
+@media (hover: hover) and (pointer: fine) {
+  [data-player].is-vp-hover { cursor: none; }
+  [data-player] > .vplay { left: 0; top: 0; }
+}
+/* Tastatur: Button mittig */
+[data-player] > .vplay:focus-visible { left: 50%; top: 50%; transform: none !important; outline: 2px solid var(--white); outline-offset: 4px; }
+/* Touch: Button steht fest im Bild, Tippen irgendwo öffnet das Overlay */
+@media (hover: none), (pointer: coarse) {
+  [data-player] { cursor: pointer; }
+  .vplay { --vp-size: 72px; }
+  /* Touch: 52 px, rechts unten mit 20 px Abstand (Startseite-Hero hat am Handy keinen Button) */
+  [data-player] > .vplay {
+    --vp-size: 42px;
+    left: auto; top: auto; right: 14px; bottom: 14px; margin: 0;
+    transform: none !important; pointer-events: auto;
+  }
+  [data-player-touch="off"] { cursor: auto; }
+  [data-player-touch="off"] > .vplay { display: none; }
+  [data-player] > .vplay .vplay__disc { opacity: 1; transform: none; }
+}
+
+/* Overlay: schwarzer Rahmen um das Video, Seitenleiste (Desktop) bzw. Topbar (Mobile) bleibt sichtbar */
+.vplayer {
+  position: fixed; z-index: 45;
+  top: 0; left: 0; bottom: 0; right: var(--bar);
+  padding: max(calc(40 * var(--u)), 16px);
+  background: var(--black);
+  display: grid; place-items: center;
+}
+.vplayer[hidden] { display: none; }
+.vplayer:focus { outline: none; }
+.vplayer__stage {
+  position: relative;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--black);
+}
+.vplayer__video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain;
+  background: var(--black);
+  cursor: pointer;
+}
+/* Pausiert: Play-Button mittig */
+.vplayer .vplay { left: 50%; top: 50%; cursor: pointer; }
+.vplayer.is-paused .vplay { pointer-events: auto; }
+
+.vplayer__close {
+  position: absolute; z-index: 4;
+  top: calc(14 * var(--u) + 6px); right: calc(14 * var(--u) + 6px);
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  color: var(--white);
+}
+.vplayer__close svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 1.5; fill: none; overflow: visible; }
+.vplayer__close:focus-visible { outline: 2px solid var(--white); outline-offset: -4px; }
+
+/* Fortschritt: weiße Linie auf dunkler Spur, klicken/ziehen springt im Video */
+.vplayer__bar {
+  position: absolute; z-index: 4;
+  left: calc(30 * var(--u) + 6px); right: calc(30 * var(--u) + 6px); bottom: calc(14 * var(--u) + 4px);
+  height: 20px;
+  display: flex; align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+.vplayer__track {
+  position: relative; width: 100%; height: 3px;
+  background: rgba(0, 0, 0, 0.75);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.15);
+}
+.vplayer__fill {
+  position: absolute; inset: 0;
+  background: var(--white);
+  transform: scaleX(var(--p, 0)); transform-origin: left center;
+}
+.vplayer__bar:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+@media (max-width: 1023.98px) {
+  .vplayer { top: var(--topbar); right: 0; }
+  .vplayer__close { top: 4px; right: 4px; }
+  .vplayer__close svg { width: 20px; height: 20px; }
+  .vplayer__bar { left: 14px; right: 14px; bottom: 6px; }
+}
+/* Hochformat: Video-Fläche im 16:9-Format mittig, damit X und Linie am Video liegen */
+@media (max-aspect-ratio: 1/1) {
+  .vplayer__stage { height: auto; aspect-ratio: 16 / 9; }
+}
+body.player-open { overflow: hidden; }
+
+/* ==========================================================================
+   Bilder-Galerie (Lightbox) – nach dem Vorbild agentur-loop.com
+   Ebene über der ganzen Seite (auch über Logo-Leiste & Navi), Bild bildschirmfüllend.
+   Öffnen/Schließen ohne Übergang. Wechsel mit Parallax, Nachbarbilder abgedunkelt.
+   Unten links VFC-Icon, unten rechts Zähler „1 / 12“, oben rechts dünnes X – alles weiß.
+   ========================================================================== */
+
+/* Auslöser: Bilder in Case-Galerie, „Wie wir arbeiten“, „Our Moments“ */
+.lb-trigger { cursor: pointer; }
+.lb-trigger:focus-visible { outline: 2px solid var(--ink, #000); outline-offset: 4px; }
+.moments .lb-trigger:focus-visible { outline-color: var(--white); }
+/* Kein Hover-Effekt – nur die Hand als Cursor */
+
+/* Ebene */
+.lb {
+  --lb-t: 0.8s;                                    /* Tempo beim Blättern */
+  --lb-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+ 
+  --lb-gap: 34px;                                  /* Abstand von Logo, Zähler und X zum Rand */
+  position: fixed; inset: 0; z-index: 200;         /* über Leiste (50), Navi (40), Vorhang (90/91/95) */
+  background: var(--black);
+  color: var(--white);
+  user-select: none; -webkit-user-select: none;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+.lb[hidden] { display: none; }
+.lb__inner { position: absolute; inset: 0; overflow: hidden; }
+
+/* Reihe aller Bilder nebeneinander, fährt seitlich */
+.lb__items {
+  position: absolute; top: 0; left: 0; bottom: 0;
+  display: flex;
+  transition: transform var(--lb-t) var(--lb-ease);
+  will-change: transform;
+}
+.lb__item { position: relative; flex: 1 1 100%; height: 100%; overflow: hidden; }
+.lb__media {
+  position: absolute; inset: 0;
+  transition: transform var(--lb-t) var(--lb-ease);
+}
+.lb__media > img, .lb__media > video {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  -webkit-user-drag: none; pointer-events: none;
+}
+/* Hochformat-Foto am Querformat-Screen (oder umgekehrt): ganz zeigen statt stark beschneiden */
+.lb__item.is-contain .lb__media > img, .lb__item.is-contain .lb__media > video { object-fit: contain; }
+.lb__shade {
+  position: absolute; inset: 0; 
+    /*background: var(--black);*/
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--lb-t) var(--lb-ease);
+}
+/* Parallax: Nachbarbild liegt halb versetzt und abgedunkelt bereit */
+.lb:not(.is-dragging) .lb__item.is-prev .lb__media { transform: translate3d(50%, 0, 0); }
+.lb:not(.is-dragging) .lb__item.is-next .lb__media { transform: translate3d(-50%, 0, 0); }
+.lb:not(.is-dragging) .lb__item.is-prev .lb__shade,
+.lb:not(.is-dragging) .lb__item.is-next .lb__shade { opacity: 0.8; }
+.lb.is-dragging .lb__items, .lb.is-dragging .lb__media, .lb.is-dragging .lb__shade,
+.lb.no-anim, .lb.no-anim * { transition: none !important; }
+
+/* Blättern: linkes / rechtes Viertel des Screens */
+.lb__nav {
+  position: absolute; top: 0; bottom: 0; width: 25%;
+  padding: 0; border: 0; background: none; cursor: pointer;
+}
+.lb__nav--prev { left: 0; }
+.lb__nav--next { right: 0; }
+.lb.is-first .lb__nav--prev, .lb.is-last .lb__nav--next, .lb.is-single .lb__nav { display: none; }
+.lb__nav:focus { outline: none; }
+.lb__nav:focus-visible { outline: none; background: linear-gradient(90deg, rgba(0,0,0,0.25), transparent); }
+.lb__nav--next:focus-visible { background: linear-gradient(270deg, rgba(0,0,0,0.25), transparent); }
+
+/* Logo, Zähler und X: weiß, mit leichtem Schatten, damit sie auch auf hellen Bildern stehen */
+.lb__logo, .lb__pages, .lb__close { filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.0)); }
+
+/* VFC-Icon unten links */
+.lb__logo {
+  position: absolute; left: var(--lb-gap); bottom: var(--lb-gap); z-index: 2;
+  width: 50px; line-height: 0; pointer-events: none;
+}
+.lb__logo svg { display: block; width: 100%; height: auto; fill: currentColor; }
+
+/* Zähler „1 / 12“ unten rechts */
+.lb__pages {
+  position: absolute; right: var(--lb-gap); bottom: calc(var(--lb-gap) - 0.14em); z-index: 2; margin: 0;
+  font-family: var(--font); font-weight: 500; font-size: 42px; line-height: 1; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none; white-space: nowrap;
+}
+.lb__sep { display: inline-block; margin: 0 0.2em 0 0.02em; }
+.lb.is-single .lb__pages { display: none; }
+
+/* Dünnes X oben rechts */
+.lb__close {
+  position: absolute; top: calc(var(--lb-gap) - 14px); right: calc(var(--lb-gap) - 14px); z-index: 3;
+  width: 50px; height: 50px; padding: 14px; border: 0; background: none; cursor: pointer; color: inherit;
+  transition: opacity 0.25s var(--ease), transform 0.4s var(--ease-out);
+}
+.lb__close svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 3; }
+@media (hover: hover) and (pointer: fine) {
+  .lb__close:hover { opacity: 1.0; transform: rotate(0deg); }
+}
+.lb__close:focus { outline: none; }
+.lb__close:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+
+@media (max-width: 1023.98px) {
+  .lb { --lb-gap: 20px; }
+  .lb__logo { width: 38px; }
+  .lb__pages { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb * { transition-duration: 0.01s !important; }
+}

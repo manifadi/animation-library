@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#000000" />
+<title>Social Media – Scroll-stopping by nature | vorauerfriends</title>
+<meta name="description" content="Social Media bei vorauerfriends: Wir denken Marken für den Feed: Strategie, Redaktionsplan, Content und Community Management – damit aus Followern echte …" />
+<link rel="preload" href="../../assets/fonts/HelveticaNowDisplay-Light.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../../assets/fonts/HelveticaNowDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<script>
+  (function () {
+    var root = document.documentElement;
+    // Über einen Link mit Vorhang hierher gekommen: Seite startet verdeckt. Sonst: Ladeanimation.
+    try { if (sessionStorage.getItem("vfc-pt")) root.classList.add("pt-cover"); } catch (e) {}
+    // Ladebalken: dieselbe Farbe wie auf der Seite davor (sonst zufällig, setzt main.js)
+    try { var lb = sessionStorage.getItem("vfc-lb"); if (lb) root.style.setProperty("--lb-c", lb); } catch (e) {}
+    if (!root.classList.contains("pt-cover") && !matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("is-intro");
+    // Sicherheitsnetz, falls main.js nicht läuft: nie dauerhaft verdeckt
+    setTimeout(function () { root.classList.remove("is-intro", "pt-cover"); }, 6000);
+  })();
+</script>
+<link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body class="page-service page-case">
+
+<!-- Pixel-Grafiken, als Symbole wiederverwendbar (Farbe = currentColor) -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="band-hero-rects">
+      <rect x="0" y="792" width="653.43" height="43.5" />
+      <rect x="695.46" y="792" width="43.03" height="43.5" />
+      <rect x="872.57" y="792" width="43.03" height="43.5" />
+      <rect x="959.63" y="792" width="43.03" height="43.5" />
+      <rect x="1088.72" y="792" width="43.03" height="43.5" />
+      <rect x="1174.77" y="792" width="43.03" height="43.5" />
+      <rect x="1260.83" y="792" width="87.06" height="43.5" />
+      <rect x="1434.94" y="792" width="43.03" height="43.5" />
+      <rect x="653.43" y="835.5" width="43.03" height="44.5" />
+      <rect x="739.49" y="835.5" width="133.09" height="44.5" />
+      <rect x="916.6" y="835.5" width="43.03" height="44.5" />
+      <rect x="1001.66" y="835.5" width="87.06" height="44.5" />
+      <rect x="1131.74" y="835.5" width="43.03" height="44.5" />
+      <rect x="1217.8" y="835.5" width="43.03" height="44.5" />
+      <rect x="1347.89" y="835.5" width="87.06" height="44.5" />
+      <rect x="1477.97" y="835.5" width="43.03" height="44.5" />
+    </g>
+    <g id="band-culture-rects">
+      <rect x="0" y="5794" width="387" height="42" />
+      <rect x="473" y="5794" width="590" height="42" />
+      <rect x="1147" y="5794" width="42" height="42" />
+      <rect x="1271" y="5794" width="83" height="42" />
+      <rect x="1395" y="5794" width="42" height="42" />
+      <rect x="1478" y="5794" width="42" height="42" />
+      <rect x="387" y="5836" width="86" height="42" />
+      <rect x="1063" y="5836" width="42" height="42" />
+      <rect x="1188" y="5836" width="83" height="42" />
+      <rect x="1353" y="5836" width="42" height="42" />
+      <rect x="1437" y="5836" width="42" height="42" />
+    </g>
+       <symbol id="px-svc-brand-strategy" viewBox="0 0 7 10"><path d="M2 0h1v1H2zM4 0h1v1H4zM1 1h5v1H1zM0 2h2v1H0zM3 2h4v1H3zM0 3h7v1H0zM0 4h7v1H0zM3 5h4v1H3zM2 6h5v1H2zM2 7h4v1H2zM1 8h6v1H1zM0 9h7v1H0z" /></symbol>
+    <symbol id="px-svc-brand-campaigning" viewBox="0 0 13 12"><path d="M4 0h1v1H4zM10 0h1v1H10zM4 1h2v1H4zM10 1h1v1H10zM4 2h3v1H4zM12 2h1v1H12zM4 3h4v1H4zM11 3h1v1H11zM3 4h6v1H3zM3 5h7v1H3zM11 5h2v1H11zM2 6h9v1H2zM2 7h6v1H2zM1 8h6v1H1zM0 9h5v1H0zM6 9h1v1H6zM1 10h2v1H1zM5 10h2v1H5zM2 11h1v1H2z" /></symbol>
+    <symbol id="px-svc-corporate-design" viewBox="0 0 11 13"><path d="M0 0h11v1H0zM0 1h1v1H0zM10 1h1v1H10zM0 2h1v1H0zM4 2h3v1H4zM10 2h1v1H10zM0 3h1v1H0zM3 3h5v1H3zM10 3h1v1H10zM0 4h1v1H0zM3 4h1v1H3zM7 4h1v1H7zM10 4h1v1H10zM0 5h1v1H0zM3 5h1v1H3zM7 5h1v1H7zM10 5h1v1H10zM0 6h1v1H0zM3 6h2v1H3zM6 6h2v1H6zM10 6h1v1H10zM0 7h1v1H0zM3 7h5v1H3zM10 7h1v1H10zM0 8h1v1H0zM2 8h7v1H2zM10 8h1v1H10zM0 9h1v1H0zM2 9h3v1H2zM7 9h2v1H7zM10 9h1v1H10zM0 10h1v1H0zM2 10h2v1H2zM6 10h3v1H6zM10 10h1v1H10zM0 11h1v1H0zM2 11h7v1H2zM10 11h1v1H10zM0 12h11v1H0z" /></symbol>
+   <symbol id="px-svc-digital-experience" viewBox="0 0 11 10"><path d="M4 0h3v1H4zM3 1h5v1H3zM3 2h5v1H3zM4 3h3v1H4zM5 4h1v1H5zM5 5h1v1H5zM3 6h5v1H3zM0 7h11v1H0zM0 8h1v1H0zM10 8h1v1H10zM0 9h11v1H0z" /></symbol>
+    <symbol id="px-svc-social-media" viewBox="0 0 12 14"><path d="M1 0h6v1H1zM0 1h1v1H0zM3 1h2v1H3zM7 1h1v1H7zM0 2h1v1H0zM7 2h1v1H7zM0 3h1v1H0zM7 3h1v1H7zM0 4h1v1H0zM7 4h1v1H7zM0 5h1v1H0zM7 5h1v1H7zM0 6h1v1H0zM7 6h1v1H7zM0 7h1v1H0zM0 8h1v1H0zM6 8h2v1H6zM9 8h2v1H9zM0 9h1v1H0zM5 9h7v1H5zM0 10h1v1H0zM5 10h7v1H5zM0 11h1v1H0zM6 11h5v1H6zM0 12h1v1H0zM7 12h3v1H7zM1 13h5v1H1zM8 13h1v1H8z" /></symbol>
+   <symbol id="px-svc-content-creation" viewBox="0 0 14 11"><path d="M0 0h14v1H0zM0 1h1v1H0zM13 1h1v1H13zM0 2h1v1H0zM9 2h2v1H9zM13 2h1v1H13zM0 3h1v1H0zM9 3h2v1H9zM13 3h1v1H13zM0 4h1v1H0zM5 4h1v1H5zM13 4h1v1H13zM0 5h1v1H0zM4 5h3v1H4zM13 5h1v1H13zM0 6h1v1H0zM3 6h5v1H3zM9 6h1v1H9zM13 6h1v1H13zM0 7h1v1H0zM2 7h9v1H2zM13 7h1v1H13zM0 8h1v1H0zM2 8h10v1H2zM13 8h1v1H13zM0 9h1v1H0zM13 9h1v1H13zM0 10h14v1H0z" /></symbol>
+    <symbol id="px-svc-leadgenerierung" viewBox="0 0 12 12"><path d="M2 0h1v1H2zM4 0h2v1H4zM7 0h2v1H7zM10 0h1v1H10zM1 1h2v1H1zM4 1h2v1H4zM7 1h2v1H7zM10 1h2v1H10zM1 2h2v1H1zM4 2h2v1H4zM7 2h2v1H7zM10 2h2v1H10zM0 3h12v1H0zM0 4h1v1H0zM7 4h5v1H7zM0 5h1v1H0zM2 5h10v1H2zM0 6h12v1H0zM1 7h10v1H1zM2 8h8v1H2zM3 9h6v1H3zM3 10h6v1H3zM3 11h6v1H3z" /></symbol>
+    <symbol id="px-svc-employer-branding" viewBox="0 0 14 12"><path d="M12 0h2v1H12zM11 1h2v1H11zM0 2h2v1H0zM11 2h2v1H11zM0 3h3v1H0zM10 3h2v1H10zM1 4h3v1H1zM5 4h2v1H5zM8 4h4v1H8zM2 5h10v1H2zM2 6h10v1H2zM3 7h8v1H3zM4 8h7v1H4zM4 9h6v1H4zM4 10h6v1H4zM4 11h6v1H4z" /></symbol>
+    <symbol id="px-smiley" viewBox="0 0 5 4"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 2h1v1H0zM4 2h1v1H4zM1 3h3v1H1z" /></symbol>
+    <symbol id="px-heart" viewBox="0 0 5 4"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h1v1H0zM2 1h1v1H2zM4 1h1v1H4zM1 2h1v1H1zM3 2h1v1H3zM2 3h1v1H2z" /></symbol>
+    <symbol id="px-play" viewBox="0 0 4 5"><path d="M0 0h1v5H0zM1 1h1v3H1zM2 2h1v1H2z" /></symbol>
+    <symbol id="px-plus" viewBox="0 0 5 5"><path d="M2 0h1v5H2zM0 2h5v1H0z" /></symbol>
+    <symbol id="px-arrow" viewBox="0 0 5 5"><path d="M2 0h1v1H2zM3 1h1v1H3zM0 2h3v1H0zM4 2h1v1H4zM3 3h1v1H3zM2 4h1v1H2z" /></symbol>
+    <symbol id="px-wave" viewBox="0 0 7 2"><path d="M1 0h2v1H1zM4 0h2v1H4zM0 1h1v1H0zM3 1h1v1H3zM6 1h1v1H6z" /></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<!-- Page-Reveal: drei Balken ziehen von links rein und nach rechts wieder raus (über die ganze Seite inkl. Navigation) -->
+<div class="pt" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<!-- Ladebalken: 3-px-Linie oben, füllt sich von links nach rechts mit dem Ladestatus (Farbe zufällig, main.js) -->
+<div class="loadbar" aria-hidden="true"><span></span></div>
+
+<!-- Ladeanimation: Logo geht zum Smiley zusammen, der zwinkert, dann ziehen die Balken ab -->
+<div class="intro" aria-hidden="true">
+  <span class="intro__mark"><span class="intro__logo logo"><svg viewBox="0 0 155.179 12.3154" aria-hidden="true" focusable="false"><path d="M18.9844 0C22.384 0.000242295 25.1494 2.76317 25.1494 6.1582C25.1492 9.55341 22.3839 12.3152 18.9844 12.3154C15.5847 12.3154 12.8176 9.55356 12.8174 6.1582C12.8174 2.76302 15.5846 0 18.9844 0ZM48.876 6.85645C48.8761 8.60267 50.2991 10.0234 52.0479 10.0234C53.7958 10.0232 55.2176 8.60252 55.2178 6.85645V0.52832H57.4756V6.85645C57.4754 9.84549 55.0404 12.2771 52.0479 12.2773C49.0545 12.2773 46.6193 9.84564 46.6191 6.85645V0.52832H48.876V6.85645ZM91.3145 2.75684H83.4609V5.0166H91.1309V7.27344H83.4609V11.8115H81.2002V0.499023H91.3145V2.75684ZM100.703 2.75684H95.4121V11.8115H93.1523V0.499023H100.703V2.75684ZM104.819 0.515625V11.8115H102.56V0.515625H104.819ZM6.49219 9.15723L10.4277 0.512695H12.9922L7.85059 11.8076H5.13379L0 0.512695H2.56445L6.49219 9.15723ZM34.4502 2.7666H29.168V11.8076H26.9111V0.511719H34.4502V2.7666ZM79.3975 2.7666H74.1152V11.8076H71.8584V0.512695H79.3975V2.7666ZM116.886 2.75684H109.504V5.0166H116.703V7.27344H109.504V9.5332H116.886V11.791H107.243V0.499023H116.886V2.75684ZM154.258 2.75879H148.325C147.702 2.75879 147.195 3.26477 147.195 3.88672C147.195 4.50859 147.703 5.01465 148.325 5.01465L151.79 5.01855C153.658 5.0186 155.179 6.53724 155.179 8.4043C155.179 10.2706 153.658 11.789 151.789 11.7891H145.66V9.53223H151.789C152.412 9.53221 152.918 9.02578 152.918 8.4043C152.918 7.78236 152.412 7.27541 151.789 7.27539L148.324 7.27148C146.456 7.27148 144.935 5.75342 144.935 3.88672C144.935 2.01963 146.456 0.500977 148.325 0.500977H154.258V2.75879ZM69.4805 2.7666H62.1094V5.02246H69.2979V7.27637H62.1094V9.5332H69.4805V11.7871H59.8525V0.511719H69.4805V2.7666ZM128.18 8.6123V0.515625H130.44V11.7861H127.853L121.464 3.69043V11.7861H119.203V0.515625H121.791L128.18 8.6123ZM44.2412 11.7832H36.542C34.6755 11.7832 33.1574 10.2671 33.1572 8.40332C33.1572 6.53933 34.6754 5.02246 36.542 5.02246H41.9844V2.7666H36.7021V0.512695H44.2412V11.7832ZM138.291 0.507812C141.403 0.507921 143.936 3.03737 143.936 6.14551C143.935 9.25348 141.403 11.7821 138.291 11.7822H132.864V0.507812H138.291ZM18.9844 2.26074C16.8331 2.26074 15.083 4.0097 15.083 6.1582C15.0832 8.30656 16.8332 10.0547 18.9844 10.0547C21.1353 10.0544 22.8856 8.30641 22.8857 6.1582C22.8857 4.00985 21.1354 2.26098 18.9844 2.26074ZM36.542 7.27637C35.9202 7.27637 35.4141 7.7823 35.4141 8.40332C35.4143 9.02416 35.9203 9.5293 36.542 9.5293H41.9844V7.27637H36.542ZM135.125 9.52441H138.291C140.157 9.52431 141.675 8.00865 141.675 6.14551C141.675 4.28189 140.157 2.76573 138.291 2.76562H135.125V9.52441Z" /></svg></span></span>
+  <svg class="intro__smiley" viewBox="0 0 5 4">
+    <rect class="intro__px" x="1" y="3" width="3" height="1" />
+    <rect class="intro__px" x="0" y="2" width="1" height="1" />
+    <rect class="intro__px" x="4" y="2" width="1" height="1" />
+    <rect class="intro__px" x="1" y="0" width="1" height="1" />
+    <rect class="intro__px intro__px--wink" x="3" y="0" width="1" height="1" />
+  </svg>
+</div>
+
+<!-- ============ Seitenleiste (Desktop) / Topbar (Mobile) ============ -->
+<header class="bar" id="bar">
+  <a class="bar__logo" href="../../index.html" aria-label="vorauerfriends – zur Startseite">
+    <span class="logo-v"><svg viewBox="0 0 13 156" aria-hidden="true" focusable="false"><path transform="translate(6.589474, 78.157895) rotate(-270.000000) translate(-6.589474, -78.157895) " d="M-52.0160721,72 C-48.6162672,72 -45.8503139,74.7627094 -45.8503139,78.1578947 C-45.8503139,81.5533897 -48.6162672,84.3157895 -52.0160721,84.3157895 C-55.4158769,84.3157895 -58.1821393,81.5533897 -58.1821393,78.1578947 C-58.1821393,74.7627094 -55.4158769,72 -52.0160721,72 Z M-22.1239966,72.5283016 L-22.1239966,78.8561568 C-22.1239966,80.6025087 -20.7014621,82.0231803 -18.9525761,82.0231803 C-17.2043081,82.0231803 -15.7817736,80.6025087 -15.7817736,78.8561568 L-15.7817736,78.8561568 L-15.7817736,72.5283016 L-13.5248175,72.5283016 L-13.5248175,78.8561568 C-13.5248175,81.8454802 -15.9597836,84.2772465 -18.9525761,84.2772465 C-21.9459866,84.2772465 -24.3812618,81.8454802 -24.3812618,78.8561568 L-24.3812618,78.8561568 L-24.3812618,72.5283016 L-22.1239966,72.5283016 Z M29.7027073,72.4992009 L29.7027073,74.7566725 L24.4124738,74.7566725 L24.4124738,83.8116353 L22.1521181,83.8116353 L22.1521181,72.4992009 L29.7027073,72.4992009 Z M20.3139799,72.4992009 L20.3139799,74.7566725 L12.4608356,74.7566725 L12.4608356,77.0163113 L20.1307161,77.0163113 L20.1307161,79.2737829 L12.4608356,79.2737829 L12.4608356,83.8116353 L10.2004799,83.8116353 L10.2004799,72.4992009 L20.3139799,72.4992009 Z M33.819744,72.515454 L33.819744,83.81179 L31.5593883,83.81179 L31.5593883,72.515454 L33.819744,72.515454 Z M8.39757278,72.5122962 L8.39757278,74.7663625 L3.11537442,74.7663625 L3.11537442,83.8077036 L0.858418264,83.8077036 L0.858418264,72.5122962 L8.39757278,72.5122962 Z M-36.5498806,72.5121105 L-36.5498806,74.7661767 L-41.8317699,74.7661767 L-41.8317699,83.8075178 L-44.0890351,83.8075178 L-44.0890351,72.5121105 L-36.5498806,72.5121105 Z M-68.435853,72.5122653 L-64.5075811,81.157651 L-60.5718922,72.5122653 L-58.0074362,72.5122653 L-63.1496371,83.8076726 L-65.8658342,83.8076726 L-71,72.5122653 L-68.435853,72.5122653 Z M45.8862233,72.4990771 L45.8862233,74.7565487 L38.5037547,74.7565487 L38.5037547,77.0161874 L45.7032687,77.0161874 L45.7032687,79.2736591 L38.5037547,79.2736591 L38.5037547,81.5336074 L45.8862233,81.5336074 L45.8862233,83.791079 L36.243399,83.791079 L36.243399,72.4990771 L45.8862233,72.4990771 Z M83.2583021,72.5009655 L83.2583021,74.7584372 L77.3249458,74.7584372 C76.70222,74.7584372 76.195386,75.2646037 76.195386,75.8865538 C76.195386,76.508504 76.70222,77.0143609 77.3249458,77.0143609 L77.3249458,77.0143609 L80.7899591,77.0183855 C82.6581366,77.0183855 84.1789474,78.536885 84.1789474,80.4039738 C84.1789474,82.2704434 82.6581366,83.7892525 80.789032,83.7892525 L80.789032,83.7892525 L74.6600501,83.7892525 L74.6600501,81.5317808 L80.789032,81.5317808 C81.4117578,81.5317808 81.9182827,81.0256143 81.9182827,80.4039738 C81.9182827,79.7820236 81.4117578,79.2758571 80.789032,79.2758571 L80.789032,79.2758571 L77.3240186,79.2718325 C75.4558412,79.2718325 73.9350304,77.753333 73.9350304,75.8865538 C73.9350304,74.019465 75.4558412,72.5009655 77.3249458,72.5009655 L77.3249458,72.5009655 L83.2583021,72.5009655 Z M-1.51943632,72.5118319 L-1.51943632,74.7662077 L-8.89047032,74.7662077 L-8.89047032,77.022441 L-1.70208196,77.022441 L-1.70208196,79.2768168 L-8.89047032,79.2768168 L-8.89047032,81.5330501 L-1.51943632,81.5330501 L-1.51943632,83.7871164 L-11.1474265,83.7871164 L-11.1474265,72.5118319 L-1.51943632,72.5118319 Z M50.790954,72.5153301 L57.1801519,80.6118271 L57.1801519,72.5153301 L59.4405075,72.5153301 L59.4405075,83.7865901 L56.8528731,83.7865901 L50.4639844,75.6904027 L50.4639844,83.7865901 L48.2033197,83.7865901 L48.2033197,72.5153301 L50.790954,72.5153301 Z M-26.7587146,72.5122962 L-26.7587146,83.7835562 L-34.4582635,83.7835562 C-36.3248958,83.7835562 -37.8432342,82.2669142 -37.8432342,80.4029212 C-37.8432342,78.5389282 -36.3248958,77.0225958 -34.4582635,77.0225958 L-34.4582635,77.0225958 L-29.0159798,77.0225958 L-29.0159798,74.7663625 L-34.2978691,74.7663625 L-34.2978691,72.5122962 L-26.7587146,72.5122962 Z M67.2908086,72.5082717 C70.4028925,72.5082717 72.9352078,75.0369371 72.9352078,78.14514 C72.9352078,81.2533428 70.4028925,83.7820083 67.2908086,83.7820083 L67.2908086,83.7820083 L61.8639771,83.7820083 L61.8639771,72.5082717 Z M-52.0160721,74.2611866 C-54.1673348,74.2611866 -55.9174571,76.0093959 -55.9174571,78.1578947 C-55.9174571,80.3063935 -54.1673348,82.0542933 -52.0160721,82.0542933 C-49.8648093,82.0542933 -48.1146871,80.3063935 -48.1146871,78.1578947 C-48.1146871,76.0093959 -49.8648093,74.2611866 -52.0160721,74.2611866 Z M-29.0159798,79.276662 L-34.4582635,79.276662 C-35.0800622,79.276662 -35.585969,79.7818998 -35.585969,80.4029212 C-35.585969,81.0239426 -35.0800622,81.5291803 -34.4582635,81.5291803 L-34.4582635,81.5291803 L-29.0159798,81.5291803 L-29.0159798,79.276662 Z M67.2908086,74.7657433 L64.1246418,74.7657433 L64.1246418,81.5245366 L67.2908086,81.5245366 C69.1565137,81.5245366 70.6745431,80.0085138 70.6745431,78.14514 C70.6745431,76.2814566 69.1565137,74.7657433 67.2908086,74.7657433 L67.2908086,74.7657433 Z" /></svg></span>
+    <span class="logo"><svg viewBox="0 0 155.179 12.3154" aria-hidden="true" focusable="false"><path d="M18.9844 0C22.384 0.000242295 25.1494 2.76317 25.1494 6.1582C25.1492 9.55341 22.3839 12.3152 18.9844 12.3154C15.5847 12.3154 12.8176 9.55356 12.8174 6.1582C12.8174 2.76302 15.5846 0 18.9844 0ZM48.876 6.85645C48.8761 8.60267 50.2991 10.0234 52.0479 10.0234C53.7958 10.0232 55.2176 8.60252 55.2178 6.85645V0.52832H57.4756V6.85645C57.4754 9.84549 55.0404 12.2771 52.0479 12.2773C49.0545 12.2773 46.6193 9.84564 46.6191 6.85645V0.52832H48.876V6.85645ZM91.3145 2.75684H83.4609V5.0166H91.1309V7.27344H83.4609V11.8115H81.2002V0.499023H91.3145V2.75684ZM100.703 2.75684H95.4121V11.8115H93.1523V0.499023H100.703V2.75684ZM104.819 0.515625V11.8115H102.56V0.515625H104.819ZM6.49219 9.15723L10.4277 0.512695H12.9922L7.85059 11.8076H5.13379L0 0.512695H2.56445L6.49219 9.15723ZM34.4502 2.7666H29.168V11.8076H26.9111V0.511719H34.4502V2.7666ZM79.3975 2.7666H74.1152V11.8076H71.8584V0.512695H79.3975V2.7666ZM116.886 2.75684H109.504V5.0166H116.703V7.27344H109.504V9.5332H116.886V11.791H107.243V0.499023H116.886V2.75684ZM154.258 2.75879H148.325C147.702 2.75879 147.195 3.26477 147.195 3.88672C147.195 4.50859 147.703 5.01465 148.325 5.01465L151.79 5.01855C153.658 5.0186 155.179 6.53724 155.179 8.4043C155.179 10.2706 153.658 11.789 151.789 11.7891H145.66V9.53223H151.789C152.412 9.53221 152.918 9.02578 152.918 8.4043C152.918 7.78236 152.412 7.27541 151.789 7.27539L148.324 7.27148C146.456 7.27148 144.935 5.75342 144.935 3.88672C144.935 2.01963 146.456 0.500977 148.325 0.500977H154.258V2.75879ZM69.4805 2.7666H62.1094V5.02246H69.2979V7.27637H62.1094V9.5332H69.4805V11.7871H59.8525V0.511719H69.4805V2.7666ZM128.18 8.6123V0.515625H130.44V11.7861H127.853L121.464 3.69043V11.7861H119.203V0.515625H121.791L128.18 8.6123ZM44.2412 11.7832H36.542C34.6755 11.7832 33.1574 10.2671 33.1572 8.40332C33.1572 6.53933 34.6754 5.02246 36.542 5.02246H41.9844V2.7666H36.7021V0.512695H44.2412V11.7832ZM138.291 0.507812C141.403 0.507921 143.936 3.03737 143.936 6.14551C143.935 9.25348 141.403 11.7821 138.291 11.7822H132.864V0.507812H138.291ZM18.9844 2.26074C16.8331 2.26074 15.083 4.0097 15.083 6.1582C15.0832 8.30656 16.8332 10.0547 18.9844 10.0547C21.1353 10.0544 22.8856 8.30641 22.8857 6.1582C22.8857 4.00985 21.1354 2.26098 18.9844 2.26074ZM36.542 7.27637C35.9202 7.27637 35.4141 7.7823 35.4141 8.40332C35.4143 9.02416 35.9203 9.5293 36.542 9.5293H41.9844V7.27637H36.542ZM135.125 9.52441H138.291C140.157 9.52431 141.675 8.00865 141.675 6.14551C141.675 4.28189 140.157 2.76573 138.291 2.76562H135.125V9.52441Z" /></svg></span>
+  </a>
+  <button class="bar__toggle" id="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menü öffnen">
+    <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+</header>
+
+<!-- ============ Navigation (Burger-Menü) ============ -->
+<nav class="nav" id="nav" aria-label="Hauptnavigation" data-lenis-prevent hidden>
+  <div class="nav__bars" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="nav__inner">
+    <ul class="nav__main">
+      <li class="nav__group">
+        <a class="nav__link" href="../leistungen.html">Leistungen</a>
+        <ul class="nav__chips nav__chips--cols">
+          <li><a class="chip chip--lg" style="--c: var(--lime)" href="../brandstrategy/brandstrategy.html">Brand Strategy</a></li>
+          <li><a class="chip chip--lg" style="--c: var(--green)" href="../brandcampaigning/brandcampaigning.html">Brand Campaigning</a></li>
+          <li><a class="chip chip--lg" style="--c: var(--orange-nav)" href="../corporatedesign/corporatedesign.html">Corporate Design</a></li>
+          <li><a class="chip chip--lg" style="--c: var(--lila)" href="../digitalexperience/digitalexperience.html">Digital Experience</a></li>
+          <li><a class="chip chip--lg" style="--c: var(--yellow-nav)" href="socialmedia.html">Social Media</a></li>
+          <li><a class="chip chip--lg" style="--c: var(--turquoise)" href="../contentcreation/contentcreation.html">Content Creation</a></li>
+          <li><a class="chip chip--lg" style="--c: var(--red)" href="../leadgenerierung/leadgenerierung.html">Lead Generierung</a></li>
+          <li><a class="chip chip--lg" style="--c: var(--pink)" href="../employerbranding/employerbranding.html">Employer Branding</a></li>
+        </ul>
+      </li>
+      <li class="nav__group"><a class="nav__link" href="../../projekte/projekte.html">Projekte</a></li>
+      <li class="nav__group"><a class="nav__link" href="../../uberuns/uberuns.html">Über uns</a></li>
+      <li class="nav__group">
+        <a class="nav__link" href="../../kontakt/kontakt.html">Kontakt</a>
+        <ul class="nav__chips nav__chips--jobs">
+          <li><a class="chip chip--lg chip--outline" href="../../karriere/karriere.html#stellenangebote">Stellenangebote</a></li>
+          <li><a class="chip chip--lg chip--outline" href="mailto:jobs@vorauerfriends.com?subject=Initiativbewerbung">Initiativbewerbung</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="nav__mid">
+      <div class="nav__viewed">
+        <ul class="nav__chips nav__chips--row" aria-label="Most viewed projects">
+          <li><a class="chip chip--lg chip--outline" href="../../projekte/egger/egger.html">Egger Bier</a></li>
+          <li><a class="chip chip--lg chip--outline" href="../../projekte/transgourmet/transgourmet.html">Hannes kann es</a></li>
+          <li><a class="chip chip--lg chip--outline" href="../../projekte/skiaustria/skiaustria.html">Ski Austria</a></li>
+          <li><a class="chip chip--lg chip--outline" href="../../projekte/rosenbauer/rosenbauer.html">Rosenbauer</a></li>
+          <li><a class="chip chip--lg chip--outline" href="../../projekte/schrackseconet/schrackseconet.html">Schrack Seconet</a></li>
+          <li><a class="chip chip--lg chip--outline" href="../../projekte/landesgartenschau/landesgartenschau.html">Landesgartenschau</a></li>
+        </ul>
+      </div>
+      <a class="cta cta--light" href="mailto:office@vorauerfriends.com?subject=Start%20a%20project">
+        <span class="cta__face" aria-hidden="true"><svg><use href="#px-smiley" /></svg></span>
+        <span class="cta__label">Start a project</span>
+        <span class="cta__label cta__label--alt" aria-hidden="true">Start a project</span>
+      </a>
+    </div>
+
+  </div>
+</nav>
+
+<main id="main" class="service" style="--service-c: var(--yellow-nav)">
+
+  <!-- ============ Hero: Leistungs-Karte (wie im Stack der Startseite) mit Pixellinie ============ -->
+  <section class="card service-hero" id="top" style="--card: var(--yellow-nav);">
+    <div class="card__text service-hero__content">
+      <p class="eyebrow">Scroll-stopping by nature.</p>
+      <h1 class="card__title">Social Media</h1>
+      <svg class="px px--svc card__px" style="aspect-ratio: 9 / 7" aria-hidden="true"><use href="#px-svc-social-media" /></svg>
+      <p class="card__body">Wir denken Marken für den Feed: Strategie, Redaktionsplan, Content und Community Management – damit aus Followern echte Fans werden.</p>
+    </div>
+    <div class="card__media">
+      <video class="bg-video" src="../assets/video/social-media.mp4" poster="../assets/video/social-media.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    </div>
+    <div class="frame frame--card" aria-hidden="true" style="--frame: var(--card)">
+      <svg class="frame__band frame__band--d" viewBox="0 792 1521 88" preserveAspectRatio="xMaxYMax meet"><use href="#band-hero-rects" /></svg>
+      <svg class="frame__band frame__band--m" viewBox="513 792 1008 88" preserveAspectRatio="xMaxYMax meet"><use href="#band-hero-rects" /></svg>
+    </div>
+  </section>
+
+  <!-- ============ Wir denken Marken weiter: Text + Video mit Play ============ -->
+  <section class="case-section" aria-labelledby="intro">
+    <div class="case-label"><h2 id="intro">Wir halten den Daumen an</h2><span>/ Scl Md</span></div>
+    <div class="case-lede service-lede">
+      <p data-fill>Im Feed entscheidet die erste Sekunde. Wir entwickeln Formate, die zur Marke passen, regelmäßig funktionieren und Menschen zum Stehenbleiben bringen.</p>
+      <p data-fill>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+    <figure class="media-play">
+      <video class="bg-video" src="../assets/video/social-media.mp4" poster="../assets/video/social-media.jpg" muted loop playsinline preload="none" aria-label="Social Media-Film"></video>
+    </figure>
+  </section>
+
+  <!-- ============ Approach: großer Text + Mission / Vision ============ -->
+  <section class="case-section" aria-label="Approach">
+    <p class="case-lede" data-fill>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+    <div class="split">
+      <div class="split__row"><h3 class="split__label">Our mission</h3><p class="split__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p></div>
+      <div class="split__row"><h3 class="split__label">Our vision</h3><p class="split__text">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ Our Solutions: Fächer + Projekte ============ -->
+  <section class="projects related" aria-label="Our Solutions">
+    <a class="echo" href="../../projekte/projekte.html" aria-label="Our Solutions">
+      <span class="echo__stack" aria-hidden="true">
+        <span class="echo__slice" style="--i:0"><span class="echo__in"><span>Our Solutions</span></span></span>
+        <span class="echo__slice" style="--i:1"><span class="echo__in"><span>Our Solutions</span></span></span>
+        <span class="echo__slice" style="--i:2"><span class="echo__in"><span>Our Solutions</span></span></span>
+        <span class="echo__slice" style="--i:3"><span class="echo__in"><span>Our Solutions</span></span></span>
+        <span class="echo__slice" style="--i:4"><span class="echo__in"><span>Our Solutions</span></span></span>
+        <span class="echo__slice" style="--i:5"><span class="echo__in"><span>Our Solutions</span></span></span>
+        <span class="echo__slice" style="--i:6"><span class="echo__in"><span>Our Solutions</span></span></span>
+        <span class="echo__slice" style="--i:7"><span class="echo__in"><span>Our Solutions</span></span></span>
+      </span>
+    </a>
+    <ul class="project-list">
+      <li class="project">
+        <a class="project__link" href="../../projekte/egger/egger.html">
+          <div class="project__media curtain"><img class="project__img" src="../../projekte/egger/img/vfc_egger_13-1024x576.jpg" alt="Marko Arnautović mit Fans und Egger-Dosen im Stadion" width="1024" height="576" loading="lazy" decoding="async" /><span class="project__preview" aria-hidden="true"><video src="../../projekte/egger/video/vfc_egger_hero_1.mp4" muted loop playsinline preload="none"></video></span></div>
+          <div class="project__text">
+            <p class="eyebrow">Egger Bier</p>
+            <h3 class="project__title">Aufs echte<br />Leben</h3>
+            <ul class="tags">
+              <li class="chip" style="--c: var(--yellow-nav)">Social Media</li>
+            </ul>
+          </div>
+          <svg class="px px--arrow project__arrow" aria-hidden="true"><use href="#px-arrow" /></svg>
+        </a>
+      </li>
+      <li class="project">
+        <a class="project__link" href="../../projekte/transgourmet/transgourmet.html">
+          <div class="project__media curtain"><img class="project__img" src="../../projekte/transgourmet/img/vfc_transgourmet_hannes_thumb-1024x576.jpg" alt="Hannes lächelt in die Kamera" width="1024" height="576" loading="lazy" decoding="async" /><span class="project__preview" aria-hidden="true"><video src="../../projekte/transgourmet/video/vfc_transgouremt_hannes_hero_1.mp4" muted loop playsinline preload="none"></video></span></div>
+          <div class="project__text">
+            <p class="eyebrow">Transgourmet</p>
+            <h3 class="project__title">Hannes kann es!<br />Und Du?</h3>
+            <ul class="tags">
+              <li class="chip" style="--c: var(--yellow-nav)">Social Media</li>
+            </ul>
+          </div>
+          <svg class="px px--arrow project__arrow" aria-hidden="true"><use href="#px-arrow" /></svg>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 class="faq__title" id="faq-title">Frequently Asked Questions</h2>
+    <ul class="faq__list">
+      <li class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-0"><span>Welche Plattformen sind für uns die richtigen?</span><span class="faq__icon" aria-hidden="true"><span></span><span></span></span></button></h3>
+        <div class="faq__a" id="faq-0" role="region"><div class="faq__a-inner"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p></div></div>
+      </li>
+      <li class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-1"><span>Wie oft sollten wir posten?</span><span class="faq__icon" aria-hidden="true"><span></span><span></span></span></button></h3>
+        <div class="faq__a" id="faq-1" role="region"><div class="faq__a-inner"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div></div>
+      </li>
+      <li class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-2"><span>Übernehmt ihr auch das Community Management?</span><span class="faq__icon" aria-hidden="true"><span></span><span></span></span></button></h3>
+        <div class="faq__a" id="faq-2" role="region"><div class="faq__a-inner"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div></div>
+      </li>
+      <li class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-3"><span>Wie messen wir den Erfolg auf Social Media?</span><span class="faq__icon" aria-hidden="true"><span></span><span></span></span></button></h3>
+        <div class="faq__a" id="faq-3" role="region"><div class="faq__a-inner"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div></div>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="footer">
+  <div class="addresses" id="kontakt">
+    <address class="addresses__col">
+      Vorauerfriends<br />Communications GmbH<br />Traunufer-Arkade 1<br />4600 Thalheim bei Wels
+    </address>
+    <address class="addresses__col">
+      Vorauerfriends<br />Communications GmbH<br />Favoritenstraße 44/9<br />1040 Wien
+    </address>
+    <p class="addresses__col addresses__col--contact">
+      <a href="tel:+43724265896">+43 7242 65 896</a><br />
+      <a href="mailto:office@vorauerfriends.com">office@vorauerfriends.com</a><br />
+      <a href="mailto:jobs@vorauerfriends.com">jobs@vorauerfriends.com</a>
+    </p>
+    <ul class="addresses__col addresses__col--social">
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">YouTube</a></li>
+      <li><a href="#">Facebook</a></li>
+      <li><a href="#">LinkedIn</a></li>
+    </ul>
+  </div>
+  <div class="footer__cta">
+    <a class="cta cta--light" href="mailto:office@vorauerfriends.com?subject=Start%20a%20project">
+      <span class="cta__face" aria-hidden="true"><svg><use href="#px-smiley" /></svg></span>
+      <span class="cta__label">Start a project</span>
+      <span class="cta__label cta__label--alt" aria-hidden="true">Start a project</span>
+    </a>
+  </div>
+  <div class="footer__logo" aria-hidden="true"><svg viewBox="0 0 1363 79" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g transform="translate(-13,-17)"><g transform="translate(694.5,71) rotate(-90) translate(-694.5,-71) translate(640,-611)"><path transform="translate(54.5,682) rotate(-270) translate(-54.5,-682)" d="M-460.256417,628 C-430.394544,628 -406.100047,652.226836 -406.100047,682 C-406.100047,711.775879 -430.394544,736 -460.256417,736 C-490.118289,736 -514.415501,711.775879 -514.415501,682 C-514.415501,652.226836 -490.118289,628 -460.256417,628 Z M-197.702123,632.632799 L-197.702123,688.123222 C-197.702123,703.437384 -185.207423,715.895581 -169.846243,715.895581 C-154.490492,715.895581 -141.995792,703.437384 -141.995792,688.123222 L-141.995792,688.123222 L-141.995792,632.632799 L-122.172025,632.632799 L-122.172025,688.123222 C-122.172025,714.337288 -143.559326,735.662008 -169.846243,735.662008 C-196.138589,735.662008 -217.528604,714.337288 -217.528604,688.123222 L-217.528604,688.123222 L-217.528604,632.632799 L-197.702123,632.632799 Z M293.674572,632.520135 L293.674572,731.580313 L273.820947,731.580313 L273.820947,632.520135 L293.674572,632.520135 Z M257.51296,632.377608 L257.51296,652.173898 L211.046681,652.173898 L211.046681,731.578955 L191.193055,731.578955 L191.193055,632.377608 L257.51296,632.377608 Z M175.047937,632.377608 L175.047937,652.173898 L106.070567,652.173898 L106.070567,671.989191 L173.438257,671.989191 L173.438257,691.785481 L106.070567,691.785481 L106.070567,731.578955 L86.2169408,731.578955 L86.2169408,632.377608 L175.047937,632.377608 Z M70.381272,632.492444 L70.381272,652.258871 L23.9855689,652.258871 L23.9855689,731.544477 L4.16180226,731.544477 L4.16180226,632.492444 L70.381272,632.492444 Z M-604.478051,632.492172 L-569.974437,708.305555 L-535.405675,632.492172 L-512.881011,632.492172 L-558.04706,731.544206 L-581.904528,731.544206 L-627,632.492172 L-604.478051,632.492172 Z M-324.410547,632.490815 L-324.410547,652.257242 L-370.803536,652.257242 L-370.803536,731.542849 L-390.630017,731.542849 L-390.630017,632.490815 L-324.410547,632.490815 Z M399.659383,632.376522 L399.659383,652.172812 L334.816149,652.172812 L334.816149,671.988105 L398.052418,671.988105 L398.052418,691.784395 L334.816149,691.784395 L334.816149,711.602403 L399.659383,711.602403 L399.659383,731.398693 L314.962524,731.398693 L314.962524,632.376522 L399.659383,632.376522 Z M727.913597,632.393082 L727.913597,652.189372 L675.798508,652.189372 C670.328853,652.189372 665.877124,656.628063 665.877124,662.082087 C665.877124,667.536112 670.328853,671.972088 675.798508,671.972088 L675.798508,671.972088 L706.233134,672.00738 C722.642098,672.00738 736,685.323453 736,701.696385 C736,718.063888 722.642098,731.382676 706.22499,731.382676 L706.22499,731.382676 L652.391642,731.382676 L652.391642,711.586386 L706.22499,711.586386 C711.694645,711.586386 716.14366,707.147695 716.14366,701.696385 C716.14366,696.242361 711.694645,691.80367 706.22499,691.80367 L706.22499,691.80367 L675.790365,691.768378 C659.3814,691.768378 646.023498,678.452305 646.023498,662.082087 C646.023498,645.709155 659.3814,632.393082 675.798508,632.393082 L675.798508,632.393082 L727.913597,632.393082 Z M-16.7238646,632.488372 L-16.7238646,652.257513 L-81.4666632,652.257513 L-81.4666632,672.042944 L-18.3281158,672.042944 L-18.3281158,691.812086 L-81.4666632,691.812086 L-81.4666632,711.597516 L-16.7238646,711.597516 L-16.7238646,731.363943 L-101.29043,731.363943 L-101.29043,632.488372 L-16.7238646,632.488372 Z M442.739634,632.519049 L498.858565,703.519099 L498.858565,632.519049 L518.712191,632.519049 L518.712191,731.359328 L495.983942,731.359328 L439.867726,660.361993 L439.867726,731.359328 L420.011386,731.359328 L420.011386,632.519049 L442.739634,632.519049 Z M-238.410742,632.492444 L-238.410742,731.332723 L-306.039021,731.332723 C-322.434414,731.332723 -335.7706,718.03294 -335.7706,701.687155 C-335.7706,685.34137 -322.434414,672.044301 -306.039021,672.044301 L-306.039021,672.044301 L-258.237223,672.044301 L-258.237223,652.258871 L-304.630212,652.258871 L-304.630212,632.492444 L-238.410742,632.492444 Z M587.664588,632.457151 C614.99929,632.457151 637.241648,654.631602 637.241648,681.88815 C637.241648,709.144699 614.99929,731.319149 587.664588,731.319149 L587.664588,731.319149 L539.998513,731.319149 L539.998513,632.457151 Z M-460.256417,647.828867 C-479.151835,647.828867 -494.523872,663.159318 -494.523872,682 C-494.523872,700.840682 -479.151835,716.168418 -460.256417,716.168418 C-441.360998,716.168418 -425.988961,700.840682 -425.988961,682 C-425.988961,663.159318 -441.360998,647.828867 -460.256417,647.828867 Z M-258.237223,691.810728 L-306.039021,691.810728 C-311.500533,691.810728 -315.944119,696.241275 -315.944119,701.687155 C-315.944119,707.133035 -311.500533,711.563582 -306.039021,711.563582 L-306.039021,711.563582 L-258.237223,711.563582 L-258.237223,691.810728 Z M587.664588,652.253441 L559.854853,652.253441 L559.854853,711.52286 L587.664588,711.52286 C604.051837,711.52286 617.385308,698.228505 617.385308,681.88815 C617.385308,665.545081 604.051837,652.253441 587.664588,652.253441 L587.664588,652.253441 Z" /></g></g></svg></div>
+</footer>
+
+<script src="../../js/vendor/lenis.min.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>
