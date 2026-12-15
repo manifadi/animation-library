@@ -131,6 +131,14 @@
         chip.classList.add('is-active'); chip.setAttribute('aria-pressed', 'true');
         var key = chip.dataset.context;
         $$('.c-work-row', clist).forEach(function (r) { r.classList.toggle('is-hidden', key !== 'alle' && r.dataset.context.split(' ').indexOf(key) === -1); });
+        // Kontexte: „Komponisten und einzelne Werke“ / „Persönlichkeiten“ nach Name sortieren, sonst nach Werktitel
+        if ($('[data-sort-komponisten]', clist)) {
+          var rows = $$('.c-work-row', clist), sk = 'sort' + key.charAt(0).toUpperCase() + key.slice(1);
+          var byName = rows.some(function (r) { return r.dataset[sk]; });
+          rows.sort(function (a, b) {
+            return byName ? (a.dataset[sk] || '~').localeCompare(b.dataset[sk] || '~', 'de') : a.dataset.title.localeCompare(b.dataset.title, 'de');
+          }).forEach(function (r) { clist.appendChild(r); });
+        }
         if (ctitle) { ctitle.textContent = chip.dataset.label; ctitle.hidden = false; }
         clist.hidden = false;   // „Werke nach Instrument“: Liste erst nach der Auswahl zeigen
       });
@@ -207,8 +215,36 @@
   $$('[data-video]').forEach(function (v) {
     v.addEventListener('click', function () {
       var id = v.dataset.video;
-      v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1" title="Video" allow="autoplay; encrypted-media" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
+      v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
     });
+  });
+
+  /* Termine: Auswahl Aufführungen / Vorträge / Workshops (nochmal klicken = alle) */
+  $$('[data-art-chips]').forEach(function (wrap) {
+    var elist = $('[data-event-list]');
+    var btns = $$('[data-art-filter]', wrap);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-pressed') !== 'true';
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.classList.toggle('is-active', false); });
+        if (on) { b.setAttribute('aria-pressed', 'true'); b.classList.add('is-active'); }
+        var art = on ? b.dataset.artFilter : '';
+        elist.classList.toggle('is-filtered', !!art);   // gefiltert: auch ältere Termine zeigen
+        $$('.c-event', elist).forEach(function (r) { r.classList.toggle('is-hidden', !!art && (r.dataset.art || 'auffuehrung') !== art); });
+        $$('.c-events__month', elist).forEach(function (h) {
+          var n = h.nextElementSibling, any = false;
+          while (n && !n.classList.contains('c-events__month')) { if (!n.classList.contains('is-hidden')) any = true; n = n.nextElementSibling; }
+          h.hidden = !any;
+        });
+        var more = $('[data-load-older]');
+        if (more) more.parentNode.hidden = !!art || more.dataset.done === '1';
+      });
+    });
+  });
+
+  /* Menü „Kontakt“ → Footer: mobiles Menü schließen */
+  $$('[data-to-footer]').forEach(function (a) {
+    a.addEventListener('click', function () { if (typeof toggleMenu === 'function') toggleMenu(false); });
   });
 
   /* Termine: ältere Einträge nachladen */
@@ -217,7 +253,7 @@
     if (!older.length) { btn.parentNode.hidden = true; return; }
     btn.addEventListener('click', function () {
       older.forEach(function (el) { el.classList.add('is-shown'); });
-      btn.parentNode.hidden = true;
+      btn.parentNode.hidden = true; btn.dataset.done = '1';
     });
   });
 })();

@@ -223,7 +223,7 @@ for i, l in enumerate(lectures):
 <!-- ACF-Feldgruppe "Termin" -->
 <dl class="c-facts">{facts}</dl>
 <section class="c-block">
-  <div class="c-block__head"><h2>Zum {label}</h2></div>
+  <div class="c-block__head c-block__head--label"><h2>Abstract</h2></div>
   <div class="c-prose" data-acf="the_content">
     {paras}
   </div>

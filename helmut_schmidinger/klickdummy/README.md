@@ -51,3 +51,14 @@ Statischer HTML/CSS/JS-Klickdummy für den WordPress-Relaunch. Start: `index.htm
 - Skripte + Rohdaten (auch als Basis für den WordPress-Import): `../_daten/` (`arch_parse.py` liest die Archivseiten, `build_site.py` erzeugt die Seiten).
 - Termine: 36 Aufführungen (01/2024 – 11/2026, aus 10 Archiv-Snapshots von „Aktuelles“) und 50 Vorträge/Workshops (2015 – 2026, aus Lehre › Vorträge & Workshops), je eine Detailseite `termin-*.html`. Erzeugt mit `../_daten/build_termine.py` (danach `build_site.py`: Werkseiten zeigen laut Helmuts Feedback nur kommende Aufführungen). Termine vor 07/2025 erscheinen erst nach „Ältere Termine laden“. Das Archiv endet im August 2026 – neue Termine ab Dezember 2026 muss Helmut nachliefern.
 - Downloads: `assets/downloads/` (Werkverzeichnis 2024, Druckfehlerliste Stand 01/2019).
+
+## Feedback Helmut 15.12.2026 (umgesetzt)
+- Startseite: Tasten-Beschriftung ohne Überschneidung, Termine als Tabelle wie auf der Terminseite, „Kontexte“ als Überschrift ohne Orte.
+- Motto rechts oben mit Autor (Rilke), jetzt auch auf Laptops sichtbar (ab 1100 px Startseite / 1200 px Unterseiten).
+- Footer: Name in der Adresszeile, © nur im Impressum. Menü „Kontakt“ springt zum Footer (`#kontakt`).
+- Terminseite: Auswahl Aufführungen / Vorträge / Workshops. Vortrag/Workshop: „Abstract“ statt „Zum Vortrag/Workshop“.
+- Werkseiten (`_daten/build_site.py`, Quelle jetzt `_daten/works_arch.json`): „Einführungstext“-Label, Pressestimmen je Bericht ein Feld (serifenlos), Bestellung/Anfrage nur einmal am Ende.
+- Werk-Übersicht: „Werke“ statt „Werke nach Gattung“, kompakte Schul-Box, Gattungsseiten nur mit dem Standardsatz.
+- Kontexte: „Komponisten und einzelne Werke“, Sortierung nach Komponist bzw. Persönlichkeit. Kontexte/Diskographie ohne Titelzeile unter den Rechtecken.
+- … und außerdem: nur Bildcollage (ohne Radtouren-Tabelle, Satz und Mahler-Zitat). Zur Person: Babyfoto aus dem Webarchiv (nur 376 px – Original von Helmut). YouTube: nur Videos desselben Kanals am Ende (`rel=0`).
+- Nicht übernommen (eigener Schritt): Ziffern entfernen (Punkt „Ziffern“ im Feedback).

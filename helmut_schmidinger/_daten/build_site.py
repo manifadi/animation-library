@@ -1,7 +1,7 @@
 """Nachher-Klickdummy aus der alten Website (web.archive.org, Stand 2025/26) befüllen:
 alle Werkseiten, Gattungslisten, Zähler, Instrumente, Kontexte, Diskographie."""
 import re, json, html, glob, os, unicodedata
-SP = '/private/tmp/claude-503/-Users-manuelfadljevic-Documents--PERSONAL-animation-tryouts/ba65dd06-9978-4938-8957-8ededa1bb1e0/scratchpad/'
+SP = os.path.dirname(os.path.abspath(__file__)) + '/'   # Rohdaten liegen in _daten/ (works_arch.json = Stand 12/2026)
 K = '/Users/manuelfadljevic/Documents/_PERSONAL/animation-tryouts/helmut_schmidinger/klickdummy/'
 rd = lambda f: open(K + f, encoding='utf-8').read()
 def wr(f, s): open(K + f, 'w', encoding='utf-8').write(s)
@@ -40,6 +40,20 @@ for w in works:
         if not q['src'] and len(lines) > 1 and len(lines[-1]) < 70:
             q['src'], q['text'] = lines[-1], '\n'.join(lines[:-1])
         q['src'] = q['src'].strip(' –-')
+def split_press(q):
+    """Feedback Helmut 12/2026: je Pressebericht ein eigenes Feld. Kurze Zeile ohne Satzzeichen am Ende = Quelle."""
+    out, buf = [], []
+    for l in q['text'].strip().split('\n'):
+        l = l.strip()
+        if not l: continue
+        if buf and len(l) < 70 and not l.endswith(('.', '!', '?', '“', '"', '…', ':')):
+            out.append({'text': '\n'.join(buf), 'src': l}); buf = []
+        else: buf.append(l)
+    if buf: out.append({'text': '\n'.join(buf), 'src': q['src']})
+    elif out and q['src']: out.append({'text': '', 'src': q['src']})
+    return [o for o in out if o['text']] or [q]
+for w in works:
+    w['press'] = [p for q in w['press'] for p in split_press(q)]
 
 # Slugs: bestehende Seiten behalten ihre Dateinamen (Links aus Terminen, Startseite)
 KEEP = {'akrostichon': 'akrostichon', 'alsfridolinflotefloten': 'als-fridolin-floete-floeten-ging', 'anagrammophon': 'anagrammophon',
@@ -314,12 +328,11 @@ def page(w):
 <dl class="c-facts">{facts}</dl>
 </div>
 <div class="p-work-actions">
-  {primary}
   <button class="c-btn c-btn--outline" type="button" onclick="window.print()">{PRINT} Als PDF speichern</button>
 </div>
 '''
     if texts:
-        out += '<section class="c-block">\n  <div class="c-prose" data-acf="einfuehrungstext">' + ''.join(f'<p>{E(p).replace(chr(10), "<br>")}</p>' for p in texts) + '</div>\n</section>\n'
+        out += '<section class="c-block">\n  <div class="c-block__head c-block__head--label"><h2>Einführungstext</h2></div>\n  <div class="c-prose" data-acf="einfuehrungstext">' + ''.join(f'<p>{E(p).replace(chr(10), "<br>")}</p>' for p in texts) + '</div>\n</section>\n'
     if w['saetze']:
         head = 'Lieder' if g == 'vokalwerke' and 'Lied' in subline else 'Sätze'
         out += f'<section class="c-block">\n  <div class="c-block__head"><h2>{head}</h2></div>\n  <ol class="c-movements" data-acf="saetze">{movements(w["saetze"])}</ol>\n</section>\n'
@@ -411,8 +424,8 @@ for w in works:
 
 # ---------- Listen ----------
 SCHOOL = f'<span class="c-badge c-badge--soft">{CAP} Besonders für Schulen und Schüler geeignet</span>'
-def row(w, ctx_attr, badges='', meta=True, text='', dur=True):
-    attrs = f' data-year="{w["y"]}" data-title="{E(strip_q(w["t"]))}"'
+def row(w, ctx_attr, badges='', meta=True, text='', dur=True, attrs_extra=''):
+    attrs = f' data-year="{w["y"]}" data-title="{E(strip_q(w["t"]))}"' + attrs_extra
     if w.get('besetzung'): attrs += f' data-besetzung="{w["besetzung"]}"'
     attrs += f' data-school="{int(w["school"])}" data-context="{ctx_attr}"'
     b = badges + (SCHOOL if w['school'] else '')
@@ -474,11 +487,15 @@ assert n1 == n2 == 1
 wr('werk.html', s)
 
 # Kontexte
+KOMP = {p for c, p, *_ in REL if c == 'komponisten'}
+SURNAME = {'Felix Mendelssohn Bartholdy': 'Mendelssohn Bartholdy', 'Kaiser Maximilian I.': 'Maximilian I.', 'Gregorianik': 'Gregorianik',
+           'Johann Wolfgang von Goethe': 'Goethe', 'Ludwig van Beethoven': 'Beethoven'}
+def sortname(p): return SURNAME.get(p, p.split()[-1]) + ', ' + p
 ws = sorted([w for w in works if w['ctx']], key=lambda w: key(strip_q(w['t'])))
 cchips = f'<button class="c-chip is-active" type="button" aria-pressed="true" data-context="alle" data-label="Alle Kontexte">Alle <span class="c-chip__count">{len(ws)}</span></button>'
 for c in CTXNAME:
     n = sum(1 for w in ws if c in w['ctx'])
-    lab = 'Komponisten' if c == 'komponisten' else CTXNAME[c]
+    lab = CTXNAME[c]
     cchips += f'<button class="c-chip" type="button" aria-pressed="false" data-context="{c}" data-label="{CTXNAME[c]}">{lab} <span class="c-chip__count">{n}</span></button>'
 crows = ''
 for w in ws:
@@ -486,7 +503,8 @@ for w in ws:
     for person, theirs, art in w['rel']:
         if person: parts.append(f'<strong>{E(person)}</strong>' + (f': {E(theirs)}' if theirs else '') + f' – {E(art)}')
         else: parts.append(E(theirs))
-    crows += row(w, ' '.join(w['ctx']), badges=''.join(f'<span class="c-badge c-badge--outline">{CTXNAME[c]}</span>' for c in w['ctx']), text='<br>'.join(parts))
+    sort_attr = ''.join(f' data-sort-{c}="{E(sortname(next(p for p, _, a in w["rel"] if p and (c == "komponisten") == (a is not None and p in KOMP))))}"' for c in ('komponisten', 'persoenlichkeiten') if c in w['ctx'])
+    crows += row(w, ' '.join(w['ctx']), attrs_extra=sort_attr, badges=''.join(f'<span class="c-badge c-badge--outline">{CTXNAME[c]}</span>' for c in w['ctx']), text='<br>'.join(parts))
 s = rd('kontexte.html')
 s, n1 = re.subn(r'(<div class="c-chips" data-context-chips role="group" aria-label="Kontext wählen">).*?(</div>)', lambda m: m.group(1) + cchips + m.group(2), s, count=1, flags=re.S)
 s, n2 = re.subn(r'(<div class="c-works" data-context-list>\n).*?(</div>\n    </div>\n  </main>)', lambda m: m.group(1) + crows + m.group(2), s, count=1, flags=re.S)

@@ -212,10 +212,11 @@
 
   /* ---------- Wortwolke Kontexte (WP: Taxonomie „kontext“, Größe = Anzahl Werke) ---------- */
   var KONTEXTE = [
-    ['Haydn', 5], ['Schokolade', 3], ['Wels', 4], ['Psalmen', 2], ['Mozart', 3], ['Most', 1],
-    ['Kaffee', 2], ['Mahler', 4], ['Linz', 2], ['Bibel', 3], ['Wien', 3], ['Wein', 2],
+    /* ohne Orte (Feedback 12/2026 – wie auf der Kontexte-Seite) */
+    ['Haydn', 5], ['Schokolade', 3], ['Psalmen', 2], ['Mozart', 3], ['Most', 1],
+    ['Kaffee', 2], ['Mahler', 4], ['Bibel', 3], ['Wein', 2],
     ['Prokofjew', 1], ['Schubert', 2], ['Kindheit', 3], ['Zeit', 5], ['Fahrrad', 1], ['Anagramm', 2],
-    ['Graz', 2], ['Vögel', 1], ['Bach', 3], ['Kulinarik', 4], ['Märchen', 2], ['Steyr', 1]
+    ['Vögel', 1], ['Bach', 3], ['Kulinarik', 4], ['Märchen', 2]
   ];
   function buildCloud(el) {
     var max = Math.max.apply(null, KONTEXTE.map(function (k) { return k[1]; }));

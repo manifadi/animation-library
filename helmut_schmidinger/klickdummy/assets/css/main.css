@@ -1030,3 +1030,56 @@ body .p-work-intro--noimg { grid-template-columns: minmax(0, 1fr); }
 .c-event__sub { display: block; margin: .1rem 0 .3rem; font-size: var(--fs-small); color: var(--c-muted); }
 .c-event__note { margin: 0 0 .5rem; font-size: var(--fs-small); font-style: italic; color: var(--c-muted); }
 [data-event-list] [data-older]:not(.is-shown) { display: none; }
+
+/* ==========================================================================
+   Feedback Helmut 15.12.2026 – Prefix „body“ = gewinnt auch gegen version-b.css
+   ========================================================================== */
+/* Motto rechts oben mit Autor; auch auf Laptops sichtbar (vorher erst ab 1281 / 1600 px) */
+.c-motto__author { display: block; margin-top: .4rem; font-family: var(--f-sans); font-size: var(--fs-meta, .8125rem); font-style: normal; line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--c-muted); }
+@media (min-width: 1100px) { body .p-home-hero .c-motto { display: block; } }
+@media (min-width: 1200px) {
+  body .l-split .c-motto { display: block; }
+  body .l-split__main { padding-right: calc(var(--gutter) + 120px); }
+}
+
+/* Footer: Name gehört zur Adresszeile (gleiche Schrift, eine Farbe) · © nur im Impressum */
+body .site-footer__name { color: inherit; font: inherit; }
+body .site-footer__bottom { justify-content: flex-end; }
+
+/* Startseite, Tasten: beim Überfahren einer anderen Taste nur deren Name zeigen (keine Überschneidung) */
+body .kv__keys:has(.kv__key--facet:hover) .kv__key--facet.is-active:not(:hover) .kv__name { opacity: 0; }
+
+/* Startseite, Termine: gleiche Tabellenansicht wie auf der Terminseite (Datum · Ort · Werk) */
+body .c-events--home .c-event { grid-template-columns: 112px minmax(120px, 170px) minmax(0, 1fr) 32px; }
+@media (max-width: 860px) { body .c-events--home .c-event { grid-template-columns: 1fr 32px; } }
+
+/* Label-Überschrift in Größe der Fakten (Datum / Ort / Format): „Abstract“, „Einführungstext“ */
+body .c-block__head--label { margin-bottom: var(--s-2); }
+body .c-block__head--label h2 { font-family: var(--f-sans); font-size: var(--fs-meta, .8125rem); font-weight: 400; line-height: 1.4; letter-spacing: var(--tracking-mid); text-transform: uppercase; color: var(--c-muted); }
+
+/* Pressestimmen: serifenlos, ruhiger */
+body .c-press .c-quote__text { font-family: var(--f-sans); font-size: 1.0625rem; line-height: 1.55; }
+
+/* „Besonders für Schulen …“: nur so groß wie der Text */
+body .c-teaser--fit { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); align-items: center; width: fit-content; max-width: 100%; min-height: 0; padding: var(--s-3) var(--s-4); }
+body .c-teaser--fit .c-teaser__title { grid-column: 1; margin-bottom: .3rem; }
+body .c-teaser--fit .c-teaser__text { grid-column: 1; margin: 0; }
+body .c-teaser--fit .c-teaser__foot { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0; }
+
+/* Terminseite: Auswahl Aufführungen / Vorträge / Workshops */
+body .p-event-types { margin: 0 0 var(--s-4); }
+body [data-event-list].is-filtered article[data-older]:not(.is-hidden) { display: grid; }
+body [data-event-list].is-filtered h2[data-older]:not([hidden]) { display: block; }
+
+/* Zur Person: Babyfoto „8 Monate und so viel Freude …“ */
+body .p-person-baby { display: flex; align-items: flex-end; gap: var(--s-3); margin: 0 0 var(--s-5); }
+body .p-person-baby img { width: 200px; height: auto; }
+body .p-person-baby figcaption { margin: 0; }
+@media (max-width: 640px) { body .p-person-baby { flex-direction: column; align-items: flex-start; } body .p-person-baby img { width: 160px; } }
+
+/* … und außerdem: Bildcollage mit einzeiliger Bildunterschrift */
+body .c-gallery--collage figcaption { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Menü „Kontakt“ springt zum Footer */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
